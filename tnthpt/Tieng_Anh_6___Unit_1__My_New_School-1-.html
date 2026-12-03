@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiếng Anh 6 – Unit 1: My New School</title>
+<style>
+:root{--bg:#f3f8fa;--card:#fff;--ink:#17323b;--mute:#5b7480;--pri:#0a8ea6;--pri2:#e4f4f8;--acc:#e8684a;--ok:#1d9a5b;--bad:#d64545;--line:#cfe0e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c21;--card:#17282f;--ink:#e6f1f4;--mute:#92aab4;--pri:#43c1d8;--pri2:#1b3640;--acc:#ff8a6b;--ok:#4cc88a;--bad:#ff7b7b;--line:#2a4450;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c21;--card:#17282f;--ink:#e6f1f4;--mute:#92aab4;--pri:#43c1d8;--pri2:#1b3640;--acc:#ff8a6b;--ok:#4cc88a;--bad:#ff7b7b;--line:#2a4450;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{padding:22px 16px 8px;max-width:860px;margin:auto}
+h1{margin:0;font-size:1.6rem;line-height:1.2}h1 small{display:block;font-size:.95rem;font-weight:500;color:var(--mute);margin-top:4px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;display:flex;gap:6px;max-width:860px;margin:auto;padding:8px 16px;overflow-x:auto}
+nav button{flex:1;min-width:max-content;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:10px;font:600 .95rem inherit;font-family:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+main{max-width:860px;margin:auto;padding:8px 16px 40px}
+section{display:none}section.on{display:block}
+h2{font-size:1.2rem;margin:22px 0 10px}h3{font-size:1.02rem;margin:16px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.note{background:var(--pri2);border-left:4px solid var(--pri);padding:10px 14px;border-radius:6px;margin:10px 0}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.w{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.w b{font-size:1.05rem}.w i{color:var(--mute);font-style:normal;font-size:.85rem}.w span{display:block;color:var(--mute);font-size:.92rem}
+.spk{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:1.05rem;cursor:pointer}
+.spk:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.btn{border:0;background:var(--acc);color:#fff;padding:9px 16px;border-radius:9px;font:600 .95rem inherit;font-family:inherit;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:var(--pri2)}
+.tw{overflow-x:auto}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;border-radius:9px;font:inherit;cursor:pointer}
+.opts button.ok{border-color:var(--ok);background:var(--ok);color:#fff}.opts button.no{border-color:var(--bad);background:var(--bad);color:#fff}
+.q input{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 10px;border-radius:9px;font:inherit;width:min(220px,100%)}
+.fb{margin-top:6px;font-size:.92rem;min-height:1.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.score{font-weight:700;color:var(--pri)}
+.line{padding:6px 0;border-bottom:1px dashed var(--line)}.line:last-child{border:0}.line em{font-style:normal;font-weight:700;color:var(--pri)}
+.line.cur{background:var(--pri2);border-radius:6px}
+</style>
+</head>
+<body>
+<header><h1>Tiếng Anh 6 – Global Success<small>Unit 1: My New School · Từ mới, ngữ pháp, bài tập, bài nghe</small></h1></header>
+<nav role="tablist" id="tabs"></nav>
+<main>
+<section id="vocab">
+<div class="note">Bấm nút 🔊 để nghe phát âm từng từ. Bấm “Nghe tất cả” để nghe lần lượt cả danh sách.</div>
+<div class="scr" id="vscr" aria-live="polite"><div class="sp" id="vscrSp"></div><div class="st" id="vscrTx">Bấm 🔊 cạnh một từ, hoặc ▶ Nghe tất cả. Từ sẽ hiện trên màn hình cùng phiên âm và nghĩa.</div></div>
+<div class="tools"><button class="btn alt" id="vStop">■ Dừng</button><button class="btn alt" id="biBtn">Song ngữ: bật</button><button class="btn" id="allBtn">▶ Nghe tất cả</button><button class="btn alt" id="slowBtn">Tốc độ: chậm</button></div>
+<details class="card" id="voiceBox"><summary><b>Chọn giọng đọc</b> (nếu tiếng Việt chưa chuẩn)</summary><p>Giọng tiếng Việt: <select id="viSel"></select></p><p>Giọng tiếng Anh: <select id="enSel"></select></p><p>Tốc độ đọc: <b id="rateTxt">0.9</b>× <input type="range" id="rateS" min="0.5" max="1.4" step="0.05" value="0.9" style="width:60%;vertical-align:middle"></p><p><button class="btn alt" id="viTest">🔊 Thử giọng Việt</button> <button class="btn alt" id="enTest">🔊 Thử giọng Anh</button></p><div class="note" id="vNote"></div><p style="color:var(--mute);font-size:.9rem">Giọng Việt dễ nghe nhất: <b>Microsoft HoaiMy Online (Natural)</b> hoặc <b>NamMinh Online (Natural)</b> — mở bằng <b>Microsoft Edge</b> trên máy tính. Trên iPhone chọn <b>Linh</b>. Nếu vẫn khó nghe, bấm “Song ngữ: tắt” để chỉ nghe tiếng Anh.</p></details>
+<h2>Trường học và hoạt động</h2><div class="words" id="v1"></div>
+<h2>Đồ dùng học tập</h2><div class="words" id="v2"></div>
+<h2>Môn học và hoạt động (play, do, have, study)</h2>
+<div class="tw card"><table><tr><th>play</th><th>do</th><th>have</th><th>study</th></tr>
+<tr><td>football<br>the piano</td><td>homework<br>exercise</td><td>lunch<br>a new friend</td><td>English<br>history<br>science<br>new words</td></tr></table></div>
+<h2>Phát âm: /ɑː/ và /ʌ/</h2>
+<div class="card"><b>/ɑː/:</b> smart, art, carton, class<br><b>/ʌ/:</b> subject, study, Monday, compass
+<div class="tools" id="pr"></div></div>
+</section>
+
+<section id="gram">
+<div class="note">🎧 <b>Sách nói:</b> bấm nghe cả bài ngữ pháp. Phần giải thích đọc bằng tiếng Việt (cần máy có giọng tiếng Việt), ví dụ đọc bằng tiếng Anh.</div>
+<div class="tools"><button class="btn" id="gAudio">🎧 Nghe cả bài</button><button class="btn alt" id="gStop">■ Dừng</button><button class="btn alt" id="gVi">Giải thích: tiếng Việt</button></div>
+<h2>1. Thì hiện tại đơn (Present simple)</h2>
+<div class="note">Dùng để nói về hành động hoặc sự việc thường xảy ra, hoặc cố định.</div>
+<div class="tw card"><table>
+<tr><th></th><th>Khẳng định</th><th>Phủ định</th><th>Nghi vấn</th></tr>
+<tr><td>I / you / we / they</td><td>We go to school.</td><td>We don’t go to school.</td><td>Do you go to school?</td></tr>
+<tr><td>he / she / it</td><td>He goes to school.</td><td>He doesn’t go to school.</td><td>Does he go to school?</td></tr></table></div>
+<ul><li>Với he / she / it, động từ thêm <b>s / es</b> (have → <b>has</b>, go → <b>goes</b>, study → <b>studies</b>).</li>
+<li>Sau <b>don’t / doesn’t / do / does</b>, động từ trở về dạng nguyên mẫu (<i>She doesn’t have a brother</i>).</li></ul>
+<h3>Ví dụ trong sách</h3>
+<div class="card">We usually <b>go</b> to school by bus.<br>I <b>don’t like</b> school lunch very much.<br>Duy <b>cycles</b> to school every day.</div>
+<h2>2. Trạng từ chỉ tần suất (Adverbs of frequency)</h2>
+<div class="note">Cho biết một việc xảy ra thường xuyên đến mức nào. Hay dùng với thì hiện tại đơn.</div>
+<div class="tw card"><table><tr><th>always</th><th>usually</th><th>often</th><th>sometimes</th><th>rarely</th><th>never</th></tr>
+<tr><td>luôn luôn</td><td>thường thường</td><td>thường</td><td>thỉnh thoảng</td><td>hiếm khi</td><td>không bao giờ</td></tr></table></div>
+<ul><li>Đặt <b>trước động từ thường</b>: Tom <b>usually</b> takes the bus to school.</li>
+<li>Câu phủ định: They don’t <b>often</b> go to the cinema.</li>
+<li>Câu hỏi: Do you <b>often</b> travel at weekends?</li></ul>
+<h2>3. Giới thiệu ai đó (Everyday English)</h2>
+<div class="card">Vy: Phong, <b>this is Duy</b>, my new friend.<br>Phong: Hi, Duy. <b>Nice to meet you.</b><br>Duy: Hi, Phong. <b>Nice to meet you, too.</b>
+<div class="tools"><button class="btn alt" data-play="intro">🔊 Nghe hội thoại</button></div></div>
+</section>
+
+<section id="ex">
+<div class="tools"><span>Điểm: <span class="score" id="sc">0</span> / <span id="tot">0</span></span><button class="btn alt" id="reset">Làm lại</button></div>
+<div id="exlist"></div>
+</section>
+
+<section id="read">
+<h2>Reading: ba ngôi trường</h2>
+<div class="note">Đoạn tóm tắt do mình viết lại theo nội dung bài đọc trong sách. Hãy đọc bài đọc gốc ở trang 12 để đối chiếu.</div>
+<div id="rdTexts"></div><div id="rdQ"></div>
+<h2>Speaking: luyện nói theo cặp</h2>
+<div id="spHost"></div>
+</section>
+<section id="write">
+<h2>Writing: viết đoạn văn về trường của em (40–50 từ)</h2>
+<div class="note">Trả lời 5 câu hỏi, rồi bấm “Tạo đoạn văn”. Em có thể sửa lại đoạn văn trước khi nộp.</div>
+<div id="wrHost"></div>
+</section>
+<section id="listen">
+<div class="note">Sách có file audio riêng; trang này dùng giọng đọc của trình duyệt để đọc lời thoại. Nếu không nghe được, hãy thử Chrome hoặc Safari và bật âm lượng.</div>
+<style>.scr{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:4;margin:8px 0 14px;background:#102a33;border:7px solid #2b4650;border-radius:14px;box-shadow:0 0 0 2px var(--line);padding:12px 16px;min-height:112px;color:#cfe6ee}.scr .sp{font-size:.82rem;color:#7fd0e0;margin-bottom:4px;min-height:1.2em}.scr .st{font-size:1.3rem;line-height:1.7}.kw{opacity:.4}.kw.done{opacity:1}.kw.now{opacity:1;background:#ffd54a;color:#102a33;border-radius:5px;padding:0 4px}</style>
+<div class="scr" id="scr" aria-live="polite"><div class="sp" id="scrSp"></div><div class="st" id="scrTx">Bấm ▶ Nghe để bắt đầu. Lời thoại sẽ hiện từng từ trên màn hình này.</div></div>
+<div class="tools"><button class="btn alt" id="slowBtn2">Tốc độ: chậm</button><button class="btn alt" id="stopBtn">■ Dừng</button></div>
+<div id="lis"></div>
+</section>
+</main>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var slow=true;
+function say(t,done){try{var s=window.speechSynthesis;if(!s){alert("Trình duyệt chưa hỗ trợ giọng đọc.");return}
+s.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=slow?0.8:1;
+var v=s.getVoices().filter(function(x){return /^en/i.test(x.lang)});if(v.length)u.voice=v.filter(function(x){return /US/i.test(x.lang)})[0]||v[0];
+if(done)u.onend=done;s.speak(u)}catch(e){}}
+function stopSay(){try{window.speechSynthesis.cancel()}catch(e){};queue=null}
+var queue=null;
+function playList(items,hl){stopSay();queue=items;var i=0;(function next(){if(!queue||i>=items.length){if(hl)hl(-1);return}
+var it=items[i];if(hl)hl(i);i++;say(it,function(){setTimeout(next,350)})})()}
+
+/* Tabs */
+var names=[["vocab","Từ mới"],["gram","Ngữ pháp"],["listen","Nghe"],["read","Đọc – Nói"],["write","Viết"],["ex","Bài tập"]];
+var nav=$("#tabs");
+names.forEach(function(n,i){var b=document.createElement("button");b.textContent=n[1];b.setAttribute("role","tab");b.onclick=function(){show(n[0])};b.dataset.t=n[0];nav.appendChild(b)});
+function show(id){stopSay();document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===id)});
+nav.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===id)});window.scrollTo(0,0)}
+show("vocab");
+
+/* Vocabulary */
+var V1=[["activity","/ækˈtɪvəti/","hoạt động"],["art","/ɑːt/","nghệ thuật"],["boarding school","/ˈbɔːdɪŋ skuːl/","trường nội trú"],["classmate","/ˈklɑːsmeɪt/","bạn cùng lớp"],["favourite","/ˈfeɪvərɪt/","được yêu thích"],["help","/help/","giúp đỡ"],["international","/ˌɪntəˈnæʃnəl/","quốc tế"],["interview","/ˈɪntəvjuː/","phỏng vấn"],["knock","/nɒk/","gõ (cửa)"],["remember","/rɪˈmembə/","nhớ"],["share","/ʃeə/","chia sẻ"],["smart","/smɑːt/","bảnh bao, gọn gàng"],["swimming pool","/ˈswɪmɪŋ puːl/","bể bơi"],["subject","/ˈsʌbdʒɪkt/","môn học"],["uniform","/ˈjuːnɪfɔːm/","đồng phục"],["school lunch","/skuːl lʌntʃ/","bữa trưa ở trường"],["homework","/ˈhəʊmwɜːk/","bài tập về nhà"],["lessons","/ˈlesnz/","bài học, tiết học"],["exercise","/ˈeksəsaɪz/","thể dục, bài tập"],["history","/ˈhɪstri/","môn lịch sử"],["science","/ˈsaɪəns/","môn khoa học"],["music","/ˈmjuːzɪk/","âm nhạc"],["football","/ˈfʊtbɔːl/","bóng đá"],["English","/ˈɪŋɡlɪʃ/","tiếng Anh"]];
+var V2=[["school bag","/skuːl bæɡ/","cặp sách"],["compass","/ˈkʌmpəs/","com-pa"],["calculator","/ˈkælkjuleɪtə/","máy tính"],["pencil sharpener","/ˈpensl ˈʃɑːpnə/","gọt bút chì"],["rubber","/ˈrʌbə/","cục tẩy"],["pencil case","/ˈpensl keɪs/","hộp bút"],["ruler","/ˈruːlə/","thước kẻ"],["notebook","/ˈnəʊtbʊk/","vở ghi chép"]];
+function fill(id,A){var el=$(id);A.forEach(function(w){var d=document.createElement("div");d.className="w";d.innerHTML='<button class="spk" aria-label="Nghe '+w[0]+'">🔊</button><div><b>'+w[0]+'</b> <i>'+w[1]+'</i><span>'+w[2]+'</span></div>';d.firstChild.onclick=function(){say(w[0])};el.appendChild(d)})}
+fill("#v1",V1);fill("#v2",V2);
+["smart","art","carton","class","subject","study","Monday","compass"].forEach(function(w,i){var b=document.createElement("button");b.className="btn alt";b.textContent="🔊 "+w+(i<4?" /ɑː/":" /ʌ/");b.onclick=function(){say(w)};$("#pr").appendChild(b)});
+$("#allBtn").onclick=function(){playList(V1.concat(V2).map(function(w){return w[0]}))};
+function toggleSlow(){slow=!slow;var t="Tốc độ: "+(slow?"chậm":"bình thường");$("#slowBtn").textContent=t;$("#slowBtn2").textContent=t}
+$("#slowBtn").onclick=toggleSlow;$("#slowBtn2").onclick=toggleSlow;$("#stopBtn").onclick=stopSay;
+document.querySelectorAll("[data-play]").forEach(function(b){b.onclick=function(){playList(L[b.dataset.play].lines.map(function(x){return x[1]}))}});
+
+/* Exercises: q=question, o=options (omit for typed), a=answer (string or array of accepted) */
+var E=[
+["Bài 1. Chọn đáp án đúng (A, B, C)",[
+{q:"We ___ new subjects for this school year.",o:["have","has","having"],a:"have"},
+{q:"Duy ___ to school every day.",o:["cycling","cycle","cycles"],a:"cycles"},
+{q:"My new school ___ in the centre of the village.",o:["not","isn’t","doesn’t"],a:"isn’t"},
+{q:"I live near here. Where ___ live?",o:["do you","you","are you"],a:"do you"},
+{q:"My friend has a sister, but she ___ a brother.",o:["not has","don’t have","doesn’t have"],a:"doesn’t have"}]],
+["Bài 2. Viết dạng đúng của động từ (phỏng vấn Duy)",[
+{q:"My school (have) ___ a large playground.",a:"has"},
+{q:"___ you have any new friends?",o:["Do","Does","Are"],a:"Do"},
+{q:"I (like) ___ my new friends, Vy and Phong.",a:"like"},
+{q:"___ Vy walk to school with you?",o:["Do","Does","Is"],a:"Does"},
+{q:"We often (ride) ___ our bicycles to school.",a:"ride"},
+{q:"I (go) ___ home at 4 p.m. every day.",a:"go"}]],
+["Bài 3. Điền từ: lessons, science, homework, football, exercise",[
+{q:"Vy and I often do our ___ after school.",o:["homework","lessons","science"],a:"homework"},
+{q:"Nick plays ___ for the school team.",o:["exercise","football","science"],a:"football"},
+{q:"Mrs Nguyen teaches all my history ___.",o:["lessons","homework","football"],a:"lessons"},
+{q:"They are healthy. They do ___ every day.",o:["music","exercise","science"],a:"exercise"},
+{q:"I study maths, English and ___ on Mondays.",o:["science","football","homework"],a:"science"}]],
+["Bài 4. Vị trí của trạng từ tần suất (A hoặc B)",[
+{q:"I ___ late on Saturdays.",o:["get up usually","usually get up"],a:"usually get up"},
+{q:"My mum ___ to work late.",o:["rarely goes","goes rarely"],a:"rarely goes"},
+{q:"___ at weekends?",o:["Do you often travel","Often do you travel"],a:"Do you often travel"},
+{q:"What kind of music ___?",o:["usually does Susan listen to","does Susan usually listen to"],a:"does Susan usually listen to"},
+{q:"When ___ go on holiday each year?",o:["do you usually","you usually"],a:"do you usually"}]],
+["Bài 5. Hoàn thành câu với thì hiện tại đơn (Looking back)",[
+{q:"He (come) ___ from Da Nang.",a:"comes"},
+{q:"– Do you learn Russian? – No, I (not do) ___.",a:["don’t","do not"]},
+{q:"She always (walk) ___ to school with her friends.",a:"walks"},
+{q:"I often (do) ___ my homework after school.",a:"do"},
+{q:"Mr Nam (teach) ___ history at my school.",a:"teaches"}]],
+["Bài 6. Từ vựng: nối động từ với cụm từ",[
+{q:"study ...",o:["lunch","the piano","new words","exercise"],a:"new words"},
+{q:"do ...",o:["exercise","a uniform","the piano","lunch"],a:"exercise"},
+{q:"play ...",o:["lunch","the piano","a uniform","new words"],a:"the piano"},
+{q:"have ...",o:["lunch","a uniform","the piano","exercise"],a:"lunch"},
+{q:"wear ...",o:["a uniform","lunch","new words","exercise"],a:"a uniform"}]]
+];
+var score=0,total=0,locked={};
+function norm(s){return s.trim().toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").replace(/\.$/,"")}
+function build(){var host=$("#exlist");host.innerHTML="";score=0;total=0;locked={};
+E.forEach(function(g,gi){var h=document.createElement("h2");h.textContent=g[0];host.appendChild(h);
+g[1].forEach(function(it,qi){total++;var id=gi+"-"+qi,d=document.createElement("div");d.className="q";
+var p=document.createElement("p");p.textContent=(qi+1)+". "+it.q;d.appendChild(p);
+var fb=document.createElement("div");fb.className="fb";
+function check(val,btn){if(locked[id])return;var accepted=[].concat(it.a).map(norm);var ok=accepted.indexOf(norm(val))>-1;
+if(it.o){locked[id]=1;if(btn)btn.className=ok?"ok":"no";
+if(ok){score++}else{fb.className="fb no";fb.textContent="Đáp án đúng: "+it.a}
+if(ok){fb.className="fb ok";fb.textContent="Chính xác!"}
+d.querySelectorAll("button").forEach(function(b){b.disabled=true;if(!ok&&norm(b.textContent)===norm([].concat(it.a)[0]))b.className="ok"})}
+else{if(ok){locked[id]=1;score++;fb.className="fb ok";fb.textContent="Chính xác!";inp.disabled=true}else{fb.className="fb no";fb.textContent="Chưa đúng, thử lại nhé."}}
+$("#sc").textContent=score}
+if(it.o){var o=document.createElement("div");o.className="opts";it.o.forEach(function(t){var b=document.createElement("button");b.textContent=t;b.onclick=function(){check(t,b)};o.appendChild(b)});d.appendChild(o)}
+else{var inp=document.createElement("input");inp.placeholder="Gõ đáp án…";inp.setAttribute("aria-label","Đáp án");inp.onkeydown=function(e){if(e.key==="Enter")check(inp.value)};
+var b=document.createElement("button");b.className="btn";b.style.marginLeft="6px";b.textContent="Kiểm tra";b.onclick=function(){check(inp.value)};d.appendChild(inp);d.appendChild(b)}
+d.appendChild(fb);host.appendChild(d)})});
+$("#sc").textContent=0;$("#tot").textContent=total}
+$("#reset").onclick=build;build();
+
+/* Listening */
+var L={
+intro:{t:"Bài nghe 1: A special day (Getting Started)",lines:[["Phong","Hi, Vy."],["Vy","Hi, Phong. Are you ready?"],["Phong","Just a minute."],["Vy","Oh, this is Duy, my new friend."],["Phong","Hi, Duy. Nice to meet you."],["Duy","Hi, Phong. I live near here, and we go to the same school!"],["Phong","Good. Hmm, your school bag looks heavy."],["Duy","Yes! I have new books, and we have new subjects to study."],["Phong","And a new uniform, Duy! You look smart!"],["Duy","Thanks, Phong. We always look smart in our uniforms."],["Phong","Let me put on my uniform. Then we can go."]],
+qs:[{q:"Vy, Phong and Duy go to the same school.",o:["True","False"],a:"True"},{q:"Duy’s school bag looks heavy.",o:["True","False"],a:"True"},{q:"Phong is already wearing his uniform.",o:["True","False"],a:"False"},{q:"They have new subjects to study.",o:["True","False"],a:"True"}]},
+janet:{t:"Bài nghe 2: Janet talks about Palmer School (lời đọc tự soạn theo đề Skills 2)",lines:[["Janet","Hello! My name is Janet. I study at Palmer School in America."],["Janet","Students here don’t wear uniforms, and today I am not wearing mine either."],["Janet","I love all my teachers, but my favourite is my science teacher."],["Janet","We learn Vietnamese as a foreign language. I study Vietnamese for two hours a week."],["Janet","I usually do my homework in the library after class."],["Janet","Tomorrow my class is going to have a biology lesson on a farm. I can’t wait!"]],
+qs:[{q:"Janet’s favourite teacher is her ___ teacher.",o:["maths","science"],a:"science"},{q:"Today Janet ___ her uniform.",o:["is wearing","isn’t wearing"],a:"isn’t wearing"},{q:"Janet studies ___ for two hours a week.",o:["English","Vietnamese"],a:"Vietnamese"},{q:"Janet usually does her homework ___.",o:["in the library","at home"],a:"in the library"},{q:"Her class is going to have a biology lesson ___.",o:["on a farm","in the classroom"],a:"on a farm"}]}
+};
+function buildListen(){var host=$("#lis");Object.keys(L).forEach(function(k){var x=L[k],c=document.createElement("div");c.className="card";
+var h=document.createElement("h3");h.textContent=x.t;c.appendChild(h);
+var tl=document.createElement("div");tl.className="tools";var pb=document.createElement("button");pb.className="btn";pb.textContent="▶ Nghe";
+var sb=document.createElement("button");sb.className="btn alt";sb.textContent="Xem lời thoại";tl.appendChild(pb);tl.appendChild(sb);c.appendChild(tl);
+var tr=document.createElement("div");tr.style.display="none";var rows=[];
+x.lines.forEach(function(l){var r=document.createElement("div");r.className="line";r.innerHTML="<em>"+l[0]+":</em> "+l[1];tr.appendChild(r);rows.push(r)});c.appendChild(tr);
+sb.onclick=function(){var v=tr.style.display==="none";tr.style.display=v?"block":"none";sb.textContent=v?"Ẩn lời thoại":"Xem lời thoại"};
+pb.onclick=function(){karaoke(x.lines,function(i){rows.forEach(function(r,j){r.classList.toggle("cur",j===i)})})};
+x.qs.forEach(function(it,qi){var d=document.createElement("div");d.className="q";var p=document.createElement("p");p.textContent=(qi+1)+". "+it.q;d.appendChild(p);
+var o=document.createElement("div");o.className="opts";var fb=document.createElement("div");fb.className="fb";
+it.o.forEach(function(t){var b=document.createElement("button");b.textContent=t;b.onclick=function(){var ok=t===it.a;
+o.querySelectorAll("button").forEach(function(z){z.disabled=true;if(z.textContent===it.a)z.className="ok"});if(!ok)b.className="no";
+fb.className="fb "+(ok?"ok":"no");fb.textContent=ok?"Chính xác!":"Đáp án đúng: "+it.a};o.appendChild(b)});
+d.appendChild(o);d.appendChild(fb);c.appendChild(d)});host.appendChild(c)})}
+buildListen();
+try{window.speechSynthesis.getVoices()}catch(e){}
+</script>
+<style>.hl{background:var(--pri2);border-radius:6px;padding-left:6px}.passage{line-height:1.7}.txt{width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:8px 10px;font:inherit;margin:4px 0}.ck{display:flex;gap:8px;align-items:flex-start;padding:4px 0}.ex-s{display:flex;align-items:center;gap:8px;padding:5px 0}.ex-s .spk{width:32px;height:32px;font-size:.9rem}</style>
+<script>
+/* ghi đè say: hỗ trợ chọn ngôn ngữ */
+function say(t,done,lang){try{var s=window.speechSynthesis;if(!s){alert("Trình duyệt chưa hỗ trợ giọng đọc.");return}
+s.cancel();lang=lang||"en-US";var u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=slow?0.8:1;
+var p=lang.slice(0,2).toLowerCase(),v=s.getVoices().filter(function(x){return x.lang.toLowerCase().replace("_","-").indexOf(p)===0});
+if(v.length)u.voice=v.filter(function(x){return x.lang.replace("_","-")===lang})[0]||v[0];
+if(done)u.onend=done;s.speak(u)}catch(e){}}
+function playScript(items,hl){stopSay();queue=items;var i=0;(function next(){if(!queue||i>=items.length){if(hl)hl(-1);return}var it=items[i];i++;if(it.l==="vi-VN"&&!viOn){next();return}if(hl)hl(it.h);say(it.t,function(){setTimeout(next,300)},it.l)})()}
+function spk(t){var b=document.createElement("button");b.className="spk";b.textContent="🔊";b.setAttribute("aria-label","Nghe");b.onclick=function(){say(t)};return b}
+function sline(t){var d=document.createElement("div");d.className="ex-s";d.appendChild(spk(t));var s=document.createElement("span");s.textContent=t;d.appendChild(s);return d}
+function quiz(host,qs){qs.forEach(function(it,qi){var d=document.createElement("div");d.className="q";var p=document.createElement("p");p.textContent=(qi+1)+". "+it.q;d.appendChild(p);var o=document.createElement("div");o.className="opts";var fb=document.createElement("div");fb.className="fb";
+it.o.forEach(function(t){var b=document.createElement("button");b.textContent=t;b.onclick=function(){var ok=t===it.a;o.querySelectorAll("button").forEach(function(z){z.disabled=true;if(z.textContent===it.a)z.className="ok"});if(!ok)b.className="no";fb.className="fb "+(ok?"ok":"no");fb.textContent=ok?"Chính xác!":"Đáp án đúng: "+it.a};o.appendChild(b)});d.appendChild(o);d.appendChild(fb);host.appendChild(d)})}
+
+/* Sách nói ngữ pháp */
+var viOn=true;
+var V="vi-VN",N="en-US";
+var G=[{h:0,l:V,t:"Phần một. Thì hiện tại đơn. Dùng để nói về hành động hoặc sự việc thường xảy ra, hoặc cố định. Ví dụ:"},{h:0,l:N,t:"We usually go to school by bus."},{h:0,l:N,t:"I don’t like school lunch very much."},{h:0,l:V,t:"Với he, she, it, động từ thêm s hoặc es. Ví dụ:"},{h:0,l:N,t:"He goes to school."},{h:0,l:N,t:"She doesn’t have a brother."},{h:0,l:N,t:"Does he go to school?"},{h:0,l:V,t:"Sau don’t hoặc doesn’t, động từ trở về nguyên mẫu."},
+{h:1,l:V,t:"Phần hai. Trạng từ chỉ tần suất. Gồm các từ sau."},{h:1,l:N,t:"always, usually, often, sometimes, rarely, never."},{h:1,l:V,t:"Trạng từ đặt trước động từ thường. Ví dụ:"},{h:1,l:N,t:"Tom usually takes the bus to school."},{h:1,l:N,t:"They don’t often go to the cinema."},{h:1,l:N,t:"Do you often travel at weekends?"},
+{h:2,l:V,t:"Phần ba. Giới thiệu ai đó. Hãy nghe và lặp lại."},{h:2,l:N,t:"Phong, this is Duy, my new friend."},{h:2,l:N,t:"Nice to meet you."},{h:2,l:N,t:"Nice to meet you, too."},{h:2,l:V,t:"Hết bài ngữ pháp Unit 1. Chúc em học tốt!"}];
+function ghl(h){document.querySelectorAll("#gram h2").forEach(function(e,j){e.classList.toggle("hl",j===h)})}
+$("#gAudio").onclick=function(){playScript(G,ghl)};
+$("#gStop").onclick=function(){stopSay();ghl(-1)};
+$("#gVi").onclick=function(){viOn=!viOn;this.textContent="Giải thích: "+(viOn?"tiếng Việt":"tắt")};
+var gc=document.createElement("div");gc.className="card";gc.innerHTML="<h3>Câu ví dụ – bấm để nghe</h3>";
+["We usually go to school by bus.","I don’t like school lunch very much.","Duy cycles to school every day.","My friend has a sister, but she doesn’t have a brother.","Tom usually takes the bus to school.","They don’t often go to the cinema.","Do you often travel at weekends?","What kind of music does Susan usually listen to?"].forEach(function(t){gc.appendChild(sline(t))});$("#gram").appendChild(gc);
+
+/* Reading */
+var R=[["Sunrise","Sunrise is a boarding school in Sydney, Australia. The students live and study at school. About 1,200 boys and girls go there, and they come from all over the country. They learn maths, science and English."],["An Son","An Son is a lower secondary school in Bac Ninh. It is small, with only 8 classes. Mountains and green fields are around the school. It has a computer room, a library, a school garden and a playground."],["Dream","Dream is an international school. The teachers speak English, so the students learn English every day. In the afternoon, they join clubs, play sports and games, or paint in the art club."]];
+R.forEach(function(r){var c=document.createElement("div");c.className="card passage";c.innerHTML="<b>"+r[0]+"</b>";var t=document.createElement("p");t.textContent=r[1];c.appendChild(t);c.appendChild(spk(r[1]));$("#rdTexts").appendChild(c)});
+var rq=$("#rdQ");rq.innerHTML="<h3>Bài 1. Nối trường với mô tả</h3>";
+quiz(rq,[{q:"Sunrise is …",o:["a school in Bac Ninh","an international school","a boarding school in Sydney"],a:"a boarding school in Sydney"},{q:"An Son is …",o:["a school in Bac Ninh","an international school","a boarding school in Sydney"],a:"a school in Bac Ninh"},{q:"Dream is …",o:["a school in Bac Ninh","an international school","a boarding school in Sydney"],a:"an international school"}]);
+var h3=document.createElement("h3");h3.textContent="Bài 2. Trả lời câu hỏi";rq.appendChild(h3);
+quiz(rq,[{q:"Which school is a boarding school?",o:["Sunrise","An Son","Dream"],a:"Sunrise"},{q:"Where is An Son School?",o:["In Bac Ninh","In Sydney"],a:"In Bac Ninh"},{q:"Is there a school garden in An Son School?",o:["Yes, there is.","No, there isn’t."],a:"Yes, there is."},{q:"What do Dream School students do in the afternoon?",o:["They join clubs.","They go home."],a:"They join clubs."},{q:"At Dream School, students learn English with ___ teachers.",o:["English-speaking","Vietnamese"],a:"English-speaking"}]);
+var sp=$("#spHost"),sc2=document.createElement("div");sc2.className="card";sc2.innerHTML="<h3>Hội thoại mẫu: Which school would you like to go to?</h3>";
+["A: Which school would you like to go to?","B: I’d like to go to An Son School.","A: Why?","B: Because there is a school garden."].forEach(function(t){sc2.appendChild(sline(t.slice(3)))});
+sc2.insertAdjacentHTML("beforeend","<p>Hãy tập nói theo cặp, thay tên trường và lý do của em (a library, a playground, English-speaking teachers, an art club …).</p>");sp.appendChild(sc2);
+var sc3=document.createElement("div");sc3.className="card";sc3.innerHTML="<h3>Hỏi bạn mới ở trường – bấm để nghe câu hỏi</h3>";
+["Are you from around here?","Do you like music?","What is your favourite subject at school?","Do you play football?","How do you go to school every day?"].forEach(function(t){sc3.appendChild(sline(t))});sp.appendChild(sc3);
+
+/* Writing */
+var W=$("#wrHost"),qsW=[["What is the name of your school?","My school is"],["Where is your school?","It is in"],["How many classes does it have?","It has"],["What do students do at your school?","Students"],["What do you like about your school?","I like my school because"]];
+var ins=[];qsW.forEach(function(q,i){var l=document.createElement("label");l.textContent=(i+1)+". "+q[0];var inp=document.createElement("input");inp.className="txt";inp.setAttribute("aria-label",q[0]);ins.push(inp);W.appendChild(l);W.appendChild(inp)});
+var bt=document.createElement("button");bt.className="btn";bt.textContent="Tạo đoạn văn";var ta=document.createElement("textarea");ta.className="txt";ta.rows=6;ta.setAttribute("aria-label","Đoạn văn");var wc=document.createElement("div");wc.className="fb";
+function cnt(){var n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;wc.className="fb "+(n>=40&&n<=50?"ok":"no");wc.textContent=n+" từ (mục tiêu 40–50)"}
+bt.onclick=function(){var v=ins.map(function(i){return i.value.trim().replace(/\.$/,"")});ta.value=qsW.map(function(q,i){return v[i]?q[1]+" "+v[i]+".":""}).filter(Boolean).join(" ");cnt()};ta.oninput=cnt;
+var rd=document.createElement("button");rd.className="btn alt";rd.style.marginLeft="6px";rd.textContent="🔊 Nghe đoạn văn";rd.onclick=function(){if(ta.value.trim())say(ta.value)};
+W.appendChild(bt);W.appendChild(rd);W.appendChild(ta);W.appendChild(wc);
+var smp="My school is Hoa Binh Secondary School. It is in the centre of the town. It has 20 classes. Students study, play sports and join clubs at my school. I like my school because the teachers are kind and the playground is big.";
+var sm=document.createElement("div");sm.className="card";sm.innerHTML="<h3>Đoạn văn mẫu</h3>";sm.appendChild(sline(smp));W.appendChild(sm);
+
+/* Bài nghe: phát âm */
+var pc=document.createElement("div");pc.className="card";pc.innerHTML="<h3>Bài nghe 3: Phát âm /ɑː/ và /ʌ/ – nghe và lặp lại</h3>";
+["My brother has a new compass.","Our classroom is large.","They look smart on their first day at school.","The art lesson starts at nine o’clock.","He goes out to have lunch every Sunday."].forEach(function(t){pc.appendChild(sline(t))});$("#listen").appendChild(pc);
+var kTok=0,kT=[],scrPre="scr";
+function stopSay(){try{window.speechSynthesis.cancel()}catch(e){};queue=null;kTok++;kT.forEach(clearTimeout);kT=[]}
+function scrSet(sp,text){$("#"+scrPre+"Sp").textContent=sp||"";var box=$("#"+scrPre+"Tx");box.innerHTML="";var W=[],re=/\S+/g,m;while((m=re.exec(text))){W.push({s:m.index,e:m.index+m[0].length});var k=document.createElement("span");k.className="kw";k.textContent=m[0];box.appendChild(k);box.appendChild(document.createTextNode(" "))}return W}
+function mark(j){var ks=document.querySelectorAll("#"+scrPre+"Tx .kw");ks.forEach(function(k,i){k.className="kw"+(i<j?" done":i===j?" now":"")})}
+function speakWords(sp,text,done,lang){kStarted=false;var my=++kTok,s=window.speechSynthesis;if(!s){alert("Trình duyệt chưa hỗ trợ giọng đọc.");return}
+s.cancel();kT.forEach(clearTimeout);kT=[];var W=scrSet(sp,text);
+var u=new SpeechSynthesisUtterance(lang&&lang.slice(0,2)==="vi"?(text.replace(/\(.*?\)/g,"").replace(/[-\/]/g," ").replace(/\s+/g," ").trim()+"."):text);var lg=lang||"en-US",pp=lg.slice(0,2).toLowerCase();u.lang=lg;u.rate=pp==="vi"?(slow?0.9:1.05):rateV;
+var pv=pickVoice(lg);if(pv){u.voice=pv;u.lang=pv.lang}
+var got=false,mpc=slow?95:70;
+u.onstart=function(){if(kTok!==my)return;kStarted=true;kT.push(setTimeout(function(){if(got||kTok!==my)return;W.forEach(function(w,j){kT.push(setTimeout(function(){if(!got&&kTok===my)mark(j)},Math.max(0,w.s*mpc-500)))})},500))};
+u.onboundary=function(e){if(kTok!==my)return;got=true;for(var j=0;j<W.length;j++){if(e.charIndex>=W[j].s&&e.charIndex<W[j].e){mark(j);break}}};
+var fin=false;function end(){if(fin||kTok!==my)return;fin=true;kT.forEach(clearTimeout);mark(W.length);if(done)done()}
+u.onend=end;u.onerror=function(e){if(e.error==="interrupted"||e.error==="canceled")return;end()};
+s.speak(u);kT.push(setTimeout(end,3000+text.length*170/u.rate))}
+function karaoke(lines,hl){stopSay();scrPre="scr";queue=lines;var i=0;(function next(){if(queue!==lines||i>=lines.length){if(queue===lines&&hl)hl(-1);return}var ln=lines[i];if(hl)hl(i);i++;speakWords(ln[0]?ln[0]+":":"",ln[1],function(){setTimeout(next,450)})})()}
+pc.querySelectorAll(".ex-s").forEach(function(d){var t=d.querySelector("span").textContent;d.querySelector(".spk").onclick=function(){karaoke([["",t]])}});
+var biOn=true,kStarted=false,rateV=0.9;
+function hint(){if(document.getElementById("viHint"))return;$("#vscr").insertAdjacentHTML("afterend",'<div class="note" id="viHint">Chưa phát được giọng tiếng Việt (do trình duyệt hoặc máy chưa có giọng). Hãy mở link trực tiếp bằng Chrome/Safari/Edge, không mở trong khung xem trước. <b>Android:</b> Cài đặt → Chuyển văn bản thành giọng nói → tải tiếng Việt. <b>iPhone:</b> Cài đặt → Trợ năng → Nội dung được nói → Giọng nói → Tiếng Việt. <b>Máy tính:</b> dùng Microsoft Edge (có giọng HoaiMy / NamMinh).</div>')}
+function hasVi(){try{return speechSynthesis.getVoices().some(function(v){return /^vi/i.test(v.lang)})}catch(e){return false}}
+function vplay(items){stopSay();scrPre="vscr";queue=items;var i=0;(function next(){if(queue!==items||i>=items.length)return;var it=items[i++],tag=it[1]+(it[2]?" · "+it[2]:"");
+speakWords(tag,it[0],function(){if(!biOn||!it[2]){setTimeout(next,500);return}
+var sp2=it[0]+" "+it[1];
+var adv=false;function go(d){if(adv)return;adv=true;setTimeout(next,d||500)}
+speakWords(sp2,it[2],function(){go(500)},"vi-VN");
+var my2=kTok;kT.push(setTimeout(function(){if(kTok!==my2||kStarted||adv)return;mark(99);hint();kT.push(setTimeout(function(){if(kTok===my2&&queue===items)go(0)},1500))},3000));})})()}
+document.querySelectorAll("#v1 .w, #v2 .w").forEach(function(d){var en=d.querySelector("b").textContent,ip=d.querySelector("i").textContent,vi=d.querySelector("span").textContent;d.querySelector(".spk").onclick=function(){vplay([[en,ip,vi]])}});
+$("#allBtn").onclick=function(){vplay(V1.concat(V2))};
+$("#vStop").onclick=stopSay;
+$("#biBtn").onclick=function(){biOn=!biOn;this.textContent="Song ngữ: "+(biOn?"bật":"tắt")};
+function vlist(pp){try{return speechSynthesis.getVoices().filter(function(x){return x.lang.toLowerCase().replace("_","-").indexOf(pp)===0||(pp==="vi"&&/vietnam|việt|hoaimy|namminh/i.test(x.name))})}catch(e){return[]}}
+function pickVoice(lg){var pp=lg.slice(0,2).toLowerCase(),v=vlist(pp);if(!v.length)return null;var pref=null;try{pref=localStorage.getItem("e6v_"+pp)}catch(e){}
+var f=v.filter(function(x){return x.name===pref})[0];if(f)return f;
+function sc(x){if(pp==="en"){var P=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","Alex","Google UK English"],i=P.findIndex(function(q){return x.name.indexOf(q)>-1});return -((i<0?50:i)+(/en[-_]US/i.test(x.lang)?0:10))}var n=x.name;return (/hoaimy|namminh/i.test(n)?6:0)+(/natural/i.test(n)?4:0)+(/online/i.test(n)?3:0)+(/google/i.test(n)?2:0)+(/linh/i.test(n)?2:0)-(/espeak|compact|festival/i.test(n)?8:0)}
+return v.slice().sort(function(a,b){return sc(b)-sc(a)})[0]}
+function fillSel(id,pp,lg){var s=$(id);if(!s)return;var v=vlist(pp);s.innerHTML="";if(!v.length){s.innerHTML="<option>Không liệt kê được giọng (vẫn thử đọc)</option>";return}var cur=pickVoice(lg);v.forEach(function(x){var o=document.createElement("option");o.textContent=x.name+" ("+x.lang+")";o.value=x.name;if(cur&&x.name===cur.name)o.selected=true;s.appendChild(o)});s.onchange=function(){try{localStorage.setItem("e6v_"+pp,s.value)}catch(e){}}}
+function fillAll(){fillSel("#viSel","vi","vi-VN");fillSel("#enSel","en","en-US");var n=$("#vNote");if(n){var e=vlist("en").length,v=vlist("vi").length;n.textContent="Tìm thấy "+e+" giọng tiếng Anh, "+v+" giọng tiếng Việt trên thiết bị này."+(v?"":" Chưa có giọng tiếng Việt: Android vào Cài đặt → Chuyển văn bản thành giọng nói → tải Tiếng Việt; iPhone vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt; Windows vào Settings → Time & language → Speech → thêm Vietnamese.")}}
+fillAll();setTimeout(fillAll,600);try{speechSynthesis.onvoiceschanged=fillAll}catch(e){}
+function say(t,done,lang){try{var s=window.speechSynthesis;if(!s)return;s.cancel();lang=lang||"en-US";var u=new SpeechSynthesisUtterance(t),pv=pickVoice(lang);u.lang=pv?pv.lang:lang;if(pv)u.voice=pv;u.rate=lang.slice(0,2)==="vi"?(slow?0.9:1.05):rateV;if(done)u.onend=done;s.speak(u)}catch(e){}}
+function syncRate(){slow=rateV<0.8;$("#rateS").value=rateV;$("#rateTxt").textContent=rateV;var t="Tốc độ đọc: "+(slow?"chậm":"bình thường");$("#slowBtn").textContent=t;$("#slowBtn2").textContent=t;try{localStorage.setItem("e6rate",rateV)}catch(e){}}
+try{var sr=parseFloat(localStorage.getItem("e6rate"));if(sr)rateV=sr}catch(e){}
+syncRate();
+function toggleRate(){rateV=rateV<0.8?0.9:0.65;syncRate()}
+$("#slowBtn").onclick=toggleRate;$("#slowBtn2").onclick=toggleRate;
+$("#rateS").oninput=function(){rateV=+this.value;syncRate()};
+$("#enTest").onclick=function(){scrPre="vscr";speakWords("Test","Hello! This is my new school.",null,"en-US")};
+$("#viTest").onclick=function(){scrPre="vscr";speakWords("Thử giọng","Xin chào, chúng ta cùng học tiếng Anh.",null,"vi-VN")};
+document.querySelectorAll("#pr button").forEach(function(b,i){var w=b.textContent.replace("🔊 ","").split(" /")[0];b.onclick=function(){vplay([[w,i<4?"/ɑː/":"/ʌ/",""]])}});
+
+/* Bài tập: gắn nhãn kỹ năng, thêm phát âm, tổng kết */
+var tg=["Ngữ pháp","Ngữ pháp","Từ vựng","Ngữ pháp","Ngữ pháp","Từ vựng"];
+E.forEach(function(g,i){g[0]=g[0].replace(/^Bài (\d)\./,"Bài $1 ["+tg[i]+"].")});
+E.push(["Bài 7 [Phát âm]. Chọn từ có âm được hỏi",[{q:"Which word has the sound /ɑː/?",o:["class","study"],a:"class"},{q:"Which word has the sound /ʌ/?",o:["art","Monday"],a:"Monday"},{q:"Which word has the sound /ɑː/?",o:["smart","subject"],a:"smart"},{q:"Which word has the sound /ʌ/?",o:["compass","carton"],a:"compass"}]]);
+build();
+$("#ex").insertAdjacentHTML("beforeend",'<div class="tools"><button class="btn" id="sum">Xem tổng kết</button></div><div class="note" id="sumOut" style="display:none"></div><h2>Tự đánh giá: Now I can …</h2><div class="card" id="ckl"></div>');
+$("#sum").onclick=function(){var p=total?Math.round(score*100/total):0,o=$("#sumOut");o.style.display="block";o.textContent="Em đúng "+score+"/"+total+" câu ("+p+"%). "+(p>=80?"Rất tốt! Em có thể sang Unit 2.":p>=50?"Khá ổn. Hãy xem lại các bài [Ngữ pháp] và làm lại.":"Hãy ôn lại phần Từ mới và Ngữ pháp, rồi bấm Làm lại.")};
+var CK=["use the words related to ‘My New School’","pronounce /ɑː/ and /ʌ/ correctly","use the present simple","use adverbs of frequency","introduce someone to someone else","read about schools","talk about the type of school I’d like to go to","listen about school activities","write a paragraph about my school"];
+CK.forEach(function(t,i){var l=document.createElement("label");l.className="ck";var c=document.createElement("input");c.type="checkbox";try{c.checked=localStorage.getItem("e6u1ck"+i)==="1"}catch(e){}c.onchange=function(){try{localStorage.setItem("e6u1ck"+i,c.checked?"1":"0")}catch(e){}};l.appendChild(c);l.appendChild(document.createTextNode(" I can "+t));$("#ckl").appendChild(l)});
+show("vocab");
+</script>
+<style>
+html{-webkit-text-size-adjust:100%}
+body{font-size:17px}
+.scr{top:calc(env(safe-area-inset-top,0px) + 66px);min-height:clamp(180px,28vh,280px);max-height:50vh;overflow:auto;padding:18px 22px;border-width:10px;border-radius:20px;display:flex;flex-direction:column;justify-content:center}
+.scr .sp{font-size:clamp(1rem,3vw,1.3rem);margin-bottom:8px}
+.scr .st{font-size:clamp(1.7rem,6vw,2.8rem);line-height:1.5}
+#vscr .st{font-size:clamp(2.2rem,9vw,3.8rem);font-weight:700;line-height:1.25}
+.kw.now{padding:0 6px;border-radius:8px}
+.btn,nav button,.opts button{min-height:44px}
+input,textarea,.q input,.txt{font-size:16px}
+.spk{width:44px;height:44px}
+.ex-s .spk{width:40px;height:40px}
+@media(min-width:700px){header,nav,main{max-width:1000px}.words{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}h1{font-size:2rem}h2{font-size:1.4rem}.card,.q{padding:18px 22px}.opts button{padding:10px 20px}}
+@media(max-width:520px){body{font-size:16px}h1{font-size:1.35rem}header{padding:16px 12px 6px}nav{padding:8px 12px;gap:5px}nav button{padding:8px 12px;font-size:.9rem}main{padding:6px 12px 36px}.words{grid-template-columns:1fr}.opts{gap:6px}.opts button{flex:1 1 45%}.q input{width:100%;margin-bottom:6px}.tools .btn{flex:1 1 auto}table{font-size:.85rem}td,th{padding:6px}.scr{border-width:7px;border-radius:16px;padding:14px 14px;min-height:170px}}
+@media(max-height:480px){.scr{min-height:90px;max-height:62vh;padding:8px 14px}.scr .st{font-size:1.5rem}#vscr .st{font-size:1.8rem}}
+</style>
+</body>
+</html>
