@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiếng Anh 6 – Unit 1: My New School · Từ mới & Bài tập</title>
+<style>
+:root{--bg:#f3f8fa;--card:#fff;--ink:#17323b;--mute:#5b7480;--pri:#0a8ea6;--pri2:#e4f4f8;--acc:#e8684a;--ok:#1d9a5b;--bad:#d64545;--line:#cfe0e6;--hl:#fff4c2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c21;--card:#17282f;--ink:#e6f1f4;--mute:#92aab4;--pri:#43c1d8;--pri2:#1b3640;--acc:#ff8a6b;--ok:#4cc88a;--bad:#ff7b7b;--line:#2a4450;--hl:#3a3418;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+header,nav,main{max-width:1000px;margin:auto}
+header{padding:20px 16px 6px}
+h1{margin:0;font-size:1.7rem;line-height:1.2}
+h1 small{display:block;font-size:.95rem;font-weight:500;color:var(--mute);margin-top:4px}
+nav{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;gap:8px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+nav button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:700;font-size:1rem;font-family:inherit;cursor:pointer;min-height:46px}
+nav button[aria-selected=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+main{padding:6px 16px 48px}
+section{display:none}section.on{display:block}
+h2{font-size:1.3rem;margin:26px 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .cnt{font-size:.85rem;font-weight:600;color:var(--mute)}
+h3{font-size:1.05rem;margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.note{background:var(--pri2);border-left:4px solid var(--pri);padding:10px 14px;border-radius:6px;margin:10px 0;font-size:.95rem}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.btn{border:0;background:var(--acc);color:#fff;padding:9px 16px;border-radius:10px;font-weight:600;font-size:.95rem;font-family:inherit;cursor:pointer;min-height:44px}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.sm{min-height:36px;padding:5px 12px;font-size:.88rem}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.spk{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:1.05rem;cursor:pointer}
+.spk.sm{width:36px;height:36px;font-size:.9rem}
+
+/* Màn hình hiển thị từ đang đọc */
+.scr{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));z-index:5;margin:8px 0 12px;background:#102a33;border:8px solid #2b4650;border-radius:18px;padding:14px 20px;min-height:150px;color:#cfe6ee;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.scr .sw{font-size:clamp(2rem,8vw,3.4rem);font-weight:700;line-height:1.2;color:#fff}
+.scr .si{font-size:clamp(1rem,3.5vw,1.35rem);color:#7fd0e0;margin-top:2px}
+.scr .sv{font-size:clamp(1.2rem,4.5vw,1.7rem);color:#ffd54a;margin-top:4px}
+.scr .tip{font-size:1rem;color:#9fc3cf}
+.scr.en .sw{text-decoration:underline 4px #ffd54a;text-underline-offset:8px}
+.scr.vi .sv{background:#ffd54a;color:#102a33;border-radius:8px;padding:0 8px;display:inline-block;margin-left:auto;margin-right:auto}
+
+/* Thẻ từ */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.w{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;transition:background .2s}
+.w.now{background:var(--hl);border-color:var(--acc)}
+.w b{font-size:1.1rem}.w i{color:var(--mute);font-style:normal;font-size:.88rem}
+.w em{font-style:normal;font-size:.75rem;font-weight:700;color:var(--pri);border:1px solid var(--pri);border-radius:6px;padding:0 5px;margin-left:4px;vertical-align:2px}
+.w .vi{display:block;color:var(--mute);font-size:.95rem}
+body.hidevi .w{cursor:pointer}
+body.hidevi .w:not(.peek) .vi{color:transparent;background:var(--line);border-radius:6px;user-select:none}
+body.hidevi .w:not(.peek) .vi::after{content:"";}
+
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--pri2)}
+.tw{overflow-x:auto}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:3px 10px;margin:3px 3px 3px 0;font:inherit;font-size:.92rem;cursor:pointer}
+.chip::before{content:"🔊 ";font-size:.8em}
+.snd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.snd .card{margin:0}
+.snd b.ph{font-size:1.4rem;color:var(--pri)}
+
+/* Bài tập */
+.bar{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.bar .sc{font-weight:700;font-size:1.05rem;margin-right:auto}
+.bar .sc b{color:var(--pri)}
+.tag{font-size:.78rem;font-weight:700;color:#fff;background:var(--pri);border-radius:6px;padding:2px 8px}
+.tag.v{background:#7b5cd6}.tag.p{background:#c47a12}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.q .qt{display:flex;gap:10px;align-items:center;margin:0 0 8px;font-weight:600}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:10px;font:inherit;cursor:pointer;min-height:44px}
+.opts button.ok{border-color:var(--ok);background:var(--ok);color:#fff}
+.opts button.no{border-color:var(--bad);background:var(--bad);color:#fff}
+.opts button:disabled{cursor:default}
+.q input{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;border-radius:10px;font:inherit;font-size:16px;width:min(240px,100%);min-height:44px}
+.fb{margin-top:6px;font-size:.95rem;min-height:1.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.sum{font-size:1.05rem}
+.hint{margin-top:8px;background:var(--hl);border-left:4px solid var(--acc);border-radius:6px;padding:8px 12px;font-size:.95rem}
+.exp{margin-top:8px;background:var(--pri2);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.exp summary{font-weight:700;color:var(--pri)}.exp div{margin-top:6px}
+.rule{background:var(--card);border:2px dashed var(--pri);border-radius:10px;padding:8px 14px;margin:6px 0 10px;font-size:.95rem}
+.rule summary{font-weight:700;color:var(--pri)}.rule div{margin-top:6px;line-height:1.7}
+.q input.okin{border-color:var(--ok)}.q input.noin{border-color:var(--bad)}
+.opts button.no:disabled{opacity:.75}
+.sub{display:flex;gap:8px;margin:12px 0 4px}
+.sub button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px;border-radius:12px;font-weight:700;font-size:.98rem;font-family:inherit;cursor:pointer;min-height:46px}
+.sub button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.dchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0 6px}
+.dchips button{display:flex;align-items:center;gap:8px;letter-spacing:.1px;border:2px solid var(--dc);border-left-width:8px;background:var(--dl);color:var(--dc);border-radius:14px;padding:9px 14px;font-weight:800;font-size:1.02rem;font-family:inherit;cursor:pointer;min-height:52px;text-align:left;transition:transform .12s,box-shadow .12s}
+.dchips button:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.dchips .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--dc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:800}
+.dchips .ico{font-size:1.1rem}
+.dchips small{margin-left:auto;font-weight:800;font-size:.85rem;background:#fff;color:var(--dc);border-radius:10px;padding:0 8px}
+.dchips small:empty{display:none}
+.dchips button[aria-selected=true]{background:var(--dc);color:#fff;box-shadow:0 5px 14px rgba(0,0,0,.22);transform:translateY(-2px)}
+.dchips button[aria-selected=true] .num{background:#fff;color:var(--dc)}
+.dtitle{font-size:1.4rem;font-weight:800;color:#fff;background:var(--dc);border-radius:12px;padding:10px 16px;margin-top:18px}
+.dbox .theory{border-left:6px solid var(--dc)}
+.dbox .theory h3{color:var(--dc);font-weight:800}
+.dbox .apply{background:var(--dc)}
+.dbox h2 .tag{background:var(--dc)}
+@media (prefers-color-scheme:dark){.dchips button{background:var(--card)}.dchips small{background:var(--bg)}}
+.theory h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}.theory h3:first-child{margin-top:4px}
+.theory ul{padding-left:22px;margin:6px 0}.theory small{color:var(--mute)}
+.fm{background:var(--hl);padding:2px 8px;border-radius:6px;font-weight:700}
+.exl{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}.exl:last-child{border:0}
+.exl .en{font-size:1.05rem}.exl .en b{color:var(--acc)}.exl .vi2{color:var(--mute);font-size:.92rem}
+.mis{padding:6px 0;border-bottom:1px dashed var(--line)}.mis:last-child{border:0}
+.mis .x{color:var(--bad);text-decoration:line-through}.mis .v{color:var(--ok);font-weight:600}.mis small{color:var(--mute)}
+.freq div{display:grid;grid-template-columns:100px 1fr 150px;align-items:center;gap:8px;margin:4px 0}
+.freq span{height:14px;background:linear-gradient(90deg,var(--pri),var(--acc));border-radius:7px;display:block;min-width:4px}
+.freq i{font-style:normal;color:var(--mute);font-size:.9rem}
+.apply{margin:22px 0 0;padding:10px 14px;background:var(--acc);color:#fff;border-radius:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.1rem}
+.apply .btn{background:#fff;color:var(--ink);border:0}
+.line0{min-height:52px;border:2px dashed var(--pri);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg)}
+.line0.empty::before{content:"Bấm các từ bên dưới để xếp câu…";color:var(--mute);font-size:.92rem;padding-left:6px}
+.line0.good{border:2px solid var(--ok)}.line0.badl{border:2px solid var(--bad)}
+.line0.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:44px}
+.tile{border:2px solid var(--pri);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 14px;font-weight:600;font-size:1rem;font-family:inherit;cursor:pointer;min-height:42px}
+.line0 .tile{background:var(--pri);color:#fff}
+.tile:disabled{cursor:default;opacity:.9}
+.q input.long{width:min(520px,100%)}
+.dnav{justify-content:space-between;margin-top:20px}
+@media(max-width:560px){.dchips{grid-template-columns:1fr 1fr;gap:7px}.dchips button{font-size:.88rem;padding:7px 8px;border-left-width:5px;min-height:46px;gap:5px}.dchips .num{width:24px;height:24px;font-size:.8rem}.dchips .ico{display:none}.dtitle{font-size:1.15rem}.freq div{grid-template-columns:82px 1fr;}.freq i{grid-column:2;margin-top:-4px}.sub button{font-size:.88rem}}
+details summary{cursor:pointer}
+select{font:inherit;max-width:100%;padding:4px}
+
+@media(max-width:560px){
+ body{font-size:16px}h1{font-size:1.35rem}header{padding:14px 12px 4px}nav{padding-left:12px;padding-right:12px}main{padding:6px 12px 40px}
+ .words{grid-template-columns:1fr}.snd{grid-template-columns:1fr}
+ .opts button{flex:1 1 45%}.q input{width:100%;margin-bottom:6px}.tools .btn{flex:1 1 auto}
+ .scr{border-width:6px;min-height:130px;padding:10px 12px}
+}
+@media(max-height:500px){.scr{min-height:90px;padding:6px 12px}.scr .sw{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<header><h1>Tiếng Anh 6 – Global Success<small>Unit 1: My New School · Từ mới · Bài tập từ vựng · Ngữ pháp theo dạng</small></h1></header>
+<nav role="tablist" id="tabs">
+ <button role="tab" data-t="vocab">📘 Từ mới</button>
+ <button role="tab" data-t="ex">✏️ Bài tập</button>
+</nav>
+<main>
+
+<!-- ============ TỪ MỚI ============ -->
+<section id="vocab">
+ <div class="scr" id="scr" aria-live="polite">
+  <div class="tip" id="scrTip">Bấm 🔊 cạnh một từ, hoặc ▶ Nghe tất cả.<br>Từ đang đọc sẽ hiện ở đây cùng phiên âm và nghĩa.</div>
+  <div class="sw" id="scrW"></div><div class="si" id="scrI"></div><div class="sv" id="scrV"></div>
+ </div>
+ <div class="tools">
+  <button class="btn" id="allBtn">▶ Nghe tất cả</button>
+  <button class="btn alt" id="stopBtn">■ Dừng</button>
+  <button class="btn alt" id="biBtn">Đọc nghĩa tiếng Việt: bật</button>
+  <button class="btn alt" id="hideBtn">Che nghĩa để tự kiểm tra</button>
+ </div>
+ <details class="card" id="voiceBox"><summary><b>⚙️ Giọng đọc và tốc độ</b></summary>
+  <p>Giọng tiếng Anh: <select id="enSel"></select></p>
+  <p>Giọng tiếng Việt: <select id="viSel"></select></p>
+  <p>Tốc độ đọc: <b id="rateTxt"></b>× <input type="range" id="rateS" min="0.5" max="1.3" step="0.05" style="width:55%;vertical-align:middle"></p>
+  <p><button class="btn alt sm" id="enTest">🔊 Thử giọng Anh</button> <button class="btn alt sm" id="viTest">🔊 Thử giọng Việt</button></p>
+  <div class="note" id="vNote"></div>
+  <p style="color:var(--mute);font-size:.9rem">Máy tính: mở bằng <b>Microsoft Edge</b> để có giọng Việt <b>HoaiMy / NamMinh</b>. iPhone: chọn giọng <b>Linh</b>. Nếu máy không có giọng Việt, trang chỉ đọc tiếng Anh.</p>
+ </details>
+ <div id="vgroups"></div>
+
+ <h2>Cụm từ thường gặp: play, do, have, study, wear</h2>
+ <div class="note">Bấm vào từng cụm để nghe.</div>
+ <div class="tw card"><table id="colTbl"></table></div>
+
+ <h2>Phát âm: /ɑː/ và /ʌ/</h2>
+ <div class="snd" id="sndBox"></div>
+</section>
+
+<!-- ============ BÀI TẬP ============ -->
+<section id="ex">
+ <div class="bar">
+  <span class="sc">Đúng <b id="sc">0</b> / <span id="tot">0</span> · đã làm <span id="dn">0</span></span>
+  <button class="btn sm" id="sumBtn">Xem kết quả</button>
+  <button class="btn alt sm" id="wrongBtn">Làm lại câu sai</button>
+  <button class="btn alt sm" id="resetBtn">Làm lại tất cả</button>
+ </div>
+ <div class="sub" id="subTabs" role="tablist"><button data-s="A" role="tab">A. Từ vựng – Phát âm</button><button data-s="B" role="tab">B. Ngữ pháp theo dạng</button></div>
+ <div class="note">Mỗi câu được làm 2 lần. Sai lần 1: hiện 💡 gợi ý để em thử lại. Sai lần 2: hiện đáp án và 📖 giải thích chi tiết. Câu có nút 🔊 thì nghe trước rồi chọn. Câu 🧩 thì bấm lần lượt các từ để xếp thành câu (bấm lại một từ để bỏ ra).</div>
+ <div class="note sum" id="sumOut" style="display:none"></div>
+ <div id="exA"></div>
+ <div id="exB"></div>
+</section>
+</main>
+
+<script>
+/* ---------- Tiện ích ---------- */
+var $=function(s){return document.querySelector(s)};
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function first(a){return [].concat(a)[0]}
+function norm(s){return String(s).trim().toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").replace(/[.!?]$/,"")}
+
+/* ---------- Giọng đọc ---------- */
+var synth=window.speechSynthesis||null,runId=0,guard=null,rate=parseFloat(store("e6u1rate"))||0.85,biOn=store("e6u1bi")!=="0",viWarned=false;
+function voices(p){if(!synth)return[];try{return synth.getVoices().filter(function(v){var l=v.lang.toLowerCase().replace("_","-");return l.indexOf(p)===0||(p==="vi"&&/vietnam|hoaimy|namminh/i.test(v.name))})}catch(e){return[]}}
+function pickVoice(p){var v=voices(p);if(!v.length)return null;var pref=store("e6v_"+p),f=v.filter(function(x){return x.name===pref})[0];if(f)return f;
+ function sc(x){var n=x.name;if(p==="en"){var P=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","Alex","Google UK English"],i=P.findIndex(function(q){return n.indexOf(q)>-1});return -((i<0?50:i)+(/en[-_]US/i.test(x.lang)?0:10))}
+  return (/hoaimy|namminh/i.test(n)?6:0)+(/natural/i.test(n)?4:0)+(/online/i.test(n)?3:0)+(/google/i.test(n)?2:0)+(/linh/i.test(n)?2:0)-(/espeak|compact/i.test(n)?8:0)}
+ return v.slice().sort(function(a,b){return sc(b)-sc(a)})[0]}
+function hasVi(){return voices("vi").length>0}
+function stop(){runId++;clearTimeout(guard);try{if(synth)synth.cancel()}catch(e){}markCard(null)}
+function speak(t,lang,cb,my){var u=new SpeechSynthesisUtterance(t),v=pickVoice(lang.slice(0,2));u.lang=v?v.lang:lang;if(v)u.voice=v;
+ u.rate=lang.indexOf("vi")===0?Math.min(1.1,rate+0.1):rate;var fin=false;
+ function end(){if(fin)return;fin=true;clearTimeout(guard);if(my===runId&&cb)cb()}
+ u.onend=end;u.onerror=end;guard=setTimeout(end,3000+t.length*180/u.rate);
+ setTimeout(function(){if(my===runId)synth.speak(u)},60)}
+/* items: [{t, lang, show(), gap}] */
+function play(items,onDone){if(!synth){alert("Trình duyệt này chưa hỗ trợ giọng đọc. Hãy thử Chrome, Edge hoặc Safari.");return}
+ stop();var my=runId,i=0;(function next(){if(my!==runId)return;if(i>=items.length){markCard(null);if(onDone)onDone();return}
+ var it=items[i++];if(it.show)it.show();speak(it.t,it.lang||"en-US",function(){setTimeout(next,it.gap||400)},my)})()}
+function sayEn(t){play([{t:t,lang:"en-US"}])}
+
+/* ---------- Tabs ---------- */
+function showTab(id){stop();document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===id)});
+ document.querySelectorAll("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===id)});window.scrollTo(0,0)}
+document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){showTab(b.dataset.t)}});
+
+/* ---------- Dữ liệu từ mới: [từ, phiên âm, nghĩa, loại từ] ---------- */
+var VG=[
+{t:"🏫 Trường học",w:[
+ ["boarding school","/ˈbɔːdɪŋ skuːl/","trường nội trú","n"],
+ ["international school","/ˌɪntəˈnæʃnəl skuːl/","trường quốc tế","n"],
+ ["classmate","/ˈklɑːsmeɪt/","bạn cùng lớp","n"],
+ ["uniform","/ˈjuːnɪfɔːm/","đồng phục","n"],
+ ["lesson","/ˈlesn/","bài học, tiết học","n"],
+ ["homework","/ˈhəʊmwɜːk/","bài tập về nhà","n"],
+ ["school lunch","/skuːl lʌntʃ/","bữa trưa ở trường","n"],
+ ["swimming pool","/ˈswɪmɪŋ puːl/","bể bơi","n"],
+ ["playground","/ˈpleɪɡraʊnd/","sân chơi","n"],
+ ["library","/ˈlaɪbrəri/","thư viện","n"]]},
+{t:"📚 Môn học",w:[
+ ["subject","/ˈsʌbdʒɪkt/","môn học","n"],
+ ["maths","/mæθs/","môn toán","n"],
+ ["English","/ˈɪŋɡlɪʃ/","môn tiếng Anh","n"],
+ ["science","/ˈsaɪəns/","môn khoa học","n"],
+ ["history","/ˈhɪstri/","môn lịch sử","n"],
+ ["art","/ɑːt/","môn mĩ thuật, nghệ thuật","n"],
+ ["music","/ˈmjuːzɪk/","âm nhạc","n"]]},
+{t:"🏃 Hoạt động",w:[
+ ["activity","/ækˈtɪvəti/","hoạt động","n"],
+ ["exercise","/ˈeksəsaɪz/","bài tập; sự tập thể dục","n"],
+ ["football","/ˈfʊtbɔːl/","bóng đá","n"],
+ ["help","/help/","giúp đỡ","v"],
+ ["interview","/ˈɪntəvjuː/","phỏng vấn","v"],
+ ["knock","/nɒk/","gõ (cửa)","v"],
+ ["remember","/rɪˈmembə/","nhớ","v"],
+ ["share","/ʃeə/","chia sẻ","v"]]},
+{t:"✨ Tính từ",w:[
+ ["favourite","/ˈfeɪvərɪt/","yêu thích nhất","adj"],
+ ["smart","/smɑːt/","bảnh bao, gọn gàng; thông minh","adj"],
+ ["heavy","/ˈhevi/","nặng","adj"],
+ ["international","/ˌɪntəˈnæʃnəl/","quốc tế","adj"]]},
+{t:"🎒 Đồ dùng học tập",w:[
+ ["school bag","/skuːl bæɡ/","cặp sách","n"],
+ ["pencil case","/ˈpensl keɪs/","hộp bút","n"],
+ ["pencil sharpener","/ˈpensl ˈʃɑːpnə/","cái gọt bút chì","n"],
+ ["rubber","/ˈrʌbə/","cục tẩy","n"],
+ ["ruler","/ˈruːlə/","thước kẻ","n"],
+ ["compass","/ˈkʌmpəs/","com-pa","n"],
+ ["calculator","/ˈkælkjuleɪtə/","máy tính cầm tay","n"],
+ ["notebook","/ˈnəʊtbʊk/","vở ghi chép","n"]]}
+];
+
+/* ---------- Hiển thị từ mới ---------- */
+var curCard=null;
+function markCard(c){if(curCard)curCard.classList.remove("now");curCard=c;if(c)c.classList.add("now");if(!c)$("#scr").classList.remove("en","vi")}
+function showWord(w,card,part){$("#scrTip").style.display="none";$("#scrW").textContent=w[0];$("#scrI").textContent=w[1];$("#scrV").textContent=w[2];
+ var s=$("#scr");s.classList.toggle("en",part==="en");s.classList.toggle("vi",part==="vi");markCard(card)}
+function wordItems(list){var vi=biOn&&hasVi(),out=[];
+ if(biOn&&!vi&&!viWarned){viWarned=true;$("#vNote").textContent="Máy này chưa có giọng tiếng Việt nên trang chỉ đọc tiếng Anh. Xem hướng dẫn cài giọng ở mục ⚙️.";$("#voiceBox").open=true}
+ list.forEach(function(x){var w=x.w,c=x.card;
+  out.push({t:w[0],lang:"en-US",gap:vi?250:600,show:function(){showWord(w,c,"en")}});
+  if(vi)out.push({t:w[2].replace(/[()]/g,"").replace(/;/g,","),lang:"vi-VN",gap:600,show:function(){showWord(w,c,"vi")}})});
+ return out}
+var ALL=[];
+VG.forEach(function(g){var h=el("h2",null,g.t),cnt=el("span","cnt",g.w.length+" từ"),gb=el("button","btn alt sm","▶ Nghe nhóm này");h.appendChild(cnt);h.appendChild(gb);
+ var grid=el("div","words"),mine=[];
+ g.w.forEach(function(w){var c=el("div","w"),b=el("button","spk","🔊");b.setAttribute("aria-label","Nghe "+w[0]);
+  var d=el("div"),t=el("b",null,w[0]);d.appendChild(t);d.appendChild(document.createTextNode(" "));d.appendChild(el("i",null,w[1]));d.appendChild(el("em",null,w[3]));d.appendChild(el("span","vi",w[2]));
+  c.appendChild(b);c.appendChild(d);grid.appendChild(c);
+  var x={w:w,card:c};mine.push(x);ALL.push(x);
+  b.onclick=function(e){e.stopPropagation();play(wordItems([x]))};
+  c.onclick=function(){if(document.body.classList.contains("hidevi"))c.classList.toggle("peek")}});
+ gb.onclick=function(){play(wordItems(mine))};
+ $("#vgroups").appendChild(h);$("#vgroups").appendChild(grid)});
+$("#allBtn").onclick=function(){play(wordItems(ALL))};
+$("#stopBtn").onclick=stop;
+function biTxt(){$("#biBtn").textContent="Đọc nghĩa tiếng Việt: "+(biOn?"bật":"tắt")}
+$("#biBtn").onclick=function(){biOn=!biOn;store("e6u1bi",biOn?"1":"0");biTxt()};biTxt();
+$("#hideBtn").onclick=function(){var on=document.body.classList.toggle("hidevi");document.querySelectorAll(".w.peek").forEach(function(c){c.classList.remove("peek")});
+ this.textContent=on?"Hiện lại nghĩa":"Che nghĩa để tự kiểm tra";if(on)$("#scrV").textContent=""};
+
+/* Cụm từ */
+var COL=[["play",["football","the piano","sports"]],["do",["homework","exercise"]],["have",["lunch","lessons"]],["study",["English","history","science","new words"]],["wear",["a uniform"]]];
+(function(){var t=$("#colTbl"),hr=el("tr"),br=el("tr");COL.forEach(function(c){hr.appendChild(el("th",null,c[0]));var td=el("td");
+ c[1].forEach(function(o){var b=el("button","chip",o);b.onclick=function(){sayEn(c[0]+" "+o)};td.appendChild(b);td.appendChild(el("br"))});br.appendChild(td)});
+ t.appendChild(hr);t.appendChild(br)})();
+
+/* Phát âm */
+var SND=[["/ɑː/","như “a” kéo dài, mở miệng rộng",["smart","art","class","carton","large","start"]],["/ʌ/","như “ă” ngắn, gọn",["subject","study","Monday","compass","brother","lunch"]]];
+SND.forEach(function(s){var c=el("div","card"),h=el("div");h.appendChild(el("b","ph",s[0]));h.appendChild(document.createTextNode(" – "+s[1]));c.appendChild(h);
+ s[2].forEach(function(w){var b=el("button","chip",w);b.onclick=function(){sayEn(w)};c.appendChild(b)});
+ var all=el("button","btn alt sm","▶ Nghe cả dãy");all.style.marginTop="6px";all.style.display="block";all.onclick=function(){play(s[2].map(function(w){return{t:w,lang:"en-US",gap:500}}))};c.appendChild(all);
+ $("#sndBox").appendChild(c)});
+
+/* ---------- Cài đặt giọng ---------- */
+function fillSel(id,p){var s=$(id),v=voices(p);s.innerHTML="";if(!v.length){s.appendChild(el("option",null,"Không tìm thấy giọng"));return}var cur=pickVoice(p);
+ v.forEach(function(x){var o=el("option",null,x.name+" ("+x.lang+")");o.value=x.name;if(cur&&x.name===cur.name)o.selected=true;s.appendChild(o)});
+ s.onchange=function(){store("e6v_"+p,s.value)}}
+function fillAll(){fillSel("#enSel","en");fillSel("#viSel","vi");if(viWarned)return;var e=voices("en").length,v=voices("vi").length;
+ $("#vNote").textContent="Tìm thấy "+e+" giọng tiếng Anh, "+v+" giọng tiếng Việt."+(v?"":" Cài giọng Việt: Android → Cài đặt → Chuyển văn bản thành giọng nói → tải Tiếng Việt; iPhone → Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt; Windows → Settings → Time & language → Speech → thêm Vietnamese.")}
+fillAll();setTimeout(fillAll,700);try{if(synth)synth.onvoiceschanged=fillAll}catch(e){}
+function syncRate(){$("#rateS").value=rate;$("#rateTxt").textContent=rate.toFixed(2);store("e6u1rate",rate)}
+$("#rateS").oninput=function(){rate=+this.value;syncRate()};syncRate();
+$("#enTest").onclick=function(){sayEn("Hello! This is my new school.")};
+$("#viTest").onclick=function(){if(!hasVi()){alert("Máy này chưa có giọng tiếng Việt.");return}play([{t:"Xin chào, chúng ta cùng học tiếng Anh.",lang:"vi-VN"}])};
+
+/* ---------- Bài tập ----------
+   k: v = Từ vựng, p = Phát âm, g = Ngữ pháp
+   câu: q = đề, o = lựa chọn (không có thì tự gõ), a = đáp án (chuỗi hoặc mảng), listen = câu/từ đọc cho nghe */
+var VE=[
+{k:"v",t:"Chọn nghĩa đúng của từ",q:[
+ {q:"boarding school",o:["trường quốc tế","trường nội trú","bể bơi"],a:"trường nội trú",h:"Học sinh trường này ăn, ngủ và học luôn ở trường.",g:"boarding school = trường nội trú: học sinh sống và học ngay tại trường (như trường Sunrise ở Sydney). Còn “trường quốc tế” là international school, “bể bơi” là swimming pool."},
+ {q:"classmate",o:["bạn cùng lớp","giáo viên","hàng xóm"],a:"bạn cùng lớp",h:"Tách từ ra: class (lớp) + mate (bạn).",g:"class = lớp, mate = bạn → classmate = bạn cùng lớp. Giáo viên là teacher, hàng xóm là neighbour."},
+ {q:"uniform",o:["thời khoá biểu","cặp sách","đồng phục"],a:"đồng phục",h:"Đây là thứ học sinh mặc giống nhau khi đến trường.",g:"uniform = đồng phục. Ví dụ: We always look smart in our uniforms (Chúng mình luôn trông gọn gàng trong bộ đồng phục). Cặp sách là school bag, thời khoá biểu là timetable."},
+ {q:"rubber",o:["cục tẩy","thước kẻ","com-pa"],a:"cục tẩy",h:"Đồ dùng để xoá nét bút chì.",g:"rubber = cục tẩy. Thước kẻ là ruler, com-pa là compass."},
+ {q:"knock",o:["nhớ","gõ (cửa)","chia sẻ"],a:"gõ (cửa)",h:"Việc em làm trước khi vào phòng người khác: cốc, cốc!",g:"knock = gõ (cửa). Ví dụ: Knock on the door, please. Nhớ là remember, chia sẻ là share."},
+ {q:"favourite",o:["nặng","quốc tế","yêu thích nhất"],a:"yêu thích nhất",h:"My favourite subject is English = Môn em … nhất là tiếng Anh.",g:"favourite = yêu thích nhất. Ví dụ: My favourite subject is English. Nặng là heavy, quốc tế là international."}]},
+{k:"v",t:"Nghe và chọn từ em nghe được",q:[
+ {q:"Từ em nghe là:",listen:"compass",o:["calculator","compass","rubber"],a:"compass",h:"Từ này có 2 âm tiết, bắt đầu bằng âm /k/: /ˈkʌm-pəs/. Bấm 🔊 nghe lại nhé.",g:"compass /ˈkʌmpəs/ = com-pa, có 2 âm tiết. calculator /ˈkæl-kju-leɪ-tə/ dài 4 âm tiết. rubber /ˈrʌbə/ bắt đầu bằng âm /r/."},
+ {q:"Từ em nghe là:",listen:"pencil sharpener",o:["pencil case","school bag","pencil sharpener"],a:"pencil sharpener",h:"Có 2 từ, từ thứ hai bắt đầu bằng âm /ʃ/ (giống “sh”). Bấm 🔊 nghe lại nhé.",g:"pencil sharpener /ˈpensl ˈʃɑːpnə/ = cái gọt bút chì. pencil case (hộp bút) có từ sau là /keɪs/. school bag (cặp sách) không có từ pencil."},
+ {q:"Từ em nghe là:",listen:"notebook",o:["notebook","ruler","homework"],a:"notebook",h:"Phần cuối của từ nghe giống “book” /bʊk/.",g:"notebook = note (ghi chép) + book (quyển) = vở ghi. ruler /ˈruːlə/ là thước kẻ. homework /ˈhəʊmwɜːk/ có phần cuối là “work”."},
+ {q:"Từ em nghe là:",listen:"interview",o:["international","interview","uniform"],a:"interview",h:"Phần cuối của từ nghe giống “view” /vjuː/.",g:"interview /ˈɪntəvjuː/ = phỏng vấn. international có phần cuối /ˈnæʃnəl/, uniform có phần cuối /fɔːm/."},
+ {q:"Từ em nghe là:",listen:"classmate",o:["classmate","calculator","compass"],a:"classmate",h:"Phần cuối của từ nghe giống “mate” /meɪt/.",g:"classmate /ˈklɑːsmeɪt/ = bạn cùng lớp. Cả 3 từ đều bắt đầu bằng âm /k/, nên em phải nghe kỹ phần cuối: classmate có /meɪt/."}]},
+{k:"v",t:"Viết từ tiếng Anh theo nghĩa",q:[
+ {q:"thước kẻ → ___",a:"ruler",h:"Từ có 5 chữ cái: r _ _ _ r.",g:"thước kẻ = ruler /ˈruːlə/, viết là r-u-l-e-r."},
+ {q:"bể bơi → ___",a:"swimming pool",h:"Gồm 2 từ: swimming (bơi) + một từ có nghĩa là “hồ, bể”: p _ _ l.",g:"bể bơi = swimming pool. swim (bơi) → swimming (nhân đôi chữ m rồi thêm -ing), pool = hồ, bể. Nhớ viết cách ra thành 2 từ."},
+ {q:"môn học → ___",a:"subject",h:"Từ có 7 chữ cái: s u _ j _ _ t.",g:"môn học = subject /ˈsʌbdʒɪkt/, viết là s-u-b-j-e-c-t. Ví dụ: My favourite subject is English."},
+ {q:"bài tập về nhà → ___",a:"homework",h:"Ghép 2 từ: home (nhà) + work (việc), viết liền.",g:"bài tập về nhà = homework = home + work, viết liền thành 1 từ. Ta nói do homework (làm bài tập về nhà)."},
+ {q:"máy tính cầm tay → ___",a:"calculator",h:"Bắt đầu bằng calcu…, kết thúc bằng …tor.",g:"máy tính cầm tay = calculator /ˈkælkjuleɪtə/, viết là c-a-l-c-u-l-a-t-o-r."}]},
+{k:"v",t:"Điền từ: homework, football, lessons, exercise, science",q:[
+ {q:"Vy and I often do our ___ after school.",o:["homework","lessons","science"],a:"homework",h:"Trước chỗ trống có động từ do. Sau giờ học (after school), em làm gì ở nhà?",g:"do homework = làm bài tập về nhà. Câu này nghĩa là: “Vy và mình thường làm bài tập về nhà sau giờ học.” lessons thường đi với have, science thường đi với study."},
+ {q:"Nick plays ___ for the school team.",o:["exercise","football","science"],a:"football",h:"Có động từ plays và “school team” (đội của trường) → đây là một môn thể thao.",g:"play football = chơi bóng đá. Câu này nghĩa là: “Nick chơi bóng đá cho đội của trường.” Môn thể thao chơi với bóng thì dùng play."},
+ {q:"Mrs Nguyen teaches all my history ___.",o:["lessons","homework","football"],a:"lessons",h:"history ___ = các tiết học môn lịch sử. Cô giáo dạy cái gì?",g:"history lessons = các tiết lịch sử. Câu này nghĩa là: “Cô Nguyên dạy tất cả các tiết lịch sử của mình.” Thầy cô dạy (teach) các tiết học (lessons)."},
+ {q:"They are healthy. They do ___ every day.",o:["science","exercise","lessons"],a:"exercise",h:"Câu đầu nói họ khoẻ mạnh (healthy). Mỗi ngày làm gì thì khoẻ?",g:"do exercise = tập thể dục. Câu này nghĩa là: “Họ khoẻ mạnh. Họ tập thể dục mỗi ngày.”"},
+ {q:"I study maths, English and ___ on Mondays.",o:["football","homework","science"],a:"science",h:"maths, English and ___: câu đang kể tên các môn học.",g:"Câu kể các môn học: toán, tiếng Anh và khoa học (science). football là môn thể thao, homework là bài tập về nhà, cả hai đều không phải môn học trên lớp."}]},
+{k:"v",t:"Ghép động từ với cụm từ phù hợp",q:[
+ {q:"study ...",o:["lunch","the piano","new words","exercise"],a:"new words",h:"study = học. Trong 4 lựa chọn, cái nào em có thể “học”?",g:"study new words = học từ mới. Còn lại: have lunch (ăn trưa), play the piano (chơi đàn), do exercise (tập thể dục)."},
+ {q:"do ...",o:["exercise","a uniform","the piano","lunch"],a:"exercise",h:"Chọn một hoạt động vận động cơ thể.",g:"do exercise = tập thể dục. Còn lại: wear a uniform (mặc đồng phục), play the piano (chơi đàn), have lunch (ăn trưa)."},
+ {q:"play ...",o:["lunch","the piano","a uniform","new words"],a:"the piano",h:"play dùng với môn thể thao và nhạc cụ.",g:"play the piano = chơi đàn piano. Với nhạc cụ ta dùng play the + tên nhạc cụ: play the piano, play the guitar."},
+ {q:"have ...",o:["new words","a uniform","the piano","lunch"],a:"lunch",h:"have dùng cho bữa ăn: have breakfast, have dinner…",g:"have lunch = ăn trưa. Với các bữa ăn ta dùng have: have breakfast (ăn sáng), have lunch (ăn trưa), have dinner (ăn tối)."},
+ {q:"wear ...",o:["exercise","lunch","new words","a uniform"],a:"a uniform",h:"wear = mặc (quần áo). Trong 4 lựa chọn, cái nào mặc được?",g:"wear a uniform = mặc đồng phục. Chỉ có uniform là quần áo để mặc."}]},
+{k:"p",t:"Nghe và chọn từ có âm được hỏi",r:"/ɑː/: đọc như “a” kéo dài, mở rộng miệng. Hay gặp ở chữ ar (art, smart, large) và chữ a trong class.<br>/ʌ/: đọc như “ă” ngắn. Hay gặp ở chữ u (study, lunch) và chữ o (Monday, compass, brother).",q:[
+ {q:"Từ nào có âm /ɑː/?",listen:"class. study",o:["class","study"],a:"class",h:"/ɑː/ là âm “a” kéo dài. Đọc to cả hai từ và nghe xem từ nào có âm a dài.",g:"class /klɑːs/ có âm /ɑː/ (a dài). study /ˈstʌdi/ có âm /ʌ/ (ă ngắn, viết bằng chữ u)."},
+ {q:"Từ nào có âm /ʌ/?",listen:"art. Monday",o:["art","Monday"],a:"Monday",h:"/ʌ/ là âm “ă” ngắn. Chữ o trong Monday đọc gần như “ă”.",g:"Monday /ˈmʌndeɪ/ có âm /ʌ/ dù viết bằng chữ o. art /ɑːt/ có chữ ar nên đọc /ɑː/. Một số từ chữ o đọc /ʌ/: Monday, brother, mother, compass."},
+ {q:"Từ nào có âm /ɑː/?",listen:"subject. smart",o:["subject","smart"],a:"smart",h:"Chữ ar thường đọc là /ɑː/.",g:"smart /smɑːt/ có chữ ar nên đọc /ɑː/. subject /ˈsʌbdʒɪkt/ có chữ u đọc /ʌ/."},
+ {q:"Từ nào có âm /ʌ/?",listen:"compass. carton",o:["compass","carton"],a:"compass",h:"carton có chữ ar → âm a dài. Vậy từ còn lại thì sao?",g:"compass /ˈkʌmpəs/: chữ o đọc /ʌ/ (ă ngắn). carton /ˈkɑːtn/ có chữ ar nên đọc /ɑː/."},
+ {q:"Từ nào có âm /ʌ/?",listen:"lunch. large",o:["large","lunch"],a:"lunch",h:"Chữ u trong lunch đọc ngắn như “ă”.",g:"lunch /lʌntʃ/ có âm /ʌ/. large /lɑːdʒ/ có chữ ar nên đọc /ɑː/."}]}
+];
+var KN={v:["Từ vựng","v"],p:["Phát âm","p"],g:["Ngữ pháp",""]};
+/* ---------- NGỮ PHÁP THEO DẠNG ----------
+   th: lý thuyết (HTML) · ex: ví dụ [câu (phần trong [] được in đậm), nghĩa] · mi: lỗi hay gặp [sai, đúng, vì sao]
+   câu hỏi: o = trắc nghiệm, w = sắp xếp từ (đúng thứ tự), không có o/w = tự gõ */
+var D=[
+{s:"Khẳng định",t:"Dạng 1. Thì hiện tại đơn – Câu khẳng định",
+ th:'<p><b>Dùng khi nào?</b> Nói về thói quen, việc lặp đi lặp lại hằng ngày, hoặc một sự thật.</p><p><b>Dấu hiệu nhận biết:</b> every day, every week, on Mondays, at weekends, always, usually, often, sometimes…</p><div class="tw"><table><tr><th>Chủ ngữ</th><th>Động từ</th><th>Ví dụ</th></tr><tr><td>I / You / We / They<br><small>danh từ số nhiều: my friends, students…</small></td><td>giữ <b>nguyên mẫu</b></td><td>We <b>go</b> to school.</td></tr><tr><td>He / She / It<br><small>1 người, 1 vật: Duy, my school…</small></td><td>thêm <b>s / es</b></td><td>He <b>goes</b> to school.</td></tr></table></div><p><b>Cách thêm s / es:</b></p><ul><li>Phần lớn thêm <b>s</b>: like → like<b>s</b>, play → play<b>s</b>, ride → ride<b>s</b></li><li>Tận cùng <b>-o, -s, -sh, -ch, -x</b> → thêm <b>es</b>: go → go<b>es</b>, watch → watch<b>es</b>, teach → teach<b>es</b></li><li>Phụ âm + <b>y</b> → bỏ y, thêm <b>ies</b>: study → stud<b>ies</b></li><li>Đặc biệt: <b>have → has</b></li></ul>',
+ ex:[["We usually [go] to school by bus.","Chúng mình thường đi học bằng xe buýt."],["Duy [cycles] to school every day.","Duy đạp xe đến trường mỗi ngày."],["My school [has] a large playground.","Trường mình có một sân chơi rộng."],["Mr Nam [teaches] history.","Thầy Nam dạy môn lịch sử."],["She [studies] English on Mondays.","Bạn ấy học tiếng Anh vào thứ Hai."]],
+ mi:[["Duy cycle to school.","Duy cycles to school.","Duy = he nên phải thêm s."],["My friends plays football.","My friends play football.","My friends là số nhiều (= they) nên giữ nguyên."],["He haves a new bag.","He has a new bag.","have đổi thành has, không có dạng haves."]],
+ g:[{t:"Chọn dạng đúng của động từ",q:[
+  {q:"We ___ new subjects this school year.",o:["have","has","having"],a:"have",h:"Chủ ngữ là We → động từ giữ nguyên.",g:"We + động từ nguyên mẫu → We have. has chỉ dùng cho he/she/it. Nghĩa: “Chúng mình có môn học mới trong năm học này.”"},
+  {q:"Duy ___ to school every day.",o:["cycling","cycle","cycles"],a:"cycles",h:"Duy là 1 người (= he), lại có every day.",g:"Duy = he → thêm s: cycle → cycles. cycling không đứng một mình làm động từ chính được."},
+  {q:"My friends ___ football after school.",o:["play","plays"],a:"play",h:"My friends (các bạn của mình) là số nhiều, giống they.",g:"Số nhiều (= they) → động từ giữ nguyên: My friends play. Nghĩa: “Các bạn mình chơi bóng đá sau giờ học.”"},
+  {q:"Phong ___ English very much.",o:["like","likes"],a:"likes",h:"Phong là 1 người (= he).",g:"Phong = he → like thêm s thành likes. Nghĩa: “Phong rất thích tiếng Anh.”"},
+  {q:"My school ___ a big library.",o:["have","has","haves"],a:"has",h:"My school = it. have là động từ đặc biệt.",g:"it → have đổi thành has. Không có dạng haves. Nghĩa: “Trường mình có một thư viện lớn.”"}]},
+ {t:"Viết dạng đúng của động từ trong ngoặc",q:[
+  {q:"He (come) ___ from Da Nang.",a:"comes",h:"Chủ ngữ He → thêm s.",g:"He + comes. Nghĩa: “Bạn ấy đến từ Đà Nẵng.”"},
+  {q:"Mr Nam (teach) ___ history at my school.",a:"teaches",h:"Mr Nam = he. teach tận cùng bằng -ch.",g:"Tận cùng -ch thì thêm es: teach → teaches."},
+  {q:"She (study) ___ English on Mondays.",a:"studies",h:"study tận cùng bằng phụ âm d + y.",g:"Phụ âm + y → bỏ y, thêm ies: study → studies."},
+  {q:"My brother (watch) ___ TV in the evening.",a:"watches",h:"My brother = he. watch tận cùng bằng -ch.",g:"watch → watches. Nghĩa: “Anh trai mình xem TV vào buổi tối.”"},
+  {q:"We often (ride) ___ our bicycles to school.",a:"ride",h:"Chủ ngữ We → giữ nguyên. often không làm thay đổi động từ.",g:"We + ride (không thêm s). Nghĩa: “Chúng mình thường đạp xe đến trường.”"},
+  {q:"Vy (go) ___ home at 4 p.m. every day.",a:"goes",h:"Vy = she. go tận cùng bằng -o.",g:"Tận cùng -o thì thêm es: go → goes."}]},
+ {t:"Sắp xếp từ thành câu",q:[
+  {q:"Duy đạp xe đến trường mỗi ngày.",w:["Duy","cycles","to","school","every","day"],h:"Bắt đầu bằng chủ ngữ Duy, ngay sau đó là động từ cycles.",g:"Trật tự câu: Chủ ngữ (Duy) + động từ (cycles) + nơi chốn (to school) + thời gian (every day)."},
+  {q:"Trường mình có một thư viện lớn.",w:["My","school","has","a","big","library"],h:"Chủ ngữ là My school, động từ là has.",g:"My school + has + a big library. Tính từ big đứng trước danh từ library."},
+  {q:"Thầy Nam dạy lịch sử.",w:["Mr","Nam","teaches","history"],h:"Chủ ngữ là Mr Nam.",g:"Mr Nam + teaches + history."}]}]},
+
+{s:"Phủ định",t:"Dạng 2. Thì hiện tại đơn – Câu phủ định",
+ th:'<div class="tw"><table><tr><th>Chủ ngữ</th><th>Phủ định</th><th>Ví dụ</th></tr><tr><td>I / You / We / They</td><td><b>don’t</b> (= do not) + động từ nguyên mẫu</td><td>I <b>don’t like</b> maths.</td></tr><tr><td>He / She / It</td><td><b>doesn’t</b> (= does not) + động từ nguyên mẫu</td><td>She <b>doesn’t like</b> maths.</td></tr></table></div><p>⭐ Sau <b>don’t / doesn’t</b>, động từ <b>luôn trở về nguyên mẫu</b> (bỏ s/es): She like<b>s</b> → She doesn’t <b>like</b>.</p>',
+ ex:[["I [don’t like] school lunch very much.","Mình không thích bữa trưa ở trường lắm."],["She [doesn’t have] a brother.","Bạn ấy không có anh em trai."],["Students at Palmer School [don’t wear] uniforms.","Học sinh trường Palmer không mặc đồng phục."],["Vy [doesn’t go] to school on Sundays.","Vy không đi học vào Chủ nhật."]],
+ mi:[["She doesn’t has a brother.","She doesn’t have a brother.","Sau doesn’t, động từ trở về nguyên mẫu."],["He don’t like maths.","He doesn’t like maths.","He thì dùng doesn’t."],["I not like football.","I don’t like football.","Phải có don’t, không dùng not một mình."]],
+ g:[{t:"Chọn đáp án đúng",q:[
+  {q:"My friend has a sister, but she ___ a brother.",o:["not has","don’t have","doesn’t have"],a:"doesn’t have",h:"Chủ ngữ là she. Phủ định của she dùng doesn’t.",g:"she → doesn’t + động từ nguyên mẫu → she doesn’t have. “not has” sai vì thiếu doesn’t; don’t dùng cho I/you/we/they."},
+  {q:"I ___ like school lunch very much.",o:["don’t","doesn’t"],a:"don’t",h:"Chủ ngữ là I.",g:"I → don’t + like. Nghĩa: “Mình không thích bữa trưa ở trường lắm.”"},
+  {q:"Vy ___ go to school on Sundays.",o:["don’t","doesn’t"],a:"doesn’t",h:"Vy là 1 bạn (= she).",g:"she → doesn’t + go (nguyên mẫu)."},
+  {q:"Students at Palmer School ___ wear uniforms.",o:["don’t","doesn’t"],a:"don’t",h:"Students (các học sinh) là số nhiều.",g:"Số nhiều (= they) → don’t wear."}]},
+ {t:"Tìm lỗi sai trong câu",q:[
+  {q:"“He don’t like maths.” Từ nào sai?",o:["He","don’t","like"],a:"don’t",h:"Chủ ngữ là He thì phủ định dùng gì?",g:"He → doesn’t. Câu đúng: He doesn’t like maths."},
+  {q:"“She doesn’t has a new bike.” Từ nào sai?",o:["doesn’t","has","bike"],a:"has",h:"Sau doesn’t, động từ phải ở dạng nào?",g:"Sau doesn’t dùng động từ nguyên mẫu → have. Câu đúng: She doesn’t have a new bike."},
+  {q:"“My friends doesn’t walk to school.” Từ nào sai?",o:["friends","doesn’t","walk"],a:"doesn’t",h:"My friends là số ít hay số nhiều?",g:"My friends là số nhiều (= they) → don’t. Câu đúng: My friends don’t walk to school."}]},
+ {t:"Viết dạng phủ định của động từ",q:[
+  {q:"He (not go) ___ to school by bus.",a:["doesn’t go","does not go"],h:"He → doesn’t + động từ nguyên mẫu.",g:"He doesn’t go to school by bus. Không viết doesn’t goes."},
+  {q:"We (not have) ___ maths on Fridays.",a:["don’t have","do not have"],h:"Chủ ngữ We → don’t.",g:"We don’t have maths on Fridays."},
+  {q:"Lan (not like) ___ football.",a:["doesn’t like","does not like"],h:"Lan = she.",g:"Lan doesn’t like football. Sau doesn’t, like giữ nguyên."}]},
+ {t:"Sắp xếp từ thành câu",q:[
+  {q:"Bạn ấy không có anh em trai.",w:["She","doesn’t","have","a","brother"],h:"Chủ ngữ + doesn’t + động từ nguyên mẫu.",g:"She + doesn’t + have + a brother."},
+  {q:"Mình không thích bữa trưa ở trường.",w:["I","don’t","like","school","lunch"],h:"I + don’t + like…",g:"I + don’t + like + school lunch."}]}]},
+
+{s:"Câu hỏi Yes/No",t:"Dạng 3. Câu hỏi Yes/No và câu trả lời ngắn",
+ th:'<div class="tw"><table><tr><th>Câu hỏi</th><th>Trả lời có</th><th>Trả lời không</th></tr><tr><td><b>Do</b> + I/you/we/they + động từ nguyên mẫu?</td><td>Yes, I/we/they <b>do</b>.</td><td>No, I/we/they <b>don’t</b>.</td></tr><tr><td><b>Does</b> + he/she/it + động từ nguyên mẫu?</td><td>Yes, he/she/it <b>does</b>.</td><td>No, he/she/it <b>doesn’t</b>.</td></tr></table></div><p>⭐ Sau <b>Do / Does</b>, động từ ở dạng nguyên mẫu: Does she <b>like</b>…? (không viết likes)</p><p>⭐ Câu trả lời ngắn chỉ dùng do / does / don’t / doesn’t, không lặp lại động từ chính.</p><p>⭐ Hỏi “Do <b>you</b>…?” thì trả lời bằng <b>I</b>: Yes, I do.</p>',
+ ex:[["[Do] you have any new friends? – Yes, I [do].","Bạn có bạn mới nào không? – Có."],["[Does] Vy walk to school with you? – Yes, she [does].","Vy có đi bộ đến trường cùng bạn không? – Có."],["[Do] you learn Russian? – No, I [don’t].","Bạn có học tiếng Nga không? – Không."],["[Does] Duy live near here? – Yes, he [does].","Duy có sống gần đây không? – Có."]],
+ mi:[["Does she likes music?","Does she like music?","Sau Does, động từ ở dạng nguyên mẫu."],["Are you like music?","Do you like music?","like là động từ thường nên dùng Do, không dùng Are."],["Do you play football? – Yes, I play.","Yes, I do.","Câu trả lời ngắn dùng do / does."]],
+ g:[{t:"Chọn đáp án đúng",q:[
+  {q:"___ you have any new friends?",o:["Do","Does","Are"],a:"Do",h:"Chủ ngữ là you, động từ chính là have (động từ thường).",g:"Câu hỏi với I/you/we/they dùng Do: Do you have…? Does dùng cho he/she/it. Are dùng với to be, không đi cùng động từ thường."},
+  {q:"___ Vy walk to school with you?",o:["Do","Does","Is"],a:"Does",h:"Vy là 1 bạn (= she).",g:"Vy = she → Does Vy walk…? Sau Does, walk giữ nguyên."},
+  {q:"Does Phong play football? – Yes, he ___.",o:["do","does","plays"],a:"does",h:"Câu hỏi dùng Does, chủ ngữ là he.",g:"Does…? → Yes, he does. Không trả lời “Yes, he plays”."},
+  {q:"Do your friends wear uniforms? – No, they ___.",o:["don’t","doesn’t","aren’t"],a:"don’t",h:"Câu hỏi dùng Do, câu trả lời với they.",g:"Do…? → No, they don’t."},
+  {q:"Does she ___ English?",o:["like","likes","liking"],a:"like",h:"Sau Does, động từ ở dạng nào?",g:"Does + she + like (nguyên mẫu). Không viết likes vì Does đã “mang” s rồi."}]},
+ {t:"Điền từ còn thiếu",q:[
+  {q:"___ Duy live near here? – Yes, he does.",a:"does",h:"Chủ ngữ Duy = he. Câu trả lời cũng dùng does.",g:"Does Duy live near here? – Yes, he does."},
+  {q:"– Do you like music? – Yes, I ___.",a:"do",h:"Câu hỏi bắt đầu bằng Do.",g:"Do you…? → Yes, I do."},
+  {q:"– Does Mai have a calculator? – No, she ___.",a:["doesn’t","does not"],h:"Câu hỏi dùng Does, câu trả lời là “không”.",g:"Does…? → No, she doesn’t (= does not)."}]},
+ {t:"Sắp xếp từ thành câu hỏi",q:[
+  {q:"Bạn có chơi bóng đá không?",w:["Do","you","play","football"],h:"Câu hỏi bắt đầu bằng Do.",g:"Do + you + play + football?"},
+  {q:"Vy có đi bộ đến trường không?",w:["Does","Vy","walk","to","school"],h:"Vy = she nên câu bắt đầu bằng Does.",g:"Does + Vy + walk + to school?"}]}]},
+
+{s:"Câu hỏi Wh-",t:"Dạng 4. Câu hỏi có từ để hỏi (Where, What, When, How…)",
+ th:'<p><b>Công thức:</b> <span class="fm">Từ để hỏi + do / does + chủ ngữ + động từ nguyên mẫu?</span></p><div class="tw"><table><tr><th>Từ để hỏi</th><th>Nghĩa</th><th>Câu trả lời thường là</th></tr><tr><td>Where</td><td>ở đâu</td><td>nơi chốn: near here, in Ha Noi</td></tr><tr><td>What</td><td>cái gì</td><td>sự vật, việc làm</td></tr><tr><td>What time</td><td>mấy giờ</td><td>giờ: at 4 p.m.</td></tr><tr><td>When</td><td>khi nào</td><td>thời gian: on Mondays</td></tr><tr><td>How</td><td>bằng cách nào</td><td>phương tiện: by bike, on foot</td></tr></table></div><p>⭐ Chủ ngữ he/she/it → <b>does</b>; I/you/we/they → <b>do</b>.</p><p>⭐ Mẹo: nhìn câu trả lời để chọn từ để hỏi.</p>',
+ ex:[["[Where do] you live? – I live near here.","Bạn sống ở đâu? – Mình sống gần đây."],["[What time does] Duy go home? – He goes home at 4 p.m.","Duy về nhà lúc mấy giờ? – Lúc 4 giờ chiều."],["[How do] you go to school? – I go by bike.","Bạn đi học bằng gì? – Mình đi xe đạp."],["[When do] you have English? – On Mondays.","Khi nào bạn học tiếng Anh? – Vào thứ Hai."]],
+ mi:[["Where you live?","Where do you live?","Thiếu do."],["Where does he lives?","Where does he live?","Sau does, động từ ở dạng nguyên mẫu."]],
+ g:[{t:"Chọn đáp án đúng",q:[
+  {q:"I live near here. Where ___ live?",o:["do you","you","are you"],a:"do you",h:"Câu hỏi có động từ thường (live) thì cần trợ động từ do/does.",g:"Từ để hỏi + do + you + live? → Where do you live? “are you live” sai vì không dùng are với động từ thường."},
+  {q:"___ does Duy go home? – At 4 p.m.",o:["Where","What time","Who"],a:"What time",h:"Câu trả lời là giờ (4 p.m.).",g:"Hỏi giờ thì dùng What time."},
+  {q:"___ do you go to school? – By bike.",o:["How","What","Who"],a:"How",h:"Câu trả lời là phương tiện (by bike).",g:"Hỏi phương tiện, bằng cách nào thì dùng How."},
+  {q:"___ do you have English? – On Mondays.",o:["Where","When","Who"],a:"When",h:"Câu trả lời là thời gian (On Mondays).",g:"Hỏi khi nào thì dùng When."},
+  {q:"Where ___ Mai live?",o:["do","does"],a:"does",h:"Mai là 1 bạn (= she).",g:"Mai = she → does: Where does Mai live?"},
+  {q:"When ___ go on holiday each year?",o:["do you usually","you usually"],a:"do you usually",h:"Câu hỏi với When và động từ thường thì cần trợ động từ do.",g:"When + do + you + usually + go…? Thiếu do thì câu hỏi sai ngữ pháp."}]},
+ {t:"Điền do hoặc does",q:[
+  {q:"What time ___ Lan get up?",a:"does",h:"Lan = she.",g:"What time does Lan get up?"},
+  {q:"Where ___ your friends play football?",a:"do",h:"your friends là số nhiều (= they).",g:"they → do: Where do your friends play football?"}]},
+ {t:"Sắp xếp từ thành câu hỏi",q:[
+  {q:"Bạn sống ở đâu?",w:["Where","do","you","live"],h:"Bắt đầu bằng từ để hỏi Where.",g:"Where + do + you + live?"},
+  {q:"Duy đi học bằng gì?",w:["How","does","Duy","go","to","school"],h:"Hỏi phương tiện → How. Duy = he → does.",g:"How + does + Duy + go + to school?"}]}]},
+
+{s:"Trạng từ tần suất",t:"Dạng 5. Trạng từ chỉ tần suất",
+ th:'<p><b>Trạng từ tần suất</b> cho biết một việc xảy ra thường xuyên đến mức nào.</p><div class="freq"><div><b>always</b><span style="width:100%"></span><i>luôn luôn (100%)</i></div><div><b>usually</b><span style="width:85%"></span><i>thường xuyên</i></div><div><b>often</b><span style="width:65%"></span><i>thường</i></div><div><b>sometimes</b><span style="width:45%"></span><i>thỉnh thoảng</i></div><div><b>rarely</b><span style="width:12%"></span><i>hiếm khi</i></div><div><b>never</b><span style="width:1%"></span><i>không bao giờ (0%)</i></div></div><p><b>Vị trí trong câu:</b></p><ul><li>Đứng <b>trước động từ thường</b>: I <b>usually get up</b> early.</li><li>Đứng <b>sau động từ to be</b> (am/is/are): She <b>is always</b> late.</li><li>Câu phủ định: don’t/doesn’t + <b>trạng từ</b> + động từ: They don’t <b>often</b> go…</li><li>Câu hỏi: Do/Does + chủ ngữ + <b>trạng từ</b> + động từ? Do you <b>often</b> travel…?</li></ul>',
+ ex:[["Tom [usually takes] the bus to school.","Tom thường đi xe buýt đến trường."],["I [always do] my homework after school.","Mình luôn làm bài tập sau giờ học."],["She [is never] late for school.","Bạn ấy không bao giờ đi học muộn."],["They don’t [often go] to the cinema.","Họ không hay đi xem phim."],["Do you [often travel] at weekends?","Bạn có hay đi chơi xa vào cuối tuần không?"]],
+ mi:[["I get up usually at six.","I usually get up at six.","Trạng từ đứng trước động từ thường."],["She always is late.","She is always late.","Với to be, trạng từ đứng sau is."]],
+ g:[{t:"Chọn trạng từ đúng nghĩa",q:[
+  {q:"Mai đến thư viện cả 7 ngày trong tuần. → She ___ goes to the library.",o:["always","sometimes","never"],a:"always",h:"7 trên 7 ngày tức là 100%.",g:"100% → always (luôn luôn)."},
+  {q:"Nam không bao giờ ăn sáng muộn. → Nam ___ has breakfast late.",o:["often","never","usually"],a:"never",h:"“không bao giờ” = 0%.",g:"never = không bao giờ."},
+  {q:"Lan thỉnh thoảng đi bơi. → Lan ___ goes swimming.",o:["sometimes","always","rarely"],a:"sometimes",h:"“thỉnh thoảng” khoảng 50%.",g:"sometimes = thỉnh thoảng. rarely = hiếm khi, always = luôn luôn."}]},
+ {t:"Chọn vị trí đúng của trạng từ",q:[
+  {q:"I ___ late on Saturdays.",o:["get up usually","usually get up"],a:"usually get up",h:"Trạng từ tần suất đứng TRƯỚC động từ thường.",g:"Chủ ngữ + usually + get up. Nghĩa: “Mình thường dậy muộn vào thứ Bảy.”"},
+  {q:"My mum ___ to work late.",o:["rarely goes","goes rarely"],a:"rarely goes",h:"rarely đứng trước động từ.",g:"My mum + rarely + goes. Động từ vẫn thêm -es vì mum = she."},
+  {q:"She ___ late for school.",o:["is never","never is"],a:"is never",h:"Câu có động từ to be (is) → trạng từ đứng sau to be.",g:"She is never late for school. Với am/is/are, trạng từ đứng SAU."},
+  {q:"___ at weekends?",o:["Often do you travel","Do you often travel"],a:"Do you often travel",h:"Câu hỏi: Do + chủ ngữ + trạng từ + động từ.",g:"Do + you + often + travel? Không đưa often lên đầu câu hỏi."},
+  {q:"What kind of music ___?",o:["usually does Susan listen to","does Susan usually listen to"],a:"does Susan usually listen to",h:"Thứ tự: does + chủ ngữ + trạng từ + động từ.",g:"What kind of music + does + Susan + usually + listen to?"}]},
+ {t:"Viết lại câu, thêm trạng từ trong ngoặc",q:[
+  {q:"I do my homework after school. (always)",a:"I always do my homework after school.",h:"always đặt trước động từ do.",g:"I + always + do my homework after school."},
+  {q:"Tom takes the bus to school. (usually)",a:"Tom usually takes the bus to school.",h:"usually đặt trước động từ takes.",g:"Tom + usually + takes the bus to school."},
+  {q:"She is late for class. (never)",a:"She is never late for class.",h:"Câu có is → trạng từ đứng sau is.",g:"She + is + never + late for class."}]},
+ {t:"Sắp xếp từ thành câu",q:[
+  {q:"Họ không hay đi xem phim.",w:["They","don’t","often","go","to","the","cinema"],h:"Phủ định: don’t + often + động từ.",g:"They + don’t + often + go + to the cinema."},
+  {q:"Bạn có hay đi chơi xa vào cuối tuần không?",w:["Do","you","often","travel","at","weekends"],h:"Do + you + often + động từ…",g:"Do + you + often + travel + at weekends?"}]}]},
+
+{s:"To be hay do/does",t:"Dạng 6. Phân biệt to be (am/is/are) và động từ thường",
+ th:'<div class="tw"><table><tr><th></th><th>Động từ to be<br>(am / is / are)</th><th>Động từ thường<br>(go, have, like, play…)</th></tr><tr><td><b>Đi với</b></td><td>danh từ, tính từ, nơi chốn:<br>is <b>big</b>, are <b>students</b>, is <b>in Ha Noi</b></td><td>hành động: go, play, have, like…</td></tr><tr><td><b>Phủ định</b></td><td>am not / <b>isn’t</b> / <b>aren’t</b></td><td><b>don’t / doesn’t</b> + động từ</td></tr><tr><td><b>Câu hỏi</b></td><td><b>Am / Is / Are</b> + chủ ngữ…?</td><td><b>Do / Does</b> + chủ ngữ + động từ?</td></tr></table></div><p>⭐ <b>Mẹo:</b> Trong câu có động từ hành động (go, have, like, play…) → dùng do / does / don’t / doesn’t. Không có → dùng am / is / are.</p><p>⭐ Không dùng to be và động từ thường cùng nhau: ✗ She <s>is goes</s> · ✗ <s>Are</s> you like…?</p>',
+ ex:[["My new school [isn’t] in the centre of the village.","Trường mới của mình không ở trung tâm làng."],["My school [doesn’t have] a swimming pool.","Trường mình không có bể bơi."],["[Are] you ready? – Yes, I am.","Bạn sẵn sàng chưa? – Rồi."],["[Do] you like music? – Yes, I do.","Bạn có thích âm nhạc không? – Có."]],
+ mi:[["She is goes to school.","She goes to school.","Không dùng is cùng với động từ thường."],["My school doesn’t big.","My school isn’t big.","big là tính từ, câu không có động từ thường nên dùng isn’t."]],
+ g:[{t:"Chọn đáp án đúng",q:[
+  {q:"My new school ___ in the centre of the village.",o:["not","isn’t","doesn’t"],a:"isn’t",h:"Câu nói trường Ở ĐÂU (in the centre), không có động từ hành động.",g:"My school (= it) + to be → is; phủ định là isn’t. doesn’t chỉ đi với động từ thường."},
+  {q:"My school ___ have a swimming pool.",o:["isn’t","doesn’t"],a:"doesn’t",h:"Câu có động từ thường have.",g:"have là động từ thường → doesn’t have."},
+  {q:"___ you ready?",o:["Are","Do"],a:"Are",h:"ready là tính từ, câu không có động từ hành động.",g:"Are you ready? (to be + tính từ)."},
+  {q:"___ you like music?",o:["Are","Do"],a:"Do",h:"like là động từ thường.",g:"Do you like music?"},
+  {q:"Vy and Phong ___ my classmates.",o:["are","do"],a:"are",h:"Sau chỗ trống là danh từ (my classmates), không có động từ hành động.",g:"Vy and Phong (= they) + are + my classmates."},
+  {q:"She ___ to school by bus.",o:["goes","is goes"],a:"goes",h:"Câu chỉ cần 1 động từ.",g:"She goes to school by bus. Không dùng is cùng goes."}]},
+ {t:"Sắp xếp từ thành câu",q:[
+  {q:"Bạn có phải người ở gần đây không?",w:["Are","you","from","around","here"],h:"Câu không có động từ hành động → bắt đầu bằng Are.",g:"Are + you + from around here?"},
+  {q:"Trường mình không có bể bơi.",w:["My","school","doesn’t","have","a","swimming","pool"],h:"have là động từ thường → doesn’t have.",g:"My school + doesn’t + have + a swimming pool."}]}]}
+];
+
+var DC=[["#0a8ea6","#dff3f8","✅"],["#d64545","#fde6e6","⛔"],["#7b5cd6","#ece6fc","❓"],["#1d9a5b","#e0f4e8","🔎"],["#d98200","#fff0d4","⏱️"],["#c2408f","#fbe3f0","⚖️"]];
+var RES={},HELP={},QS={},GCNT=[],curSub=store("e6u1sub")||"A",curD=0;
+
+function expBox(it,open){var d=el("details","exp");if(open)d.open=true;d.appendChild(el("summary",null,"📖 Giải thích"));
+ var p=el("div");p.innerHTML="<b>Đáp án: "+first(it.a)+"</b><br>"+it.g;d.appendChild(p);return d}
+function shuffle(a){var b=a.slice(),n=0;do{for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t}}while(b.join(" ")===a.join(" ")&&++n<20);return b}
+
+function renderQ(id){var Q=QS[id],it=Q.it,box=Q.box;box.innerHTML="";delete RES[id];delete HELP[id];
+ var qt=el("div","qt");if(it.listen){var s=el("button","spk sm","🔊");s.setAttribute("aria-label","Nghe");s.onclick=function(){sayEn(it.listen)};qt.appendChild(s)}
+ qt.appendChild(el("span",null,Q.n+". "+(it.w?"🧩 Xếp các từ thành câu: “"+it.q+"”":it.q)));box.appendChild(qt);
+ var fb=el("div","fb"),hint=el("div","hint"),ans=first(it.a),tries=0;hint.style.display="none";
+ function finish(ok){RES[id]=ok;if(tries)HELP[id]=1;hint.style.display="none";
+  if(ok){fb.className="fb ok";fb.textContent=tries?"✓ Đúng rồi! Em đọc giải thích để nhớ lâu hơn nhé.":"✓ Chính xác!";box.appendChild(expBox(it,tries>0))}
+  else{fb.className="fb no";fb.textContent="✗ Chưa đúng. Em đọc kỹ giải thích bên dưới nhé.";box.appendChild(expBox(it,true))}
+  update()}
+ function wrong(){tries++;if(tries<2){fb.className="fb no";fb.textContent="✗ Chưa đúng. Đọc gợi ý rồi thử lại lần nữa nhé!";hint.innerHTML="💡 <b>Gợi ý:</b> "+it.h;hint.style.display="block";return false}return true}
+ if(it.o){var ctrl=el("div","opts");it.o.forEach(function(t){var b=el("button",null,t);b.type="button";
+   b.onclick=function(){if(id in RES)return;var ok=norm(t)===norm(ans);
+    if(!ok){b.classList.add("no");b.disabled=true;if(!wrong())return}
+    ctrl.querySelectorAll("button").forEach(function(z){z.disabled=true;if(norm(z.textContent)===norm(ans))z.classList.add("ok")});finish(ok)};
+   ctrl.appendChild(b)});box.appendChild(ctrl)}
+ else if(it.w){var line=el("div","line0 empty"),pool=el("div","pool"),tl=el("div","tools"),kb=el("button","btn sm","Kiểm tra"),cl=el("button","btn alt sm","↺ Xếp lại");
+  function ph(){line.classList.toggle("empty",!line.children.length)}
+  shuffle(it.w).forEach(function(t){var b=el("button","tile",t);b.type="button";b.onclick=function(){if(id in RES)return;(b.parentNode===pool?line:pool).appendChild(b);ph()};pool.appendChild(b)});
+  cl.onclick=function(){if(id in RES)return;[].slice.call(line.children).forEach(function(b){pool.appendChild(b)});ph()};
+  kb.onclick=function(){if(id in RES||!line.children.length)return;var s=[].map.call(line.children,function(b){return b.textContent}).join(" "),ok=norm(s)===norm(ans);
+   if(!ok){line.classList.add("shake");setTimeout(function(){line.classList.remove("shake")},500);if(!wrong())return}
+   box.querySelectorAll(".tile").forEach(function(b){b.disabled=true});kb.disabled=cl.disabled=true;line.classList.add(ok?"good":"badl");finish(ok)};
+  tl.appendChild(kb);tl.appendChild(cl);box.appendChild(line);box.appendChild(pool);box.appendChild(tl)}
+ else{var inp=el("input"),ck=el("button","btn","Kiểm tra"),long=ans.split(" ").length>3;inp.placeholder=long?"Gõ cả câu…":"Gõ đáp án…";if(long)inp.classList.add("long");
+  inp.setAttribute("aria-label","Đáp án câu "+Q.n);inp.autocapitalize="off";inp.autocomplete="off";inp.spellcheck=false;ck.style.marginLeft="6px";
+  function check(){if(id in RES||!inp.value.trim())return;var ok=[].concat(it.a).map(norm).indexOf(norm(inp.value))>-1;
+   if(!ok&&!wrong()){inp.select();return}
+   inp.disabled=ck.disabled=true;inp.classList.add(ok?"okin":"noin");finish(ok)}
+  inp.onkeydown=function(e){if(e.key==="Enter")check()};ck.onclick=check;box.appendChild(inp);box.appendChild(ck)}
+ box.appendChild(fb);box.appendChild(hint)}
+
+function cntTxt(ids){var s=0,d=0;ids.forEach(function(id){if(id in RES){d++;if(RES[id])s++}});return {s:s,d:d,n:ids.length}}
+function update(){var ids=Object.keys(QS),c=cntTxt(ids);$("#sc").textContent=c.s;$("#tot").textContent=c.n;$("#dn").textContent=c.d;
+ GCNT.forEach(function(g){var c=cntTxt(g.ids);g.el.textContent=c.d?c.s+"/"+c.n+" đúng":c.n+" câu"});
+ D.forEach(function(d,di){if(!d.chip)return;var c=cntTxt(d.ids);d.chip.querySelector("small").textContent=c.d===c.n?"✓ "+c.s+"/"+c.n:c.d?c.s+"/"+c.n:""})}
+
+function addQs(host,qs,prefix,k,di,ids){qs.forEach(function(it,qi){if(it.w&&!it.a)it.a=it.w.join(" ")+(/\?$/.test(it.q)?"?":".");
+ var id=prefix+"-"+qi,box=el("div","q");host.appendChild(box);QS[id]={it:it,box:box,n:qi+1,k:k,d:di};ids.push(id);renderQ(id)})}
+function groupHead(host,tagK,title){var h=el("h2"),kn=KN[tagK];h.appendChild(el("span","tag "+kn[1],kn[0]));h.appendChild(document.createTextNode(title));var c=el("span","cnt");h.appendChild(c);host.appendChild(h);return c}
+function rich(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\[(.+?)\]/g,"<b>$1</b>")}
+
+function buildTheory(d,di){var c=el("div","card theory");c.id="th"+di;
+ var a=el("div");a.innerHTML="<h3>📘 Lý thuyết</h3>"+d.th;c.appendChild(a);
+ var e=el("div"),eh=el("h3",null,"🔊 Ví dụ minh hoạ "),pa=el("button","btn alt sm","▶ Nghe tất cả");eh.appendChild(pa);e.appendChild(eh);
+ var plain=d.ex.map(function(x){return x[0].replace(/[\[\]]/g,"")});
+ pa.onclick=function(){play(plain.map(function(t){return{t:t,lang:"en-US",gap:700}}))};
+ d.ex.forEach(function(x,i){var r=el("div","exl"),b=el("button","spk sm","🔊");b.setAttribute("aria-label","Nghe ví dụ");b.onclick=function(){sayEn(plain[i])};
+  var t=el("div"),en=el("div","en");en.innerHTML=rich(x[0]);t.appendChild(en);t.appendChild(el("div","vi2",x[1]));r.appendChild(b);r.appendChild(t);e.appendChild(r)});
+ c.appendChild(e);
+ var m=el("div");m.innerHTML="<h3>⚠️ Lỗi hay gặp</h3>";d.mi.forEach(function(x){var r=el("div","mis");r.innerHTML='<span class="x">✗ '+rich(x[0])+'</span> → <span class="v">✓ '+rich(x[1])+'</span><br><small>'+x[2]+'</small>';m.appendChild(r)});
+ c.appendChild(m);return c}
+
+function showSub(s){curSub=s;store("e6u1sub",s);$("#exA").style.display=s==="A"?"":"none";$("#exB").style.display=s==="B"?"":"none";
+ document.querySelectorAll("#subTabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.s===s)})}
+function showD(i,scroll){curD=i;D.forEach(function(d,j){d.box.style.display=j===i?"":"none";d.chip.setAttribute("aria-selected",j===i)});if(scroll)$("#exB").scrollIntoView({behavior:"smooth"})}
+
+function build(){RES={};HELP={};QS={};GCNT=[];$("#sumOut").style.display="none";
+ var A=$("#exA");A.innerHTML="";
+ VE.forEach(function(g,gi){var cnt=groupHead(A,g.k,"Bài "+(gi+1)+". "+g.t);
+  if(g.r){var r=el("details","rule"),rb=el("div");rb.innerHTML=g.r;r.appendChild(el("summary",null,"📌 Nhớ nhanh trước khi làm"));r.appendChild(rb);A.appendChild(r)}
+  var ids=[];addQs(A,g.q,"v"+gi,g.k,-1,ids);GCNT.push({el:cnt,ids:ids})});
+ var B=$("#exB");B.innerHTML="";
+ B.appendChild(Object.assign(el("div","note"),{innerHTML:"Mỗi dạng học theo 3 bước: <b>① Đọc lý thuyết → ② Nghe ví dụ minh hoạ → ③ Làm bài tập áp dụng.</b> Chọn dạng ở dưới đây."}));
+ var chips=el("div","dchips");B.appendChild(chips);
+ D.forEach(function(d,di){var ch=el("button");ch.type="button";ch.style.setProperty("--dc",DC[di][0]);ch.style.setProperty("--dl",DC[di][1]);ch.innerHTML='<span class="num">'+(di+1)+'</span><span class="ico">'+DC[di][2]+"</span> "+d.s+" <small></small>";ch.onclick=function(){showD(di,true)};chips.appendChild(ch);d.chip=ch;
+  var box=el("div","dbox");box.style.setProperty("--dc",DC[di][0]);box.style.setProperty("--dl",DC[di][1]);d.box=box;B.appendChild(box);d.ids=[];
+  box.appendChild(el("h2","dtitle",d.t));box.appendChild(buildTheory(d,di));
+  var ah=el("div","apply");ah.innerHTML="✏️ <b>Bài tập áp dụng</b> ";var back=el("button","btn alt sm","↑ Xem lại lý thuyết");back.onclick=function(){$("#th"+di).scrollIntoView({behavior:"smooth"})};ah.appendChild(back);box.appendChild(ah);
+  d.g.forEach(function(g,gi){var cnt=groupHead(box,"g","Bài "+(di+1)+"."+(gi+1)+". "+g.t),ids=[];addQs(box,g.q,"d"+di+"-"+gi,"g",di,ids);d.ids=d.ids.concat(ids);GCNT.push({el:cnt,ids:ids})});
+  var nv=el("div","tools dnav");
+  if(di>0){var pv=el("button","btn alt","← Dạng "+di);pv.onclick=function(){showD(di-1,true)};nv.appendChild(pv)}
+  if(di<D.length-1){var nx=el("button","btn","Dạng tiếp theo: "+D[di+1].s+" →");nx.onclick=function(){showD(di+1,true)};nv.appendChild(nx)}
+  box.appendChild(nv)});
+ showD(curD);showSub(curSub);update()}
+
+document.querySelectorAll("#subTabs button").forEach(function(b){b.onclick=function(){showSub(b.dataset.s)}});
+$("#resetBtn").onclick=function(){stop();build();window.scrollTo(0,0)};
+$("#wrongBtn").onclick=function(){var w=Object.keys(RES).filter(function(id){return RES[id]===false});
+ if(!w.length){alert("Chưa có câu sai nào để làm lại.");return}w.forEach(renderQ);update();
+ var f=QS[w[0]];showSub(f.d<0?"A":"B");if(f.d>=0)showD(f.d);f.box.scrollIntoView({behavior:"smooth",block:"center"})};
+$("#sumBtn").onclick=function(){var by={v:[0,0],p:[0,0],g:[0,0]},ids=Object.keys(QS),tot=ids.length,sc=0,dn=0,f1=0;
+ ids.forEach(function(id){var k=QS[id].k;by[k][1]++;if(id in RES){dn++;if(RES[id]){sc++;by[k][0]++;if(!HELP[id])f1++}}});
+ var p=tot?Math.round(sc*100/tot):0,weak=[];
+ function dk(k){return ids.filter(function(id){return QS[id].k===k&&(id in RES)}).length}if(dk("v")&&by.v[0]/by.v[1]<0.7)weak.push("Từ vựng");if(dk("p")&&by.p[0]/by.p[1]<0.7)weak.push("Phát âm");
+ var dl=D.map(function(d,di){var c=cntTxt(d.ids);if(c.d&&c.s/c.d<0.7)weak.push("Ngữ pháp dạng "+(di+1)+" ("+d.s+")");return "Dạng "+(di+1)+": "+c.s+"/"+c.n}).join(" · ");
+ var o=$("#sumOut");o.style.display="block";
+ o.innerHTML="<b>Em đúng "+sc+"/"+tot+" câu ("+p+"%)</b>: "+f1+" câu đúng ngay lần đầu, "+(sc-f1)+" câu đúng sau khi xem gợi ý.<br>Từ vựng "+by.v[0]+"/"+by.v[1]+" · Phát âm "+by.p[0]+"/"+by.p[1]+"<br>Ngữ pháp: "+dl+"<br>"+
+  (dn<tot?"Em còn "+(tot-dn)+" câu chưa làm. ":"")+
+  (p>=80&&!weak.length?"🎉 Rất tốt! Em đã nắm chắc Unit 1.":weak.length?"Em nên ôn lại: <b>"+weak.join(", ")+"</b>. Đọc lại lý thuyết rồi bấm “Làm lại câu sai”.":"Khá ổn, hãy bấm “Làm lại câu sai” để luyện thêm.");
+ o.scrollIntoView({behavior:"smooth",block:"center"})};
+
+build();
+showTab("vocab");
+</script>
+</body>
+</html>
