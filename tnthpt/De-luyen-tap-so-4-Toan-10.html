@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ĐỀ LUYỆN TẬP SỐ 4 - CUỐI HỌC KÌ I - TOÁN 10</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' }, startup: { typeset: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async id="mj"></script>
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#dfe3ea;--bg:#f5f6f8;--card:#fff;--acc:#1f5fbf;--ok:#1d8a4e;--okbg:#e8f6ee;--bad:#c0392b;--badbg:#fdecea;--hint:#a86b00;--hintbg:#fff6e0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.55}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:22px 16px 16px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:18px;justify-content:center;font-size:14px}
+.bar b.ok{color:var(--ok)} .bar b.bad{color:var(--bad)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 80px}
+h2{font-size:16px;margin:28px 0 10px;color:var(--acc);text-transform:uppercase;letter-spacing:.4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q.done-ok{border-left:4px solid var(--ok)} .q.done-bad{border-left:4px solid var(--bad)}
+.qn{font-weight:700;color:var(--acc);margin-right:4px}
+.fig{display:block;max-width:300px;width:100%;margin:10px auto}
+table.tb{border-collapse:collapse;margin:10px auto}
+table.tb td,table.tb th{border:1px solid #999;padding:4px 14px;text-align:center}
+table.tb th{background:#f0f2f6;font-weight:normal}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px;margin-top:10px}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.c1{grid-template-columns:minmax(0,1fr)}
+.opt>span:last-child{min-width:0}
+.opt{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{background:#f3f6fb}
+.opt input{display:none}
+.opt .lb{font-weight:700;min-width:20px}
+.opt.sel{border-color:var(--acc);background:#eaf1fc}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.tf{width:100%;border-collapse:collapse;margin-top:10px}
+.tf td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:baseline}
+.tf td.k{width:30px;font-weight:700}
+.tf td.b{width:118px;white-space:nowrap;text-align:right}
+.tfb{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 11px;margin-left:4px;cursor:pointer;font-size:14px}
+.tfb.sel{border-color:var(--acc);background:#eaf1fc;color:var(--acc);font-weight:700}
+.tfb.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.tfb.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.sa{margin-top:10px;display:flex;gap:8px;align-items:center}
+.sa input{font-size:17px;padding:6px 10px;border:1px solid #bbb;border-radius:6px;width:160px}
+.sa input.right{border-color:var(--ok);background:var(--okbg)} .sa input.wrong{border-color:var(--bad);background:var(--badbg)}
+.act{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:none;background:var(--acc);color:#fff;border-radius:7px;padding:7px 14px;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{background:#aab3c2;cursor:default}
+.msg{font-size:14px;font-weight:600}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)} .msg.hint{color:var(--hint)}
+.box{margin-top:12px;border-radius:8px;padding:10px 14px}
+.box .t{font-weight:700;font-size:14px;margin-bottom:4px}
+.box.hint{background:var(--hintbg);border:1px solid #f0d58c}
+.box.mis{background:var(--badbg);border:1px solid #f2b8b1}
+.box.sol{background:#f4f7fc;border:1px solid #cfdcf1}
+.box.note{background:#eef8f1;border:1px solid #b9e2c8}
+.box ol{margin:4px 0;padding-left:22px}
+.hidden{display:none}
+.submit{text-align:center;margin:30px 0 10px}
+.submit .btn{font-size:16px;padding:11px 28px}
+#result{max-width:420px;margin:14px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:16px}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><p id="sub" class="sans"></p></header>
+<div class="bar sans">Đúng: <b class="ok" id="cOk">0</b> · Sai: <b class="bad" id="cBad">0</b></div>
+<main id="main"></main>
+<script>
+const D = {"title": "ĐỀ LUYỆN TẬP SỐ 4 - CUỐI HỌC KÌ I - TOÁN 10", "sub": "Năm học 2026 – 2027 · Phần I: 12 câu · Phần II: 2 câu · Phần III: 4 câu", "start_number": 1, "p1": [{"q": "Trong các tập hợp sau, tập nào là tập rỗng?", "q2": "", "table": null, "extra_html": "", "hint": "Giải từng phương trình, rồi xem nghiệm có thuộc tập số được yêu cầu (\\(\\mathbb N,\\mathbb Z,\\mathbb R\\)) không.", "mistake": "Chỉ nhìn phương trình mà quên điều kiện tập số: \\(x^2=6\\) vẫn có nghiệm thực \\(\\pm\\sqrt6\\) nên tập ở phương án A không rỗng.", "steps": ["\\(x^2-6=0\\Leftrightarrow x=\\pm\\sqrt6\\): thuộc \\(\\mathbb R\\) nhưng không thuộc \\(\\mathbb Z\\).", "Vậy \\(\\{x\\in\\mathbb R\\mid x^2-6=0\\}=\\{\\pm\\sqrt6\\}\\), còn \\(\\{x\\in\\mathbb Z\\mid x^2-6=0\\}=\\varnothing\\).", "\\(x^2-4=0\\Leftrightarrow x=\\pm2\\): tập trong \\(\\mathbb N\\) là \\(\\{2\\}\\), trong \\(\\mathbb Z\\) là \\(\\{-2;2\\}\\)."], "solution": "", "concl": "Chọn B.", "note": "Tập rỗng khi không có phần tử nào thoả mãn <i>và<\/i> thuộc tập số đã cho.", "opts": ["\\(\\{x\\in\\mathbb R\\mid x^2-6=0\\}\\).", "\\(\\{x\\in\\mathbb Z\\mid x^2-6=0\\}\\).", "\\(\\{x\\in\\mathbb N\\mid x^2-4=0\\}\\).", "\\(\\{x\\in\\mathbb Z\\mid x^2-4=0\\}\\)."], "ans": 1}, {"q": "Cho tập hợp \\(A=\\{1;2;3\\}\\). Tập \\(A\\) có bao nhiêu tập con?", "q2": "", "table": null, "extra_html": "", "hint": "Đừng quên hai tập con đặc biệt: \\(\\varnothing\\) và chính \\(A\\).", "mistake": "Quên tập rỗng (ra 7) hoặc quên cả tập rỗng và chính \\(A\\) (ra 6).", "steps": ["Các tập con: \\(\\varnothing,\\{1\\},\\{2\\},\\{3\\},\\{1;2\\},\\{1;3\\},\\{2;3\\},\\{1;2;3\\}\\).", "Hoặc dùng công thức: tập có \\(n\\) phần tử có \\(2^n\\) tập con, \\(2^3=8\\)."], "solution": "", "concl": "Chọn C.", "note": "Tập có \\(n\\) phần tử có \\(2^n\\) tập con (kể cả \\(\\varnothing\\) và chính nó).", "opts": ["6.", "7.", "8.", "5."], "ans": 2}, {"q": "Tìm các giá trị của \\(m\\) sao cho \\((m-7;m)\\subset(-4;3)\\).", "q2": "", "table": null, "extra_html": "", "hint": "Khoảng con phải có hai đầu mút nằm trong khoảng lớn: đầu trái \\(\\ge-4\\), đầu phải \\(\\le3\\).", "mistake": "Chỉ xét một điều kiện \\(m\\le3\\) mà quên \\(m-7\\ge-4\\), hoặc dùng dấu bất đẳng thức chặt nên kết luận không tồn tại \\(m\\).", "steps": ["\\((m-7;m)\\subset(-4;3)\\Leftrightarrow\\begin{cases}m-7\\ge-4\\\\ m\\le3\\end{cases}\\Leftrightarrow\\begin{cases}m\\ge3\\\\ m\\le3\\end{cases}\\).", "Suy ra \\(m=3\\) (khi đó \\((-4;3)\\subset(-4;3)\\), đúng)."], "solution": "", "concl": "Chọn C.", "note": "\\((a;b)\\subset(c;d)\\Leftrightarrow c\\le a\\) và \\(b\\le d\\) (với khoảng mở được phép lấy dấu bằng).", "opts": ["\\(m&gt;3\\).", "\\(m&lt;3\\).", "\\(m=3\\).", "Không tồn tại \\(m\\)."], "ans": 2}, {"q": "Bất phương trình nào dưới đây là bất phương trình bậc nhất hai ẩn?", "q2": "", "table": null, "extra_html": "", "hint": "Bất phương trình bậc nhất hai ẩn có dạng \\(ax+by+c&gt;0\\) (hoặc \\(&lt;,\\ge,\\le\\)), không chứa \\(x^2\\), \\(y^2\\), \\(xy\\).", "mistake": "Nghĩ \\(2xy\\) là bậc nhất vì mỗi biến có số mũ 1 - thực ra \\(xy\\) là hạng tử bậc hai.", "steps": ["A chứa \\(x^2\\); B và D chứa \\(xy\\) nên không phải bậc nhất.", "\\(2y-x-3&gt;0\\) có dạng \\(ax+by+c&gt;0\\) với \\(a=-1,b=2\\)."], "solution": "", "concl": "Chọn C.", "note": "Bậc của hạng tử \\(xy\\) là \\(1+1=2\\).", "opts": ["\\(2x^2-x-3\\le0\\).", "\\(2xy-x-3\\le0\\).", "\\(2y-x-3&gt;0\\).", "\\(2xy-x-3\\ge0\\)."], "ans": 2}, {"q": "Phần mặt phẳng không bị gạch ở hình vẽ bên (kể cả biên) biểu diễn miền nghiệm của bất phương trình nào sau đây?", "q2": "", "table": null, "extra_html": "", "hint": "Tìm phương trình đường biên qua \\((0;3)\\) và \\((2;0)\\). Sau đó xem gốc \\(O\\) nằm ở phần bị gạch hay không bị gạch.", "mistake": "Viết nhầm đường biên thành \\(2x+3y=6\\) (đổi chỗ hai giao điểm), hoặc thấy \\(O\\) thoả “\\(\\le\\)” liền chọn mà quên \\(O\\) nằm ở phần bị gạch.", "steps": ["Đường biên qua \\((2;0)\\) và \\((0;3)\\): \\(\\dfrac x2+\\dfrac y3=1\\Leftrightarrow3x+2y-6=0\\).", "\\(O(0;0)\\) cho \\(-6&lt;0\\) và \\(O\\) nằm ở phần bị gạch, nên phần không bị gạch ứng với \\(3x+2y-6&gt;0\\).", "Kể cả biên: \\(3x+2y-6\\ge0\\)."], "solution": "", "concl": "Chọn B.", "note": "Đường thẳng cắt trục tại \\((a;0)\\), \\((0;b)\\) có phương trình \\(\\dfrac xa+\\dfrac yb=1\\).", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPoAAAD2CAAAAADaRcWaAAAN3klEQVR42u1d+3NU5Rl+9hJ2k+wmARIlAkoDWrknlk7VoWrreGudgh0uM6U23KGVZIGY8DcQJBewFapWpDpjtQqiE0BaAUlIdGgJXkDFJFwMUgajyW6S3eTsnv5wzu65fOec5Oy6y9lvv/MTye58w5Pn3fd93uf73m9tPDL1sYNBZ9AZdAadQWfQGXQGnUFn0Bl0Bp1BZ9AZdAadQWfQGXQGnUFn0Bl0Bp1BZ9AZdAadQWfQGXQGnUFn0Bl0Bp1BZ9AZ9ASfpQ9N9wHAmgcyDfrKvCMF7wLAwS7rQncmZdUvm3HFDgBXMo31ih8Bl2YAWM6XWBe6LUnHgx87xAOY3xrOPOgT3BcAFI+5mHnF7X8zAeDq1MwrbstwC4DfIwOhc3geQIf9+cyDPgkVgO+/k6ys5pKV5h66ML9n+OADRzNQwx85n/f2WJRmIOuPHgIwFR2Z177MOFwDrOj+LTKP9Z/87C/YuGfx8xkIHT/P4/paLd6v29iIH4POoDPoDDqDzqBnPHTvxrSHblrSVADhfqC7LUC8NO0ruqFHn7meFtVv1u9e+hrF0CsA9AFAbuTvaxqUrxVf9fgzgnUsO+BXkQ7IaC+/GrnpVbpY7wMAlwvIeSdf0ZsVBwITAtG/hq9l1h7c1bHE0m0rH/dT5fHJflo3lQd/71Lxp9t4nuf5fBdv4cfkduPKMABHLjBmO5658qLs0x78CkDLeuGHpy5O+hrApM8W/ZPGz/qWARwuatFZq+j2kwDmfLL4dWqglwucO+tFYbOqwWit/H6OxgxfAaBPKWzUa5XvffgwKGI9T+JcLWxUay1vuvsAhXV9EydIG27f2gbttR7/9lrRvGcpU3M75b/4wz6/7lrr9txzjDbWN3FAf1iQNofHtemudU/bwn3USJoNGwyEDbFWObz0SJqdAKqGRM4FaXPphQbibQu/PAsAXvjpEbI1Gr+bfi/Beh4W8zzPr4LDwqyb/qxXDQGhEOTSxruyUfVZv0OQeQsOTDtP8cZTBXDxqF+11vr2NgAo7PNtowb6lgHBnwLyZGVOFDaytcpP3TEx+H7/oj/Tu90olDlu/5oG9Vorrtlu+StdVoXAea5DIW2Wv+lPv13bhP67UplrHt9KO/SKvijnOVsVL3hXNWQQ64oyd+nfAcqhl0c9ya3qV2blt6QZdJNC9mVFmQuFxDLnrMeju3wA3ayLniRZ5jqOBjLis64lbaZd+MURiqGvzFX4U3Jpw189MMzTz3oFZNImlvJs2QMUQ6/k7e7INj1pc+LmVspZ38iBD4AsczZe6cvTBd3XqJ3yxDJ38f0AzaxXcUD/MACXi0dWVq30iieAOd6WzGhfAKB6EHx4EADyzsyFa9eqRlqh14REzrNyAVet4jVPAFhy0J8prPsALgAAHjvO3MMDBz2tlKY5IBgUOXeq5WxJJ6qDw6+s2JkJrPsAfA8AHifQWNIJAMvf6qOT9WAQAAoAkOmsZFEICAZPTDxBPetVnMi52w24aiGwDuStfYZSq0KIbo0X7ysTEkH3h366WVeUuTHbxOIGQOskJR2s63FegTOzhTLnGN67ro5e1mtC4IMhAM6cWAcfYx1Lm/z0se52a3NeCaBX4BzYgZn5JyllvWYQtlAQAPIBZx251sYX19TRtgXB27Q8yc2cyLnbBewAlGdsaGK9EggHRM4FpKq1KoGmCc2UGVTOOm3O+zmRc1fUvvJaPeTjYD3GuZDRlE2r9AatERHKxnmrQyLnzvOlEucASj3NdEEnM5qK9VhQuF61trBJmPVKIFrm2ucpoVo8y5uErp3RxGdityoo/lVwkl7WFWXu3U618nnOylnebHETM1ouyTlQ0qkOCktr+YRYV5W5kk7iDe8VNtMCfV1Q5FxL2sy9H0RQeFfXU8i6qlmTN61SUHxhXccmDoNKKdxl0qa9NEQGhXWFTdysa0gbJetiUHD7rSpsTLOuFu4ypBfGqjt4IHqSkh7WJeEuK3P2iGZQHCo8SQP0p/Q51+7mLNy+xsV6dUgU7sqMJq0VkzbOXMB1yZrCxrSa2zGaMqd6Zuc3U8K6rFlTZLToZ50MiuiISDpDr95mUOa+m6KXCLqO+WlgXceTlOq6VlCUeU7QZ1XImrX2UpdmUPDo4/avbkx36EZVzBPQD4pVr/spY10hbY6f0QyKyEAYQEtRa7oXNz1PUjhLYxAUljtJmRjryoxGWhXVIfADHACn2265k5RmWdf1JAGUPA6joJiV30IN6+qMNrGbTATBEAAUhG3O+qctdpIyDqtC25MENp8qhVFQ4DdH/XSwTmY0lUFVCXD9wlGzMJ4FgDm5renMup4nWR1C++2cQVBs4jBM3FaWjqxrNWsK1qWgcCKSXWtBx8Ys6/m6nGt18OKzZWt0RsRKIyLxsa693SpbSwoKJ9BYU2tFYWNeze0w0cGDGH+9bh1hEw/rSvtpG7mWFBRuoBFbthreSZkurJv2JOWcIw/g96xuSFfW9TOamOGlDt5NzIjAQiMiiZ+lkTLaJ6WaiWCDTTn+apWTlKahG2Q0T0AeFJozIgA2Db5ijZBPlHV5mWv/QOMNvjBsqlsentzvT8/ipuNJClaFFBQF2pxXDQH9x4pb0p515QGSNzs1ZkQiEY3xV2Nhs/bymOJd1mPdqIqVdMaCQnsuKDb+anSSsua9mUXfHMlZXG9l1tXbrYRBVcUBfvFKPuUtDwbCZvYnAJAf8Vtx7EfTfgJwX6nUrOlxLpY5/fb1V5N3A8DCt+9tsSzrsSoWK3MqqyI2F6R1s8fv3tFhdWZH+W4Avh0Tv7Yc63r2UyXaS3uNZsEUtzzsnJGv3b7O/nTRGwBgy+u1KusaZU7Bek1IHH91aN/s8fRunSy/fhcArPpb0m/pM8u6rifJAVezdYW7/FJ9UdoYC5ufnnpyrzVZ12zW5GtFR54VV/IppY3qsm1lRqybds56ak7Pn+rntAf6FbcNK8qcgbCZ6Lhk2bEfrQMk0lqxgf7sLE3OBWmjL2zu67qcHmM/IzZrqptnRxQ2i053WFPD646AuIPqgX4bbOT1bFKZU1y2LT3LPzqbJt/iF2vWusp0OVfdPAujEZE1H34MAPcft+LYj844gFDXZQP9kYhnq3GZk122HftLHfsPAGDeqTQY+4k2a6fLjO8q0pA2GsJmXLbdDkT67jpqscNjRrssN12T3VXkdgOOuhHKXM7WJU2qLH/nF+I/kv4NGomP/Ui7LIc/V7fetdq3DcuD4p2xLeliUBnsspR0Ki5xcG6vqTW6VF8sczfsJGVCrKt2WcizNNpX8ikTQecH/vQ4FK7rSQK485GocC8YhbSJpbwbtRWVAOvELsvY79RXEioymp60ES/bToezNHojIL7TZdxoPEmizN2gAwdxs67RrCkNqqoh3tav6UmqpY3r2Pi4DhwsvNCeUtb1PEkfcK54dJ4kWea8s+LCfvtXc9tvyNgP0aw5OYU/FR4I63iS6jLHf/DZlLh6NW8A8YM3CX1JCAgOAcEwMByB3ekAXHaByQIACHDAAAcMIhIZBuC0A7lCUXB4AcGX7wXQD0Q4AGMAfIsroXgBpAw6Kdxl0S2tVRMCBkP6niTRwf/6eDwnKVMa8JWanqT69rWRPUniDRfjOEmZ2jRHHImTZ7TYWqPwJIkOfo7npMUvbKgzuH1tsNiEJ6kOip6UC5u4xn6gvcsi1vWYJ6n6mpARpE3KhU3CVkVslyUr93SZGU+SCIpUn6Q0C11q1oZDnHtcPcF6zJPMzjIS7lpBkeKTlPGy/si16ZP57z/13OGQmrXWj0x5kipp48hNfERk3Rfo+RgPZoV+vCsZuy/9HIC+7CK4aoH5Xd2KszRSmcvS9aH1y1yiIyKre9/Aw5fz25Bz6+dJYn1Z04I9QkbjzhbmxKQNaVUYe5JEUDgSHBGZ3wwseeOxJkx58MUfnvVgCMCgsygq3OedGZZYf0LyJPmIa/uIniR+2JOUy8Y+CzxwnE/iZz3/pvOqq7KFMqdgvXobRvYkiaBIfERkynB3Es/SdE3zxqrYggOPHoyWubYyyZO0Z9ViFJ6k+g3DCZ+kdMw/njTW/7R33CVCuDeSpypq9auYQQef6G1la15Y/lLSWO/tmVAsJaNZn0W/itWH09NH7Unqd/AnEjtJ+eDRCICl/0gK64XBZbtluyzfFXqjwl3B+sbwqDxJMijiFzZL8l7AeHwL4JfvJ4F1T/isTfZhqnjJfV2Z8sx6kkRQfHMyTmGzuX7OmfJTFwNCkUsC6+vfGn9Oata4y4WTY82abK3NQzaM0pMkgiJuX37y/KHBptljb+1qSc4XIgyccMnG1MehR6vMmfIk1TMi8Q8CCkM2m+qTleFLHE/EmrWe65OKt5Nr1YT48OBoPUnyDSkaETHLuqu2rDemXNa+NqON+EYImGnWtINC7yTlje7cVnTccrPQrLnOe2/bSVoVpj1J4tmQkqmoOITs3V/2CLZK012HFNLmXFmcniQRFCkZETEN3QdcdwJAX3hCdqPGFbpyT3LkZk3nDU0TWixqVay7gnEvE98IcfruWvPNmk5QpODAgflv+9HPaCWdcXuSRFCk4LLtxGxJmScJOPd1GtlPxp4kERRzc1qtxrqyWVOxHguKHKfuAZIRy5wQFNl7/7jdwqz7lAdIyLEfE54kERS6IyIWOiiaro8dDDqDzqAz6Aw6g86gM+gMOoPOoDPoDDqDzqAz6Aw6g86gM+gMOoPOoDPoDDqDzqAz6Aw6gz7K5/+G8HcnI0UzuAAAAABJRU5ErkJggg==", "opts": ["\\(3x+2y-6\\le0\\).", "\\(3x+2y-6\\ge0\\).", "\\(2x+3y-6\\le0\\).", "\\(2x+3y-6\\ge0\\)."], "ans": 1}, {"q": "Cho góc \\(\\alpha\\) với \\(90^\\circ&lt;\\alpha&lt;180^\\circ\\), phát biểu nào sau đây đúng?", "q2": "", "table": null, "extra_html": "", "hint": "Góc tù: nhớ dấu của sin và côsin, rồi suy ra dấu của tan, cot.", "mistake": "Cho rằng \\(\\sin\\alpha&lt;0\\) khi góc tù. Với \\(0^\\circ&lt;\\alpha&lt;180^\\circ\\) thì \\(\\sin\\alpha&gt;0\\).", "steps": ["Với \\(90^\\circ&lt;\\alpha&lt;180^\\circ\\): \\(\\sin\\alpha&gt;0\\), \\(\\cos\\alpha&lt;0\\), nên \\(\\tan\\alpha&lt;0\\), \\(\\cot\\alpha&lt;0\\)."], "solution": "", "concl": "Chọn B.", "note": "Góc tù: sin dương; cos, tan, cot âm.", "opts": ["\\(\\sin\\alpha&lt;0\\).", "\\(\\cos\\alpha&lt;0\\).", "\\(\\cot\\alpha&gt;0\\).", "\\(\\tan\\alpha&gt;0\\)."], "ans": 1}, {"q": "Cho các số thực tuỳ ý \\(a,b,c\\). Mệnh đề nào sau đây <b>sai<\/b>?", "q2": "", "table": null, "extra_html": "", "hint": "Dùng góc phụ nhau (\\(\\cos(90^\\circ-x)=\\sin x\\)) và góc bù nhau (\\(\\cot(180^\\circ-x)=-\\cot x\\)), rồi \\(\\sin^2x+\\cos^2x=1\\). Chú ý dấu trừ trước \\(b\\).", "mistake": "Ở \\(F\\): gộp đúng \\(b(\\sin^2 89^\\circ+\\sin^2 1^\\circ)=b\\) nhưng quên dấu trừ phía trước nên ra \\(a+b\\).", "steps": ["\\(G\\): \\(\\cos^2 40^\\circ=\\sin^2 50^\\circ\\), \\(\\cot125^\\circ=-\\cot55^\\circ\\). \\(G=\\tfrac12+1-2(\\cos^2 50^\\circ+\\sin^2 50^\\circ)-5=\\tfrac32-2-5=-\\tfrac{11}2\\) ✓.", "\\(D=a\\cdot1+b\\cdot0+c\\cdot0=a\\) ✓.", "\\(F=a(\\cos^2 24^\\circ+\\sin^2 24^\\circ)-b(\\sin^2 89^\\circ+\\cos^2 89^\\circ)=a-b\\ne a+b\\) ✗.", "\\(E=4a\\cdot\\tfrac34+4b\\cdot\\tfrac34-ab\\cdot1=3a+3b-ab\\) ✓."], "solution": "", "concl": "Mệnh đề sai là F. Chọn C.", "note": "\\(\\cos(90^\\circ-x)=\\sin x\\), \\(\\sin(90^\\circ-x)=\\cos x\\), \\(\\cot(180^\\circ-x)=-\\cot x\\).", "opts": ["\\(G=\\cos^2 45^\\circ-2\\cos^2 50^\\circ+2\\sin^2 45^\\circ-2\\cos^2 40^\\circ+5\\tan55^\\circ\\cot125^\\circ=-\\dfrac{11}{2}\\).", "\\(D=a\\sin90^\\circ+b\\cos90^\\circ+c\\sin180^\\circ=a\\).", "\\(F=a\\cos^2 24^\\circ+a\\cos^2 66^\\circ-b\\sin^2 89^\\circ-b\\sin^2 1^\\circ=a+b\\).", "\\(E=4a\\sin^2 60^\\circ+4b\\cos^2 30^\\circ-ab\\tan^2 45^\\circ=3a+3b-ab\\)."], "ans": 2}, {"q": "Cho tam giác \\(ABC\\). Có bao nhiêu vectơ khác \\(\\vec0\\) có điểm đầu và điểm cuối là các đỉnh của tam giác \\(ABC\\)?", "q2": "", "table": null, "extra_html": "", "hint": "Mỗi cặp hai đỉnh khác nhau cho hai vectơ ngược hướng (ví dụ \\(\\overrightarrow{AB}\\) và \\(\\overrightarrow{BA}\\)).", "mistake": "Đếm theo đoạn thẳng nên ra 3, hoặc đếm cả \\(\\overrightarrow{AA},\\overrightarrow{BB},\\overrightarrow{CC}\\) (là \\(\\vec0\\)) nên ra 9.", "steps": ["Có 3 đoạn thẳng \\(AB,BC,CA\\); mỗi đoạn cho 2 vectơ.", "Các vectơ: \\(\\overrightarrow{AB},\\overrightarrow{BA},\\overrightarrow{AC},\\overrightarrow{CA},\\overrightarrow{BC},\\overrightarrow{CB}\\): 6 vectơ."], "solution": "", "concl": "Chọn B.", "note": "Với \\(n\\) điểm phân biệt có \\(n(n-1)\\) vectơ khác \\(\\vec0\\).", "opts": ["3.", "6.", "9.", "8."], "ans": 1}, {"q": "Cho tam giác đều \\(ABC\\) có cạnh bằng \\(a\\). Tính tích vô hướng \\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}\\).", "q2": "", "table": null, "extra_html": "", "hint": "Hai vectơ chung điểm đầu \\(A\\) nên góc giữa chúng chính là góc \\(\\widehat{BAC}\\).", "mistake": "Lấy góc \\(120^\\circ\\) (góc ngoài) ra \\(-\\dfrac{a^2}{2}\\), hoặc dùng \\(\\sin60^\\circ\\) thay vì \\(\\cos60^\\circ\\).", "steps": ["\\(\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=\\widehat{BAC}=60^\\circ\\).", "\\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=a\\cdot a\\cdot\\cos60^\\circ=\\dfrac{a^2}{2}\\)."], "solution": "", "concl": "Chọn B.", "note": "\\(\\vec u\\cdot\\vec v=|\\vec u|\\,|\\vec v|\\cos(\\vec u,\\vec v)\\); góc giữa hai vectơ xác định khi đưa về chung điểm đầu.", "opts": ["\\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-\\dfrac{a^2}{2}\\).", "\\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\dfrac{a^2}{2}\\).", "\\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-\\dfrac{a^2\\sqrt3}{2}\\).", "\\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=2a^2\\)."], "ans": 1}, {"q": "Một lực \\(\\vec F\\) có độ lớn \\(20\\) N kéo một vật dịch chuyển thẳng được \\(15\\) m. Biết công của lực \\(\\vec F\\) trên quãng đường đó là \\(150\\) J. Góc giữa lực \\(\\vec F\\) và hướng dịch chuyển của vật là", "q2": "", "table": null, "extra_html": "", "hint": "Công của lực là tích vô hướng: \\(A=|\\vec F|\\cdot|\\vec d|\\cdot\\cos\\alpha\\).", "mistake": "Dùng \\(\\sin\\alpha\\) thay cho \\(\\cos\\alpha\\) nên ra \\(30^\\circ\\).", "steps": ["\\(\\cos\\alpha=\\dfrac{A}{|\\vec F|\\cdot|\\vec d|}=\\dfrac{150}{20\\cdot15}=\\dfrac12\\).", "Suy ra \\(\\alpha=60^\\circ\\)."], "solution": "", "concl": "Chọn D.", "note": "\\(A=\\vec F\\cdot\\vec d=F\\,d\\cos\\alpha\\).", "opts": ["\\(30^\\circ\\).", "\\(45^\\circ\\).", "\\(120^\\circ\\).", "\\(60^\\circ\\)."], "ans": 3}, {"q": "Dùng số \\(1{,}41\\) làm giá trị gần đúng của \\(\\sqrt2\\) (biết \\(\\sqrt2=1{,}41421356\\dots\\)). Sai số tuyệt đối của phép xấp xỉ này xấp xỉ bằng", "q2": "", "table": null, "extra_html": "", "hint": "Sai số tuyệt đối \\(\\Delta=|\\text{giá trị đúng}-\\text{giá trị gần đúng}|\\). Cẩn thận vị trí chữ số sau dấu phẩy.", "mistake": "Đặt sai hàng: \\(1{,}41421-1{,}41=0{,}00421\\) chứ không phải \\(0{,}0421\\) hay \\(0{,}0004\\).", "steps": ["\\(\\Delta=|\\sqrt2-1{,}41|=1{,}41421356\\ldots-1{,}41=0{,}00421356\\ldots\\approx0{,}0042\\)."], "solution": "", "concl": "Chọn B.", "note": "Sai số tuyệt đối: \\(\\Delta_a=|\\bar a-a|\\).", "opts": ["\\(0{,}014\\).", "\\(0{,}0042\\).", "\\(0{,}0004\\).", "\\(0{,}042\\)."], "ans": 1}, {"q": "Trung vị của mẫu số liệu \\(4;\\,6;\\,7;\\,6;\\,5;\\,4;\\,5\\) là", "q2": "", "table": null, "extra_html": "", "hint": "Phải sắp xếp mẫu số liệu theo thứ tự không giảm trước, rồi mới tìm số đứng giữa.", "mistake": "Lấy luôn số đứng giữa của dãy chưa sắp xếp (số thứ 4 là \\(6\\)).", "steps": ["Sắp xếp: \\(4;4;5;5;6;6;7\\) (\\(n=7\\)).", "\\(n\\) lẻ nên trung vị là số thứ \\(\\dfrac{7+1}{2}=4\\), bằng \\(5\\)."], "solution": "", "concl": "Chọn B.", "note": "\\(n\\) lẻ: trung vị là số thứ \\(\\frac{n+1}2\\); \\(n\\) chẵn: trung bình hai số thứ \\(\\frac n2\\) và \\(\\frac n2+1\\).", "opts": ["4.", "5.", "6.", "7."], "ans": 1}], "p2": [{"q": "Trong mỗi ý a), b), c), d) sau, thí sinh chọn đúng hoặc sai.", "q2": "", "table": null, "extra_html": "", "hint": "Vẽ các khoảng trên trục số. Ý d): hai khoảng giao nhau khác rỗng khi đầu trái của khoảng sau nhỏ hơn đầu phải của khoảng trước; khi nhân hai vế với \\(a&lt;0\\) phải đổi chiều bất đẳng thức.", "mistake": "Ý a): bỏ hay giữ đầu mút \\(-5\\) sai (\\(-5\\) thuộc \\([-5;2)\\) nên bị loại, kết quả mở tại \\(-5\\)). Ý b): quên giao với \\(M\\) nên vẫn giữ \\(-\\infty\\). Ý d): nhân với \\(a&lt;0\\) mà không đổi chiều.", "steps": ["a) Đúng. Bỏ khỏi \\((-\\infty;-3)\\) phần \\([-5;-3)\\) còn lại \\((-\\infty;-5)\\).", "b) Sai. \\(M\\cap N=[-3;-2)\\cup(3;6]\\) (phần tử phải thuộc \\(M=[-3;6]\\) nên không thể chứa \\(-\\infty\\)).", "c) Đúng. \\(Y=(-2;5)\\), \\(X\\cup Y=(-4;5)\\), \\(Z=\\{-3;4\\}\\); cả \\(-3\\) và \\(4\\) đều thuộc \\((-4;5)\\).", "d) Đúng. Giao khác rỗng \\(\\Leftrightarrow\\dfrac4a&lt;9a\\Leftrightarrow4&gt;9a^2\\) (nhân với \\(a&lt;0\\), đổi chiều) \\(\\Leftrightarrow-\\dfrac23&lt;a&lt;\\dfrac23\\). Kết hợp \\(a&lt;0\\): \\(-\\dfrac23&lt;a&lt;0\\)."], "solution": "", "concl": "Đ - S - Đ - Đ.", "note": "\\((-\\infty;b)\\cap(c;+\\infty)\\ne\\varnothing\\Leftrightarrow c&lt;b\\). Nhân bất đẳng thức với số âm thì đổi chiều.", "items": ["Tập hợp \\((-\\infty;-3)\\setminus[-5;2)=(-\\infty;-5)\\).", "Cho \\(M=[-3;6]\\) và \\(N=(-\\infty;-2)\\cup(3;+\\infty)\\). Khi đó \\(M\\cap N=(-\\infty;-2)\\cup(3;6]\\).", "Cho \\(X=(-4;3)\\), \\(Y=\\{x\\in\\mathbb R\\mid 2x+4&gt;0,\\ x&lt;5\\}\\), \\(Z=\\{x\\in\\mathbb R\\mid(x+3)(x-4)=0\\}\\). Khi đó \\(Z\\subset X\\cup Y\\).", "Cho số thực \\(a&lt;0\\). Điều kiện cần và đủ để \\((-\\infty;9a)\\cap\\left(\\dfrac4a;+\\infty\\right)\\ne\\varnothing\\) là \\(-\\dfrac23&lt;a&lt;0\\)."], "ans": [true, false, true, true]}, {"q": "Cho tam giác \\(ABC\\) vuông tại \\(A\\) có \\(AB=a\\), \\(AC=a\\sqrt3\\) và \\(AM\\) là đường trung tuyến.", "q2": "", "table": null, "extra_html": "", "hint": "Tính \\(BC\\) và góc \\(B\\) (qua \\(\\tan B\\)). Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền, từ đó nhận ra tam giác \\(ABM\\) đặc biệt. Ý d) đổi \\(\\overrightarrow{BA}=-\\overrightarrow{AB}\\) để hai vectơ chung gốc.", "mistake": "Ý d): lấy góc giữa \\(\\overrightarrow{BA}\\) và \\(\\overrightarrow{AM}\\) là \\(60^\\circ\\) mà không đưa về chung gốc (thực ra góc đó là \\(120^\\circ\\)). Ý c): quên \\(\\cos60^\\circ=\\tfrac12\\).", "steps": ["a) Đúng. \\(AB\\perp AC\\) nên \\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0\\).", "b) Sai. \\(BC=\\sqrt{a^2+3a^2}=2a\\), \\(\\tan B=\\dfrac{AC}{AB}=\\sqrt3\\Rightarrow B=60^\\circ\\). \\(\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=a\\cdot2a\\cdot\\cos60^\\circ=a^2\\).", "c) Sai. \\(AM=MB=\\dfrac{BC}2=a=AB\\) nên tam giác \\(ABM\\) đều, \\(\\widehat{AMB}=60^\\circ\\). \\(\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=a\\cdot a\\cdot\\cos60^\\circ=\\dfrac{a^2}2\\).", "d) Đúng. \\(\\overrightarrow{BA}\\cdot\\overrightarrow{AM}=-\\overrightarrow{AB}\\cdot\\overrightarrow{AM}=-a\\cdot a\\cdot\\cos\\widehat{BAM}=-a^2\\cos60^\\circ=-\\dfrac{a^2}{2}\\)."], "solution": "", "concl": "Đ - S - S - Đ.", "note": "Tam giác vuông: trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền. Tính tích vô hướng phải đưa hai vectơ về chung điểm đầu.", "items": ["\\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0\\).", "\\(\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=\\dfrac{a^2}{2}\\).", "\\(\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=a^2\\).", "\\(\\overrightarrow{BA}\\cdot\\overrightarrow{AM}=-\\dfrac{a^2}{2}\\)."], "ans": [true, false, false, true]}], "p3": [{"q": "Có bao nhiêu số nguyên \\(m\\) thuộc đoạn \\([-10;10]\\) để mệnh đề “\\(\\forall x\\in\\mathbb R,\\ x^2-2x+m&gt;0\\)” là mệnh đề đúng?", "q2": "", "table": null, "extra_html": "", "hint": "Viết \\(x^2-2x+m\\) dưới dạng bình phương cộng một hằng số để tìm giá trị nhỏ nhất.", "mistake": "Lấy \\(m\\ge1\\) (thêm \\(m=1\\)) ra 10 - nhưng khi \\(m=1\\), tại \\(x=1\\) biểu thức bằng \\(0\\), không \\(&gt;0\\).", "steps": ["\\(x^2-2x+m=(x-1)^2+m-1\\ge m-1\\), dấu bằng khi \\(x=1\\).", "Mệnh đề đúng \\(\\Leftrightarrow m-1&gt;0\\Leftrightarrow m&gt;1\\).", "\\(m\\in\\mathbb Z\\cap[-10;10]\\): \\(m\\in\\{2;3;\\dots;10\\}\\), có \\(9\\) giá trị."], "solution": "", "concl": "Đáp số: 9.", "note": "\\(f(x)&gt;0\\ \\forall x\\Leftrightarrow\\min f&gt;0\\).", "ans": "9", "accept": []}, {"q": "Đường kính của một đồng xu đo được là \\(2{,}4\\text{ cm}\\pm0{,}01\\text{ cm}\\). Xếp \\(12\\) đồng xu như vậy thành một hàng thẳng, các đồng xu liên tiếp tiếp xúc nhau, thì chiều dài của hàng được tính là \\(28{,}8\\) cm. Tìm độ chính xác \\(d\\) (đơn vị: cm) của kết quả đó.", "q2": "", "table": null, "extra_html": "", "hint": "Chiều dài hàng là tổng 12 đường kính; khi cộng các số gần đúng thì độ chính xác cộng lại.", "mistake": "Giữ nguyên \\(d=0{,}01\\) vì nghĩ mọi đồng xu như nhau.", "steps": ["Chiều dài \\(=12\\times2{,}4=28{,}8\\) cm.", "Độ chính xác \\(d=12\\times0{,}01=0{,}12\\) (cm)."], "solution": "", "concl": "Đáp số: 0,12.", "note": "Tổng \\(n\\) số gần đúng: độ chính xác bằng tổng các độ chính xác.", "ans": "0.12", "accept": []}, {"q": "Cho góc \\(\\alpha\\) với \\(0^\\circ&lt;\\alpha&lt;180^\\circ\\) thoả mãn \\(\\tan\\alpha=-\\sqrt5\\). Biết rằng biểu thức \\(P=\\dfrac{3\\sin\\alpha+10\\cos\\alpha}{4\\sin\\alpha+9\\cos\\alpha}\\) có giá trị là \\(P=a+b\\sqrt5\\) với \\(a,b\\in\\mathbb Z\\). Hỏi \\(a+b\\) bằng bao nhiêu?", "q2": "", "table": null, "extra_html": "", "hint": "Chia cả tử và mẫu cho \\(\\cos\\alpha\\) để đưa về \\(\\tan\\alpha\\), rồi trục căn thức ở mẫu.", "mistake": "Sai dấu khi thay \\(\\tan\\alpha=-\\sqrt5\\), hoặc trục căn với biểu thức liên hợp sai.", "steps": ["\\(\\cos\\alpha\\ne0\\), chia tử và mẫu cho \\(\\cos\\alpha\\): \\(P=\\dfrac{3\\tan\\alpha+10}{4\\tan\\alpha+9}=\\dfrac{10-3\\sqrt5}{9-4\\sqrt5}\\).", "Nhân tử và mẫu với \\(9+4\\sqrt5\\): mẫu \\(=81-80=1\\), tử \\(=(10-3\\sqrt5)(9+4\\sqrt5)=90+40\\sqrt5-27\\sqrt5-60=30+13\\sqrt5\\).", "\\(P=30+13\\sqrt5\\Rightarrow a=30,\\ b=13\\), \\(a+b=43\\)."], "solution": "", "concl": "Đáp số: 43.", "note": "Biểu thức đẳng cấp bậc nhất theo \\(\\sin,\\cos\\): chia cho \\(\\cos\\alpha\\) để đưa về \\(\\tan\\alpha\\).", "ans": "43", "accept": []}, {"q": "Trên một bản đồ tỉ lệ \\(1:50\\,000\\), điểm biểu diễn nhà văn hoá nằm lệch so với điểm biểu diễn trường học \\(6\\) cm về hướng đông và \\(8\\) cm về hướng bắc. Tính độ dài thực tế (km) của vectơ dịch chuyển từ trường học đến nhà văn hoá.", "q2": "", "table": null, "extra_html": "", "hint": "Hướng đông và hướng bắc vuông góc nhau: dùng định lí Pythago trên bản đồ rồi đổi theo tỉ lệ. Chú ý đổi cm sang km.", "mistake": "Cộng \\(6+8=14\\) cm (đó là quãng đường đi theo hai hướng, không phải độ dài vectơ), hoặc đổi đơn vị sai (\\(1\\text{ km}=100\\,000\\text{ cm}\\)).", "steps": ["Trên bản đồ: \\(\\sqrt{6^2+8^2}=10\\) (cm).", "Thực tế: \\(10\\times50\\,000=500\\,000\\) cm \\(=5\\) km."], "solution": "", "concl": "Đáp số: 5.", "note": "Tỉ lệ \\(1:k\\): độ dài thực \\(=k\\times\\) độ dài trên bản đồ; \\(1\\text{ km}=10^5\\text{ cm}\\).", "ans": "5", "accept": []}]};
+const L = 'ABCDEFGH', K = 'abcdefgh';
+const S = []; // state per question
+const main = document.getElementById('main');
+document.getElementById('ttl').textContent = D.title;
+document.getElementById('sub').textContent = D.sub||''; if(!D.sub) document.getElementById('sub').remove();
+
+function el(tag, cls, html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function stem(q, n){
+  let h = '<span class="qn sans">Câu '+n+':</span> '+q.q;
+  if(q.img) h += '<img class="fig" src="'+q.img+'" alt="Hình vẽ">';
+  if(q.table){ h += '<table class="tb"><tr>'+q.table.header.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+q.table.rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'; }
+  if(q.extra_html) h += q.extra_html;
+  if(q.q2) h += '<div>'+q.q2+'</div>';
+  return el('div','stem',h);
+}
+function boxes(q){
+  const w = el('div');
+  const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+q.hint);
+  const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+  const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải chi tiết</div><ol>'+q.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div><b>'+q.concl+'</b></div>');
+  const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+  if(!q.mistake) mis.dataset.empty=1; if(!q.note) note.dataset.empty=1;
+  w.append(hint,mis,sol,note);
+  return {w,hint,mis,sol,note};
+}
+function section(title, list, type, start){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans',title));
+  list.forEach((q,i)=>{
+    const card = el('div','q'); const n=i+(start||1);
+    card.appendChild(stem(q,n));
+    const st = {type,q,card,tries:0,locked:false,result:null};
+    if(type==='mc'){
+      const box = el('div','opts'); st.opts=[];
+      q.opts.forEach((o,j)=>{
+        const lab = el('label','opt','<input type="radio" name="mc'+i+'"><span class="lb sans">'+L[j]+'.</span><span>'+o+'</span>');
+        lab.onclick=()=>{ if(st.locked) return; st.sel=j; st.opts.forEach((x,k)=>x.classList.toggle('sel',k===j)); };
+        st.opts.push(lab); box.appendChild(lab);
+      });
+      card.appendChild(box);
+    } else if(type==='tf'){
+      const t = el('table','tf'); st.sel=q.items.map(()=>null); st.btns=[];
+      q.items.forEach((it,j)=>{
+        const tr = el('tr'); tr.appendChild(el('td','k sans',K[j]+')')); tr.appendChild(el('td','',it));
+        const td = el('td','b sans'); const bs=[];
+        [['Đúng',true],['Sai',false]].forEach(([txt,v])=>{
+          const b = el('button','tfb',txt); b.type='button';
+          b.onclick=()=>{ if(st.locked) return; st.sel[j]=v; bs.forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); };
+          b.val=v; bs.push(b); td.appendChild(b);
+        });
+        st.btns.push(bs); tr.appendChild(td); t.appendChild(tr);
+      });
+      card.appendChild(t);
+    } else {
+      const w = el('div','sa sans','<span>Đáp số:</span>'); const inp = el('input'); inp.placeholder='Nhập kết quả';
+      inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(st); });
+      st.inp=inp; w.appendChild(inp); card.appendChild(w);
+    }
+    const act = el('div','act sans');
+    const bc = el('button','btn','Kiểm tra đáp án'); bc.onclick=()=>check(st);
+    const bv = el('button','btn ghost hidden','Xem lời giải'); bv.onclick=()=>{ const show = st.bx.sol.classList.contains('hidden'); [st.bx.sol,st.bx.note].forEach(x=>x.classList.toggle('hidden',!show || !!x.dataset.empty)); bv.textContent = show?'Ẩn lời giải':'Xem lời giải'; };
+    const msg = el('span','msg');
+    act.append(bc,bv,msg); card.appendChild(act);
+    st.bc=bc; st.bv=bv; st.msg=msg;
+    st.bx = boxes(q); card.appendChild(st.bx.w);
+    S.push(st); main.appendChild(card);
+  });
+}
+function norm(s){ return String(s).trim().replace(/\s+/g,'').replace(',', '.'); }
+function isRight(st){
+  const q=st.q;
+  if(st.type==='mc') return st.sel===q.ans;
+  if(st.type==='tf') return st.sel.every((v,j)=>v===q.ans[j]);
+  const a=norm(st.inp.value); if(a==='') return false;
+  return [q.ans].concat(q.accept||[]).some(t=>{ const b=norm(t); if(a===b) return true;
+    const x=parseFloat(a), y=parseFloat(b); return /^-?\d+(\.\d+)?$/.test(a) && /^-?\d+(\.\d+)?$/.test(b) && Math.abs(x-y)<1e-9; });
+}
+function empty(st){
+  if(st.type==='mc') return st.sel==null;
+  if(st.type==='tf') return st.sel.some(v=>v===null);
+  return norm(st.inp.value)==='';
+}
+function reveal(st){ // mark correct answers
+  const q=st.q;
+  if(st.type==='mc'){ st.opts.forEach((o,k)=>{ o.classList.remove('sel'); if(k===q.ans) o.classList.add('right'); else if(k===st.sel) o.classList.add('wrong'); }); }
+  else if(st.type==='tf'){ st.btns.forEach((bs,j)=>bs.forEach(b=>{ b.classList.remove('sel'); if(b.val===q.ans[j]) b.classList.add('right'); else if(st.sel[j]===b.val) b.classList.add('wrong'); })); }
+  else { st.inp.classList.add(isRight(st)?'right':'wrong'); }
+}
+function lock(st, ok){
+  st.locked=true; st.result=ok; st.bc.disabled=true; st.bc.textContent='Đã chấm';
+  if(st.inp) st.inp.disabled=true;
+  st.card.classList.add(ok?'done-ok':'done-bad'); st.bx.hint.classList.add('hidden');
+  reveal(st);
+  if(ok){ st.msg.className='msg ok'; st.msg.textContent='✔ Chính xác!'; st.bv.classList.remove('hidden'); }
+  else {
+    st.msg.className='msg bad';
+    st.msg.textContent = '✘ Chưa đúng. ' + (st.type==='sa' ? 'Đáp số đúng: '+String(st.q.ans).replace('.',',') : st.type==='mc' ? 'Đáp án đúng: '+L[st.q.ans] : 'Đáp án: '+st.q.ans.map((v,j)=>K[j]+') '+(v?'Đ':'S')).join('  '));
+    [st.bx.mis,st.bx.sol,st.bx.note].forEach(x=>{ if(!x.dataset.empty) x.classList.remove('hidden'); });
+  }
+  update();
+}
+function check(st){
+  if(st.locked) return;
+  if(empty(st)){ st.msg.className='msg hint'; st.msg.textContent = st.type==='tf'?'Hãy chọn Đúng/Sai cho tất cả các ý.':'Hãy chọn/nhập đáp án trước khi kiểm tra.'; return; }
+  const ok=isRight(st);
+  if(ok) return lock(st,true);
+  st.tries++;
+  if(st.tries===1){
+    st.msg.className='msg hint'; st.msg.textContent='Chưa đúng - xem gợi ý rồi thử lại.';
+    st.bx.hint.classList.remove('hidden'); st.bc.textContent='Kiểm tra lại (còn 1 lần)';
+  } else lock(st,false);
+}
+function update(){
+  const ok=S.filter(s=>s.result===true).length, bad=S.filter(s=>s.result===false).length;
+  document.getElementById('cOk').textContent=ok; document.getElementById('cBad').textContent=bad;
+  
+  return {ok,bad};
+}
+section('Phần I. Trắc nghiệm nhiều phương án lựa chọn', D.p1, 'mc', D.start_number);
+section('Phần II. Trắc nghiệm đúng sai', D.p2, 'tf');
+section('Phần III. Trắc nghiệm trả lời ngắn', D.p3, 'sa');
+const sub = el('div','submit sans'); const bs = el('button','btn','Nộp bài'); sub.appendChild(bs); main.appendChild(sub);
+const res = el('div','sans hidden'); res.id='result'; main.appendChild(res);
+bs.onclick=()=>{
+  S.forEach(st=>{ if(!st.locked) lock(st, !empty(st) && isRight(st)); });
+  const r=update(); bs.disabled=true;
+  res.innerHTML='<div style="font-size:18px;font-weight:700;margin-bottom:6px">Kết quả</div>Số câu đúng: <b style="color:var(--ok)">'+r.ok+'</b> / '+S.length+'<br>Số câu sai: <b style="color:var(--bad)">'+r.bad+'</b>';
+  res.classList.remove('hidden'); res.scrollIntoView({behavior:'smooth',block:'center'});
+};
+update(); layout();
+function fits(box){ return [...box.children].every(o=>o.scrollWidth<=o.clientWidth+1); }
+function layout(){ document.querySelectorAll('.opts').forEach(box=>{ box.classList.remove('c2','c1'); if(fits(box)) return; box.classList.add('c2'); if(fits(box)) return; box.classList.remove('c2'); box.classList.add('c1'); }); }
+window.addEventListener('resize',layout);
+function typeset(){ if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().then(layout); }
+document.getElementById('mj').addEventListener('load',()=>{ MathJax.startup.promise.then(typeset); });
+</script>
+</body>
+</html>
