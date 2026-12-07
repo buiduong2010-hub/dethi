@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ĐỀ LUYỆN TẬP SỐ 3 - CUỐI HỌC KÌ I - TOÁN 10</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' }, startup: { typeset: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async id="mj"></script>
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#dfe3ea;--bg:#f5f6f8;--card:#fff;--acc:#1f5fbf;--ok:#1d8a4e;--okbg:#e8f6ee;--bad:#c0392b;--badbg:#fdecea;--hint:#a86b00;--hintbg:#fff6e0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.55}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:22px 16px 16px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:18px;justify-content:center;font-size:14px}
+.bar b.ok{color:var(--ok)} .bar b.bad{color:var(--bad)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 80px}
+h2{font-size:16px;margin:28px 0 10px;color:var(--acc);text-transform:uppercase;letter-spacing:.4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q.done-ok{border-left:4px solid var(--ok)} .q.done-bad{border-left:4px solid var(--bad)}
+.qn{font-weight:700;color:var(--acc);margin-right:4px}
+.fig{display:block;max-width:300px;width:100%;margin:10px auto}
+table.tb{border-collapse:collapse;margin:10px auto}
+table.tb td,table.tb th{border:1px solid #999;padding:4px 14px;text-align:center}
+table.tb th{background:#f0f2f6;font-weight:normal}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px;margin-top:10px}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.c1{grid-template-columns:minmax(0,1fr)}
+.opt>span:last-child{min-width:0}
+.opt{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{background:#f3f6fb}
+.opt input{display:none}
+.opt .lb{font-weight:700;min-width:20px}
+.opt.sel{border-color:var(--acc);background:#eaf1fc}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.tf{width:100%;border-collapse:collapse;margin-top:10px}
+.tf td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:baseline}
+.tf td.k{width:30px;font-weight:700}
+.tf td.b{width:118px;white-space:nowrap;text-align:right}
+.tfb{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 11px;margin-left:4px;cursor:pointer;font-size:14px}
+.tfb.sel{border-color:var(--acc);background:#eaf1fc;color:var(--acc);font-weight:700}
+.tfb.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.tfb.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.sa{margin-top:10px;display:flex;gap:8px;align-items:center}
+.sa input{font-size:17px;padding:6px 10px;border:1px solid #bbb;border-radius:6px;width:160px}
+.sa input.right{border-color:var(--ok);background:var(--okbg)} .sa input.wrong{border-color:var(--bad);background:var(--badbg)}
+.act{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:none;background:var(--acc);color:#fff;border-radius:7px;padding:7px 14px;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{background:#aab3c2;cursor:default}
+.msg{font-size:14px;font-weight:600}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)} .msg.hint{color:var(--hint)}
+.box{margin-top:12px;border-radius:8px;padding:10px 14px}
+.box .t{font-weight:700;font-size:14px;margin-bottom:4px}
+.box.hint{background:var(--hintbg);border:1px solid #f0d58c}
+.box.mis{background:var(--badbg);border:1px solid #f2b8b1}
+.box.sol{background:#f4f7fc;border:1px solid #cfdcf1}
+.box.note{background:#eef8f1;border:1px solid #b9e2c8}
+.box ol{margin:4px 0;padding-left:22px}
+.hidden{display:none}
+.submit{text-align:center;margin:30px 0 10px}
+.submit .btn{font-size:16px;padding:11px 28px}
+#result{max-width:420px;margin:14px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:16px}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><p id="sub" class="sans"></p></header>
+<div class="bar sans">Đúng: <b class="ok" id="cOk">0</b> · Sai: <b class="bad" id="cBad">0</b></div>
+<main id="main"></main>
+<script>
+const D = {"title": "ĐỀ LUYỆN TẬP SỐ 3 - CUỐI HỌC KÌ I - TOÁN 10", "sub": "Năm học 2026 – 2027 · Phần I: 12 câu · Phần II: 2 câu · Phần III: 4 câu", "p1": [{"q": "Trong các câu sau, có bao nhiêu câu là mệnh đề?<br>1) “19 là số nguyên tố”.<br>2) “Tam giác vuông có một đường trung tuyến bằng nửa cạnh huyền”.<br>3) “Các em cố gắng tập thật tốt nhé, sắp thi giữa học kì 1 rồi”.<br>4) “Mọi hình chữ nhật đều nội tiếp được đường tròn”.", "opts": ["4.", "3.", "2.", "1."], "ans": 1, "hint": "Mệnh đề là câu khẳng định có tính đúng hoặc sai xác định. Câu nào là lời khuyên, câu hỏi, câu cảm thán thì không phải mệnh đề.", "mistake": "Đếm cả câu 3 là mệnh đề (đó là lời khuyên), hoặc loại câu 2 vì nghĩ nó “chưa rõ” - thực ra câu 2 là khẳng định đúng.", "steps": ["Câu 1, 2, 4 đều là câu khẳng định, xác định được tính đúng (đều đúng) nên là mệnh đề.", "Câu 3 là lời khuyên, không có tính đúng sai nên không phải mệnh đề."], "concl": "Có 3 mệnh đề. Chọn B.", "note": "Mệnh đề phải là câu khẳng định và có tính đúng hoặc sai (không cần biết ngay đúng hay sai)."}, {"q": "Cho các tập hợp \\(A=\\{a;b;m;n\\}\\), \\(B=\\{b;c;m\\}\\), \\(C=\\{a;m;n\\}\\). Khẳng định nào sau đây đúng?", "opts": ["\\((A\\setminus B)\\cup(A\\cap C)=\\{a;m;n\\}\\).", "\\((A\\setminus B)\\cup(A\\cap C)=\\{a;b;m;n\\}\\).", "\\((A\\setminus B)\\cup(A\\cap C)=\\{a;n\\}\\).", "\\((A\\setminus B)\\cup(A\\cap C)=\\{a;c;m;n\\}\\)."], "ans": 0, "hint": "Tính riêng \\(A\\setminus B\\) và \\(A\\cap C\\) trước, rồi mới lấy hợp.", "mistake": "Nhầm \\(A\\setminus B\\) với \\(B\\setminus A\\) (sinh ra phần tử \\(c\\)), hoặc quên lấy hợp nên chỉ ra \\(\\{a;n\\}\\).", "steps": ["\\(A\\setminus B\\): phần tử thuộc \\(A\\) mà không thuộc \\(B\\) là \\(\\{a;n\\}\\).", "\\(A\\cap C=\\{a;m;n\\}\\).", "\\((A\\setminus B)\\cup(A\\cap C)=\\{a;n\\}\\cup\\{a;m;n\\}=\\{a;m;n\\}\\)."], "concl": "Chọn A.", "note": "\\(A\\setminus B\\) chỉ chứa phần tử của \\(A\\); không bao giờ có phần tử riêng của \\(B\\)."}, {"q": "Điểm nào sau đây thuộc miền nghiệm của bất phương trình \\(2x+y-3&gt;0\\)?", "opts": ["\\(P\\left(-1;\\dfrac32\\right)\\).", "\\(N(1;1)\\).", "\\(M\\left(1;\\dfrac32\\right)\\).", "\\(Q(-1;-3)\\)."], "ans": 2, "hint": "Thay toạ độ từng điểm vào vế trái, xem điểm nào cho giá trị dương (lưu ý dấu bất đẳng thức là chặt).", "mistake": "Chọn \\(N(1;1)\\) vì được \\(0\\) - nhưng \\(0&gt;0\\) là sai, điểm nằm trên đường biên.", "steps": ["\\(P\\): \\(-2+\\tfrac32-3=-3{,}5&lt;0\\).", "\\(N\\): \\(2+1-3=0\\), không thoả \\(&gt;0\\).", "\\(M\\): \\(2+\\tfrac32-3=0{,}5&gt;0\\) ✓.", "\\(Q\\): \\(-2-3-3=-8&lt;0\\)."], "concl": "Chọn C.", "note": "Với dấu “>” hoặc “<”, điểm trên đường biên không thuộc miền nghiệm."}, {"q": "Phần không bị gạch trong hình vẽ bên (kể cả đường thẳng \\(d\\)) là miền nghiệm của bất phương trình nào?", "img": "data:image/png;base64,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", "opts": ["\\(x-2y\\ge 4\\).", "\\(4x-2y\\le 1\\).", "\\(x-2y\\le 4\\).", "\\(x-2y&gt;4\\)."], "ans": 0, "hint": "Tìm phương trình đường thẳng \\(d\\) qua \\((4;0)\\) và \\((0;-2)\\). Sau đó xét gốc \\(O\\) nằm ở phần bị gạch hay không bị gạch.", "mistake": "Thấy \\(O\\) thoả \\(x-2y\\le4\\) rồi chọn luôn - nhưng \\(O\\) lại nằm ở phần <i>bị gạch<\/i> nên phải lấy dấu ngược lại. Hoặc chọn dấu “>” dù đề nói kể cả đường thẳng \\(d\\).", "steps": ["\\(d\\) qua \\((4;0)\\) và \\((0;-2)\\): \\(\\dfrac x4+\\dfrac{y}{-2}=1\\Leftrightarrow x-2y=4\\).", "Gốc \\(O(0;0)\\) nằm trong phần bị gạch, và \\(0-2\\cdot0=0&lt;4\\). Vậy phần không bị gạch ứng với \\(x-2y&gt;4\\).", "Kể cả đường thẳng \\(d\\) nên lấy dấu “\\(\\ge\\)”: \\(x-2y\\ge4\\)."], "concl": "Chọn A.", "note": "Miền nghiệm là phần KHÔNG bị gạch. Có lấy biên thì dùng ≥, ≤; không lấy biên thì dùng >, <."}, {"q": "Cho góc \\(\\alpha\\) là góc tù. Mệnh đề nào sau đây là đúng?", "opts": ["\\(\\sin\\alpha&lt;0\\).", "\\(\\cos\\alpha&lt;0\\).", "\\(\\tan\\alpha&gt;0\\).", "\\(\\cot\\alpha&gt;0\\)."], "ans": 1, "hint": "Góc tù nằm trong khoảng \\((90^\\circ;180^\\circ)\\). Nhớ lại dấu của sin, côsin trên nửa đường tròn đơn vị.", "mistake": "Nghĩ góc tù thì \\(\\sin\\alpha&lt;0\\). Thực ra với \\(0^\\circ&lt;\\alpha&lt;180^\\circ\\), \\(\\sin\\alpha&gt;0\\) luôn đúng.", "steps": ["Với \\(90^\\circ&lt;\\alpha&lt;180^\\circ\\): \\(\\sin\\alpha&gt;0\\), \\(\\cos\\alpha&lt;0\\).", "Suy ra \\(\\tan\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}&lt;0\\), \\(\\cot\\alpha&lt;0\\)."], "concl": "Chọn B.", "note": "Góc tù: sin dương; cos, tan, cot âm."}, {"q": "Cho tam giác \\(ABC\\) có \\(AB=2\\), \\(AC=3\\) và \\(\\widehat{BAC}=60^\\circ\\). Độ dài cạnh \\(BC\\) là", "opts": ["\\(\\sqrt7\\).", "\\(\\sqrt{19}\\).", "\\(7\\).", "\\(\\sqrt{13}\\)."], "ans": 0, "hint": "Biết hai cạnh và góc xen giữa, dùng định lí côsin.", "mistake": "Dùng dấu “+” trong định lí côsin ra \\(\\sqrt{19}\\), hoặc quên lấy căn ra \\(7\\).", "steps": ["\\(BC^2=AB^2+AC^2-2\\cdot AB\\cdot AC\\cos60^\\circ=4+9-2\\cdot2\\cdot3\\cdot\\tfrac12=7\\).", "\\(BC=\\sqrt7\\)."], "concl": "Chọn A.", "note": "Định lí côsin: \\(a^2=b^2+c^2-2bc\\cos A\\)."}, {"q": "Cho \\(\\alpha\\in(0^\\circ;180^\\circ)\\) và \\(\\cos\\alpha=-\\dfrac45\\). Giá trị của \\(\\sin\\alpha\\) là", "opts": ["\\(\\sin\\alpha=-\\dfrac34\\).", "\\(\\sin\\alpha=\\dfrac35\\).", "\\(\\sin\\alpha=-\\dfrac35\\).", "\\(\\sin\\alpha=\\dfrac34\\)."], "ans": 1, "hint": "Dùng \\(\\sin^2\\alpha+\\cos^2\\alpha=1\\), rồi xét dấu của \\(\\sin\\alpha\\) khi \\(\\alpha\\in(0^\\circ;180^\\circ)\\).", "mistake": "Thấy \\(\\cos\\alpha\\) âm nên lấy \\(\\sin\\alpha\\) âm. Nhầm với \\(\\tan\\alpha\\) nên ra \\(\\tfrac34\\).", "steps": ["\\(\\sin^2\\alpha=1-\\dfrac{16}{25}=\\dfrac9{25}\\).", "Vì \\(\\alpha\\in(0^\\circ;180^\\circ)\\) nên \\(\\sin\\alpha&gt;0\\), suy ra \\(\\sin\\alpha=\\dfrac35\\)."], "concl": "Chọn B.", "note": "Trong \\((0^\\circ;180^\\circ)\\), \\(\\sin\\alpha\\) luôn dương."}, {"q": "Trong mặt phẳng toạ độ, cho \\(\\vec u=(3;-2)\\) và \\(\\vec v=(-1;4)\\). Toạ độ của \\(\\vec u+\\vec v\\) là", "opts": ["\\((2;2)\\).", "\\((4;-6)\\).", "\\((-3;-8)\\).", "\\((2;-6)\\)."], "ans": 0, "hint": "Cộng hoành độ với hoành độ, tung độ với tung độ.", "mistake": "Tính \\(\\vec u-\\vec v\\) ra \\((4;-6)\\), hoặc nhân toạ độ ra \\((-3;-8)\\).", "steps": ["\\(\\vec u+\\vec v=(3+(-1);\\,-2+4)=(2;2)\\)."], "concl": "Chọn A.", "note": "\\((x_1;y_1)+(x_2;y_2)=(x_1+x_2;\\,y_1+y_2)\\)."}, {"q": "Một sân khấu có dạng lục giác đều \\(ABCDEF\\) cạnh \\(6\\) m. Một diễn viên đi dọc theo cạnh \\(AB\\) rồi cạnh \\(BC\\), từ đỉnh \\(A\\) đến đỉnh \\(C\\). Độ dài vectơ dịch chuyển của diễn viên bằng", "opts": ["\\(12\\) m.", "\\(6\\sqrt3\\) m.", "\\(6\\sqrt2\\) m.", "\\(18\\) m."], "ans": 1, "hint": "Vectơ dịch chuyển là \\(\\overrightarrow{AC}\\) (từ điểm đầu đến điểm cuối), không phải quãng đường. Góc trong của lục giác đều là \\(120^\\circ\\).", "mistake": "Lấy quãng đường đi được \\(6+6=12\\) m làm độ dài vectơ dịch chuyển.", "steps": ["Vectơ dịch chuyển là \\(\\overrightarrow{AC}\\), với \\(\\widehat{ABC}=120^\\circ\\).", "\\(AC^2=6^2+6^2-2\\cdot6\\cdot6\\cos120^\\circ=36+36+36=108\\).", "\\(AC=\\sqrt{108}=6\\sqrt3\\) (m)."], "concl": "Chọn B.", "note": "Độ dài vectơ dịch chuyển = khoảng cách giữa vị trí đầu và vị trí cuối."}, {"q": "Trên bao bì một bao xi măng ghi khối lượng \\(50\\text{ kg}\\pm0{,}4\\text{ kg}\\). Khối lượng thực \\(\\bar a\\) của bao xi măng đó thoả mãn", "opts": ["\\(49{,}8\\le\\bar a\\le50{,}2\\).", "\\(50\\le\\bar a\\le50{,}4\\).", "\\(49{,}96\\le\\bar a\\le50{,}04\\).", "\\(49{,}6\\le\\bar a\\le50{,}4\\)."], "ans": 3, "hint": "\\(a\\pm d\\) nghĩa là giá trị thực nằm trong đoạn \\([a-d;\\,a+d]\\).", "mistake": "Chia đôi \\(0{,}4\\) ra \\(\\pm0{,}2\\), hoặc chỉ cộng một phía.", "steps": ["\\(50-0{,}4\\le\\bar a\\le50+0{,}4\\Leftrightarrow49{,}6\\le\\bar a\\le50{,}4\\)."], "concl": "Chọn D.", "note": "\\(\\bar a=a\\pm d\\Leftrightarrow a-d\\le\\bar a\\le a+d\\)."}, {"q": "Cho mẫu số liệu: \\(12;\\,15;\\,9;\\,20;\\,18;\\,14;\\,11\\). Khoảng biến thiên của mẫu số liệu là", "opts": ["29.", "11.", "14.", "10."], "ans": 1, "hint": "Khoảng biến thiên = giá trị lớn nhất − giá trị nhỏ nhất.", "mistake": "Cộng giá trị lớn nhất với nhỏ nhất ra \\(29\\), hoặc lấy số cuối trừ số đầu \\(11-12\\) khi chưa sắp xếp.", "steps": ["Giá trị lớn nhất \\(20\\), nhỏ nhất \\(9\\).", "\\(R=20-9=11\\)."], "concl": "Chọn B.", "note": "\\(R=x_{\\max}-x_{\\min}\\)."}, {"q": "Ba cạnh của một tam giác đo được là \\(5{,}2\\text{ cm}\\pm0{,}1\\text{ cm}\\); \\(6{,}4\\text{ cm}\\pm0{,}2\\text{ cm}\\) và \\(7{,}1\\text{ cm}\\pm0{,}1\\text{ cm}\\). Chu vi của tam giác đó là", "opts": ["\\(18{,}7\\text{ cm}\\pm0{,}2\\text{ cm}\\).", "\\(18{,}7\\text{ cm}\\pm0{,}4\\text{ cm}\\).", "\\(18{,}7\\text{ cm}\\pm0{,}1\\text{ cm}\\).", "\\(18{,}7\\text{ cm}\\pm0{,}04\\text{ cm}\\)."], "ans": 1, "hint": "Khi cộng các số gần đúng, độ chính xác của tổng bằng tổng các độ chính xác.", "mistake": "Lấy độ chính xác lớn nhất (0,2) hoặc nhân các độ chính xác với nhau.", "steps": ["Chu vi gần đúng: \\(5{,}2+6{,}4+7{,}1=18{,}7\\) (cm).", "Độ chính xác: \\(0{,}1+0{,}2+0{,}1=0{,}4\\) (cm)."], "concl": "Chu vi \\(18{,}7\\text{ cm}\\pm0{,}4\\text{ cm}\\). Chọn B.", "note": "Cộng (hoặc trừ) số gần đúng thì cộng các độ chính xác."}], "p2": [{"q": "Sản lượng lúa (tạ) của 40 thửa ruộng thí nghiệm có cùng diện tích được trình bày trong bảng phân bố tần số sau đây:", "table": {"header": ["Sản lượng", "20", "21", "22", "23", "24"], "rows": [["Tần số", "5", "8", "\\(n\\)", "\\(m\\)", "6"]]}, "q2": "Xét tính đúng sai của các câu sau:", "items": ["Với \\(m=13\\), \\(n=8\\) thì mốt của mẫu số liệu trên là \\(23\\) tạ.", "Với \\(m=13\\), \\(n=8\\) thì sản lượng trung bình của 40 thửa ruộng trên làm tròn đến hàng phần trăm là \\(19{,}92\\) tạ.", "Với \\(m=13\\), \\(n=8\\) thì số trung vị của mẫu số liệu trên là \\(21\\).", "Biết sản lượng trung bình của 40 thửa ruộng là \\(22{,}1\\) tạ, khi đó \\(n=11\\)."], "ans": [true, false, false, true], "hint": "Mốt là giá trị có tần số lớn nhất. Trung vị của 40 số là trung bình của số thứ 20 và 21 (dùng tần số tích luỹ). Ý d) lập hệ hai phương trình theo tổng tần số và số trung bình.", "mistake": "Ý b): quên rằng trung bình phải nằm giữa 20 và 24 nên 19,92 vô lí. Ý c): lấy trung vị là giá trị đứng giữa bảng (22) hay vị trí 20 sai do đếm nhầm tần số tích luỹ.", "steps": ["a) Đúng. Tần số lớn nhất là \\(13\\) ứng với \\(23\\) tạ.", "b) Sai. \\(\\bar x=\\dfrac{5\\cdot20+8\\cdot21+8\\cdot22+13\\cdot23+6\\cdot24}{40}=\\dfrac{887}{40}=22{,}175\\approx22{,}18\\).", "c) Sai. Tần số tích luỹ: \\(5;\\,13;\\,21;\\dots\\) nên số thứ 20 và 21 đều bằng \\(22\\). Trung vị \\(M_e=22\\).", "d) Đúng. \\(5+8+n+m+6=40\\Rightarrow n+m=21\\). Tổng sản lượng: \\(100+168+22n+23m+144=40\\cdot22{,}1=884\\Rightarrow22n+23m=472\\). Giải hệ được \\(m=10\\), \\(n=11\\)."], "concl": "Đ - S - S - Đ.", "note": "Số trung bình luôn nằm giữa giá trị nhỏ nhất và lớn nhất - dùng để loại nhanh đáp án vô lí."}, {"q": "Cho tam giác \\(ABC\\) có các cạnh \\(AB=5\\), \\(AC=8\\) và \\(BC=7\\).", "items": ["Chu vi tam giác \\(ABC\\) bằng \\(20\\).", "\\(\\cos C=\\dfrac17\\).", "Bán kính đường tròn ngoại tiếp tam giác \\(ABC\\) là \\(R=\\dfrac{35}{8\\sqrt3}\\).", "Lấy điểm \\(K\\) là điểm đối xứng của \\(B\\) qua \\(C\\). Diện tích tam giác \\(ABK\\) bằng \\(30\\sqrt3\\)."], "ans": [true, false, false, false], "hint": "Tính \\(\\cos C\\) bằng định lí côsin (cạnh đối diện góc \\(C\\) là \\(AB\\)), suy ra \\(\\sin C\\), rồi dùng \\(R=\\dfrac{AB}{2\\sin C}\\). Với ý d), \\(C\\) là trung điểm \\(BK\\) nên \\(S_{ABK}=2S_{ABC}\\).", "mistake": "Nhầm cạnh đối diện góc \\(C\\) (lấy \\(AC\\) hoặc \\(BC\\) thay vì \\(AB\\)) dẫn đến \\(\\cos C=\\tfrac17\\). Ý d) nhân diện tích lên 3 thay vì 2.", "steps": ["a) Đúng. \\(5+8+7=20\\).", "b) Sai. \\(\\cos C=\\dfrac{AC^2+BC^2-AB^2}{2\\cdot AC\\cdot BC}=\\dfrac{64+49-25}{112}=\\dfrac{11}{14}\\).", "c) Sai. \\(\\sin C=\\sqrt{1-\\tfrac{121}{196}}=\\dfrac{5\\sqrt3}{14}\\), nên \\(R=\\dfrac{AB}{2\\sin C}=\\dfrac{5}{2\\cdot\\frac{5\\sqrt3}{14}}=\\dfrac{7}{\\sqrt3}=\\dfrac{7\\sqrt3}{3}\\).", "d) Sai. \\(S_{ABC}=\\tfrac12\\cdot8\\cdot7\\cdot\\dfrac{5\\sqrt3}{14}=10\\sqrt3\\). \\(C\\) là trung điểm \\(BK\\), hai tam giác chung đường cao từ \\(A\\), đáy \\(BK=2BC\\) nên \\(S_{ABK}=2\\cdot10\\sqrt3=20\\sqrt3\\)."], "concl": "Đ - S - S - S.", "note": "Định lí sin: \\(\\dfrac{a}{\\sin A}=2R\\). Hai tam giác chung đường cao thì tỉ số diện tích bằng tỉ số hai đáy."}], "p3": [{"q": "Cho tập hợp \\(B=\\{x\\in\\mathbb N\\mid x \\text{ chia hết cho } 3 \\text{ và } x\\le50\\}\\). Tập hợp \\(B\\) có bao nhiêu phần tử? (Quy ước \\(\\mathbb N\\) gồm cả số \\(0\\).)", "ans": "17", "hint": "Viết \\(x=3k\\) với \\(k\\in\\mathbb N\\) và tìm các giá trị \\(k\\) thoả \\(3k\\le50\\). Đừng quên số \\(0\\).", "mistake": "Quên số \\(0\\) nên ra \\(16\\).", "steps": ["\\(x=3k\\le50\\Leftrightarrow k\\le16{,}6\\), \\(k\\in\\{0;1;\\dots;16\\}\\).", "Có \\(17\\) giá trị \\(k\\), tức \\(B=\\{0;3;6;\\dots;48\\}\\) có \\(17\\) phần tử."], "concl": "Đáp số: 17.", "note": "Số các số nguyên từ \\(0\\) đến \\(n\\) là \\(n+1\\)."}, {"q": "Một đội sản xuất cần \\(55\\) giờ để làm xong một sản phẩm loại (I) và \\(45\\) giờ để làm xong một sản phẩm loại (II). Biết thời gian tối đa cho việc sản xuất hai sản phẩm trên là \\(180\\) giờ. Nếu \\(x,y\\ (x,y\\in\\mathbb N)\\) lần lượt là số sản phẩm loại (I), loại (II) mà đội làm được trong thời gian cho phép thì \\(x,y\\) phải thoả mãn bất phương trình \\(ax+9y\\le b\\ (a,b\\in\\mathbb Z)\\). Giá trị của biểu thức \\(T=2a+b\\) bằng bao nhiêu?", "ans": "58", "hint": "Lập bất phương trình tổng thời gian \\(\\le180\\), rồi rút gọn sao cho hệ số của \\(y\\) bằng \\(9\\).", "mistake": "Giữ nguyên \\(55x+45y\\le180\\) mà không chia cho \\(5\\) để khớp hệ số \\(9\\).", "steps": ["Tổng thời gian: \\(55x+45y\\le180\\).", "Chia hai vế cho \\(5\\): \\(11x+9y\\le36\\), suy ra \\(a=11\\), \\(b=36\\).", "\\(T=2\\cdot11+36=58\\)."], "concl": "Đáp số: 58.", "note": "Đưa bất phương trình về đúng dạng đề cho (hệ số y = 9) trước khi đọc a, b."}, {"q": "Cho tam giác \\(ABC\\) có \\(BC=14\\), \\(\\widehat A=40^\\circ\\) và \\(\\widehat C=65^\\circ\\). Tính độ dài cạnh \\(AB\\) (làm tròn đến hàng phần mười).", "ans": "19.7", "hint": "Cạnh \\(AB\\) đối diện góc \\(C\\), cạnh \\(BC\\) đối diện góc \\(A\\). Dùng định lí sin.", "mistake": "Ghép sai cặp cạnh - góc, ví dụ dùng \\(\\sin B\\) thay vì \\(\\sin C\\).", "steps": ["\\(\\dfrac{AB}{\\sin C}=\\dfrac{BC}{\\sin A}\\Rightarrow AB=\\dfrac{14\\sin65^\\circ}{\\sin40^\\circ}\\approx\\dfrac{14\\cdot0{,}9063}{0{,}6428}\\approx19{,}74\\).", "Làm tròn: \\(AB\\approx19{,}7\\)."], "concl": "Đáp số: 19,7.", "note": "Định lí sin: mỗi cạnh đi cùng sin của góc đối diện."}, {"q": "Một mẫu số liệu có số trung bình bằng \\(4{,}2\\). Nếu nhân mỗi giá trị của mẫu số liệu với \\(3\\) thì số trung bình của mẫu số liệu mới bằng bao nhiêu?", "ans": "12.6", "hint": "Nhân mọi giá trị với cùng một số thì tổng và số trung bình thay đổi thế nào?", "mistake": "Cộng thêm 3 vào trung bình (ra 7,2) thay vì nhân 3.", "steps": ["\\(\\dfrac{3x_1+\\dots+3x_n}{n}=3\\cdot\\dfrac{x_1+\\dots+x_n}{n}=3\\cdot4{,}2=12{,}6\\)."], "concl": "Đáp số: 12,6.", "note": "Nhân mỗi giá trị với k thì số trung bình cũng nhân k (phương sai nhân k²)."}]};
+const L = 'ABCDEFGH', K = 'abcdefgh';
+const S = []; // state per question
+const main = document.getElementById('main');
+document.getElementById('ttl').textContent = D.title;
+document.getElementById('sub').textContent = D.sub;
+
+function el(tag, cls, html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function stem(q, n){
+  let h = '<span class="qn sans">Câu '+n+':</span> '+q.q;
+  if(q.img) h += '<img class="fig" src="'+q.img+'" alt="Hình vẽ">';
+  if(q.table){ h += '<table class="tb"><tr>'+q.table.header.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+q.table.rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'; }
+  if(q.q2) h += '<div>'+q.q2+'</div>';
+  return el('div','stem',h);
+}
+function boxes(q){
+  const w = el('div');
+  const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+q.hint);
+  const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+q.mistake);
+  const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải chi tiết</div><ol>'+q.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div><b>'+q.concl+'</b></div>');
+  const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+q.note);
+  w.append(hint,mis,sol,note);
+  return {w,hint,mis,sol,note};
+}
+function section(title, list, type){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans',title));
+  list.forEach((q,i)=>{
+    const card = el('div','q'); const n=i+1;
+    card.appendChild(stem(q,n));
+    const st = {type,q,card,tries:0,locked:false,result:null};
+    if(type==='mc'){
+      const box = el('div','opts'); st.opts=[];
+      q.opts.forEach((o,j)=>{
+        const lab = el('label','opt','<input type="radio" name="mc'+i+'"><span class="lb sans">'+L[j]+'.</span><span>'+o+'</span>');
+        lab.onclick=()=>{ if(st.locked) return; st.sel=j; st.opts.forEach((x,k)=>x.classList.toggle('sel',k===j)); };
+        st.opts.push(lab); box.appendChild(lab);
+      });
+      card.appendChild(box);
+    } else if(type==='tf'){
+      const t = el('table','tf'); st.sel=q.items.map(()=>null); st.btns=[];
+      q.items.forEach((it,j)=>{
+        const tr = el('tr'); tr.appendChild(el('td','k sans',K[j]+')')); tr.appendChild(el('td','',it));
+        const td = el('td','b sans'); const bs=[];
+        [['Đúng',true],['Sai',false]].forEach(([txt,v])=>{
+          const b = el('button','tfb',txt); b.type='button';
+          b.onclick=()=>{ if(st.locked) return; st.sel[j]=v; bs.forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); };
+          b.val=v; bs.push(b); td.appendChild(b);
+        });
+        st.btns.push(bs); tr.appendChild(td); t.appendChild(tr);
+      });
+      card.appendChild(t);
+    } else {
+      const w = el('div','sa sans','<span>Đáp số:</span>'); const inp = el('input'); inp.placeholder='Nhập kết quả';
+      inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(st); });
+      st.inp=inp; w.appendChild(inp); card.appendChild(w);
+    }
+    const act = el('div','act sans');
+    const bc = el('button','btn','Kiểm tra đáp án'); bc.onclick=()=>check(st);
+    const bv = el('button','btn ghost hidden','Xem lời giải'); bv.onclick=()=>{ const show = st.bx.sol.classList.contains('hidden'); [st.bx.sol,st.bx.note].forEach(x=>x.classList.toggle('hidden',!show)); bv.textContent = show?'Ẩn lời giải':'Xem lời giải'; };
+    const msg = el('span','msg');
+    act.append(bc,bv,msg); card.appendChild(act);
+    st.bc=bc; st.bv=bv; st.msg=msg;
+    st.bx = boxes(q); card.appendChild(st.bx.w);
+    S.push(st); main.appendChild(card);
+  });
+}
+function norm(s){ return String(s).trim().replace(/\s+/g,'').replace(',', '.'); }
+function isRight(st){
+  const q=st.q;
+  if(st.type==='mc') return st.sel===q.ans;
+  if(st.type==='tf') return st.sel.every((v,j)=>v===q.ans[j]);
+  const a=norm(st.inp.value); if(a==='') return false;
+  const x=parseFloat(a), y=parseFloat(q.ans);
+  return !isNaN(x) && a.match(/^-?\d+(\.\d+)?$/) && Math.abs(x-y)<1e-9;
+}
+function empty(st){
+  if(st.type==='mc') return st.sel==null;
+  if(st.type==='tf') return st.sel.some(v=>v===null);
+  return norm(st.inp.value)==='';
+}
+function reveal(st){ // mark correct answers
+  const q=st.q;
+  if(st.type==='mc'){ st.opts.forEach((o,k)=>{ o.classList.remove('sel'); if(k===q.ans) o.classList.add('right'); else if(k===st.sel) o.classList.add('wrong'); }); }
+  else if(st.type==='tf'){ st.btns.forEach((bs,j)=>bs.forEach(b=>{ b.classList.remove('sel'); if(b.val===q.ans[j]) b.classList.add('right'); else if(st.sel[j]===b.val) b.classList.add('wrong'); })); }
+  else { st.inp.classList.add(isRight(st)?'right':'wrong'); }
+}
+function lock(st, ok){
+  st.locked=true; st.result=ok; st.bc.disabled=true; st.bc.textContent='Đã chấm';
+  if(st.inp) st.inp.disabled=true;
+  st.card.classList.add(ok?'done-ok':'done-bad'); st.bx.hint.classList.add('hidden');
+  reveal(st);
+  if(ok){ st.msg.className='msg ok'; st.msg.textContent='✔ Chính xác!'; st.bv.classList.remove('hidden'); }
+  else {
+    st.msg.className='msg bad';
+    st.msg.textContent = '✘ Chưa đúng. ' + (st.type==='sa' ? 'Đáp số đúng: '+String(st.q.ans).replace('.',',') : st.type==='mc' ? 'Đáp án đúng: '+L[st.q.ans] : 'Đáp án: '+st.q.ans.map((v,j)=>K[j]+') '+(v?'Đ':'S')).join('  '));
+    [st.bx.mis,st.bx.sol,st.bx.note].forEach(x=>x.classList.remove('hidden'));
+  }
+  update();
+}
+function check(st){
+  if(st.locked) return;
+  if(empty(st)){ st.msg.className='msg hint'; st.msg.textContent = st.type==='tf'?'Hãy chọn Đúng/Sai cho tất cả các ý.':'Hãy chọn/nhập đáp án trước khi kiểm tra.'; return; }
+  const ok=isRight(st);
+  if(ok) return lock(st,true);
+  st.tries++;
+  if(st.tries===1){
+    st.msg.className='msg hint'; st.msg.textContent='Chưa đúng - xem gợi ý rồi thử lại.';
+    st.bx.hint.classList.remove('hidden'); st.bc.textContent='Kiểm tra lại (còn 1 lần)';
+  } else lock(st,false);
+}
+function update(){
+  const ok=S.filter(s=>s.result===true).length, bad=S.filter(s=>s.result===false).length;
+  document.getElementById('cOk').textContent=ok; document.getElementById('cBad').textContent=bad;
+  
+  return {ok,bad};
+}
+section('Phần I. Trắc nghiệm nhiều phương án lựa chọn', D.p1, 'mc');
+section('Phần II. Trắc nghiệm đúng sai', D.p2, 'tf');
+section('Phần III. Trắc nghiệm trả lời ngắn', D.p3, 'sa');
+const sub = el('div','submit sans'); const bs = el('button','btn','Nộp bài'); sub.appendChild(bs); main.appendChild(sub);
+const res = el('div','sans hidden'); res.id='result'; main.appendChild(res);
+bs.onclick=()=>{
+  S.forEach(st=>{ if(!st.locked) lock(st, !empty(st) && isRight(st)); });
+  const r=update(); bs.disabled=true;
+  res.innerHTML='<div style="font-size:18px;font-weight:700;margin-bottom:6px">Kết quả</div>Số câu đúng: <b style="color:var(--ok)">'+r.ok+'</b> / '+S.length+'<br>Số câu sai: <b style="color:var(--bad)">'+r.bad+'</b>';
+  res.classList.remove('hidden'); res.scrollIntoView({behavior:'smooth',block:'center'});
+};
+update(); layout();
+function fits(box){ return [...box.children].every(o=>o.scrollWidth<=o.clientWidth+1); }
+function layout(){ document.querySelectorAll('.opts').forEach(box=>{ box.classList.remove('c2','c1'); if(fits(box)) return; box.classList.add('c2'); if(fits(box)) return; box.classList.remove('c2'); box.classList.add('c1'); }); }
+window.addEventListener('resize',layout);
+function typeset(){ if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().then(layout); }
+document.getElementById('mj').addEventListener('load',()=>{ MathJax.startup.promise.then(typeset); });
+</script>
+</body>
+</html>
