@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ĐỀ LUYỆN TẬP SỐ 5 - CUỐI HỌC KÌ I - TOÁN 10</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' }, startup: { typeset: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async id="mj"></script>
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#dfe3ea;--bg:#f5f6f8;--card:#fff;--acc:#1f5fbf;--ok:#1d8a4e;--okbg:#e8f6ee;--bad:#c0392b;--badbg:#fdecea;--hint:#a86b00;--hintbg:#fff6e0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.55}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:22px 16px 16px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:18px;justify-content:center;font-size:14px}
+.bar b.ok{color:var(--ok)} .bar b.bad{color:var(--bad)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 80px}
+h2{font-size:16px;margin:28px 0 10px;color:var(--acc);text-transform:uppercase;letter-spacing:.4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q.done-ok{border-left:4px solid var(--ok)} .q.done-bad{border-left:4px solid var(--bad)}
+.qn{font-weight:700;color:var(--acc);margin-right:4px}
+.fig{display:block;max-width:300px;width:100%;margin:10px auto}
+table.tb{border-collapse:collapse;margin:10px auto}
+table.tb td,table.tb th{border:1px solid #999;padding:4px 14px;text-align:center}
+table.tb th{background:#f0f2f6;font-weight:normal}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px;margin-top:10px}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.c1{grid-template-columns:minmax(0,1fr)}
+.opt>span:last-child{min-width:0}
+.opt{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{background:#f3f6fb}
+.opt input{display:none}
+.opt .lb{font-weight:700;min-width:20px}
+.opt.sel{border-color:var(--acc);background:#eaf1fc}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.tf{width:100%;border-collapse:collapse;margin-top:10px}
+.tf td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:baseline}
+.tf td.k{width:30px;font-weight:700}
+.tf td.b{width:118px;white-space:nowrap;text-align:right}
+.tfb{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 11px;margin-left:4px;cursor:pointer;font-size:14px}
+.tfb.sel{border-color:var(--acc);background:#eaf1fc;color:var(--acc);font-weight:700}
+.tfb.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.tfb.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.sa{margin-top:10px;display:flex;gap:8px;align-items:center}
+.sa input{font-size:17px;padding:6px 10px;border:1px solid #bbb;border-radius:6px;width:160px}
+.sa input.right{border-color:var(--ok);background:var(--okbg)} .sa input.wrong{border-color:var(--bad);background:var(--badbg)}
+.act{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:none;background:var(--acc);color:#fff;border-radius:7px;padding:7px 14px;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{background:#aab3c2;cursor:default}
+.msg{font-size:14px;font-weight:600}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)} .msg.hint{color:var(--hint)}
+.box{margin-top:12px;border-radius:8px;padding:10px 14px}
+.box .t{font-weight:700;font-size:14px;margin-bottom:4px}
+.box.hint{background:var(--hintbg);border:1px solid #f0d58c}
+.box.mis{background:var(--badbg);border:1px solid #f2b8b1}
+.box.sol{background:#f4f7fc;border:1px solid #cfdcf1}
+.box.note{background:#eef8f1;border:1px solid #b9e2c8}
+.box ol{margin:4px 0;padding-left:22px}
+.hidden{display:none}
+.submit{text-align:center;margin:30px 0 10px}
+.submit .btn{font-size:16px;padding:11px 28px}
+#result{max-width:420px;margin:14px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:16px}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><p id="sub" class="sans"></p></header>
+<div class="bar sans">Đúng: <b class="ok" id="cOk">0</b> · Sai: <b class="bad" id="cBad">0</b></div>
+<main id="main"></main>
+<script>
+const D = {"title": "ĐỀ LUYỆN TẬP SỐ 5 - CUỐI HỌC KÌ I - TOÁN 10", "sub": "Năm học 2026 – 2027 · Phần I: 12 câu · Phần II: 2 câu · Phần III: 4 câu", "start_number": 1, "p1": [{"q": "Cho các phát biểu sau đây:<br>1) “17 là số nguyên tố”.<br>2) “Tam giác vuông có một đường trung tuyến bằng nửa cạnh huyền”.<br>3) “Các em C14 hãy cố gắng học tập thật tốt nhé!”<br>4) “Mọi hình chữ nhật đều nội tiếp được đường tròn”.<br>Hỏi có bao nhiêu phát biểu là một mệnh đề?", "q2": "", "table": null, "extra_html": "", "hint": "Mệnh đề là câu khẳng định có tính đúng hoặc sai. Câu cầu khiến, câu cảm thán không phải mệnh đề.", "mistake": "Đếm cả câu 3 (câu cầu khiến) nên ra 4.", "steps": ["Câu 1, 2, 4 là câu khẳng định, đều đúng nên là mệnh đề.", "Câu 3 là lời khuyên (câu cầu khiến), không có tính đúng sai."], "solution": "", "concl": "Có 3 mệnh đề. Chọn B.", "note": "Mệnh đề phải là câu khẳng định có tính đúng hoặc sai.", "opts": ["1.", "3.", "4.", "2."], "ans": 1}, {"q": "Lớp 10E có 36 học sinh, mỗi học sinh đều thích ít nhất một trong hai môn Toán và Ngữ văn. Biết có 24 học sinh thích Toán và 20 học sinh thích Ngữ văn. Số học sinh chỉ thích môn Ngữ văn là", "q2": "", "table": null, "extra_html": "", "hint": "Tìm số học sinh thích cả hai môn bằng \\(n(T\\cap V)=n(T)+n(V)-n(T\\cup V)\\), rồi trừ đi.", "mistake": "Trả lời 20 (đó là số học sinh thích Ngữ văn, kể cả thích cả hai) hoặc 8 (số thích cả hai).", "steps": ["Mỗi học sinh thích ít nhất một môn nên \\(n(T\\cup V)=36\\).", "\\(n(T\\cap V)=24+20-36=8\\).", "Chỉ thích Ngữ văn: \\(20-8=12\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(n(A\\cup B)=n(A)+n(B)-n(A\\cap B)\\); “chỉ thích B” \\(=n(B)-n(A\\cap B)\\).", "opts": ["8.", "20.", "12.", "16."], "ans": 2}, {"q": "Điểm nào sau đây thuộc miền nghiệm của bất phương trình \\(2x+y+5&gt;0\\)?", "q2": "", "table": null, "extra_html": "", "hint": "Thay toạ độ từng điểm vào vế trái, điểm nào cho giá trị dương thì thuộc miền nghiệm.", "mistake": "Tính sai dấu khi thay toạ độ âm.", "steps": ["\\(M\\): \\(-10+0+5=-5&lt;0\\).", "\\(N\\): \\(-6-2+5=-3&lt;0\\).", "\\(P\\): \\(0-10+5=-5&lt;0\\).", "\\(Q\\): \\(2+3+5=10&gt;0\\) ✓."], "solution": "", "concl": "Chọn D.", "note": "Điểm thuộc miền nghiệm khi toạ độ của nó thoả mãn bất phương trình.", "opts": ["\\(M(-5;0)\\).", "\\(N(-3;-2)\\).", "\\(P(0;-10)\\).", "\\(Q(1;3)\\)."], "ans": 3}, {"q": "Miền nghiệm của hệ bất phương trình \\(\\begin{cases}2x+3y-6&lt;0\\\\ x\\ge0\\\\ 2x-3y-1\\le0\\end{cases}\\) chứa điểm nào sau đây?", "q2": "", "table": null, "extra_html": "", "hint": "Thay từng điểm vào cả ba bất phương trình; điểm phải thoả mãn tất cả. Chú ý bất phương trình đầu có dấu chặt.", "mistake": "Chọn \\(B(0;2)\\) vì được \\(2\\cdot0+3\\cdot2-6=0\\) - nhưng cần \\(&lt;0\\) nên không thoả.", "steps": ["\\(A(1;2)\\): \\(2+6-6=2&lt;0\\) sai.", "\\(B(0;2)\\): \\(0+6-6=0&lt;0\\) sai.", "\\(C(-1;3)\\): \\(x=-1\\ge0\\) sai.", "\\(D\\left(0;-\\tfrac13\\right)\\): \\(-1-6=-7&lt;0\\) ✓; \\(x=0\\ge0\\) ✓; \\(0+1-1=0\\le0\\) ✓."], "solution": "", "concl": "Chọn D.", "note": "Điểm thuộc miền nghiệm của hệ khi thoả mãn đồng thời mọi bất phương trình của hệ.", "opts": ["\\(A(1;2)\\).", "\\(B(0;2)\\).", "\\(C(-1;3)\\).", "\\(D\\left(0;-\\dfrac13\\right)\\)."], "ans": 3}, {"q": "Cặp điểm nào sau đây thuộc miền nghiệm của bất phương trình \\(3\\left(x+\\sqrt2y-\\sqrt3\\right)&gt;8\\left(\\sqrt3x+2y-\\sqrt2\\right)\\)?", "q2": "", "table": null, "extra_html": "", "hint": "Đặt \\(f(x;y)=3(x+\\sqrt2y-\\sqrt3)-8(\\sqrt3x+2y-\\sqrt2)\\). Cặp điểm đúng là cặp mà <i>cả hai<\/i> điểm cho \\(f&gt;0\\). Dùng máy tính để thay số.", "mistake": "Chỉ kiểm tra một điểm của mỗi cặp (ví dụ \\(A(2;-2)\\) cho \\(f&gt;0\\) nhưng \\(B(2;2)\\) thì không).", "steps": ["Rút gọn: \\(f=(3-8\\sqrt3)x+(3\\sqrt2-16)y-3\\sqrt3+8\\sqrt2\\).", "\\(f(2;-2)\\approx7{,}9&gt;0\\) nhưng \\(f(2;2)\\approx-39{,}1&lt;0\\): loại A.", "\\(f\\left(-\\sqrt3;-\\sqrt2\\right)=18-6\\sqrt3+24\\sqrt2\\approx41{,}5&gt;0\\) và \\(f\\left(\\sqrt2;-1-\\sqrt5\\right)\\approx28{,}8&gt;0\\): cả hai thoả.", "\\(f(\\sqrt2;\\sqrt2)\\approx-25{,}9\\), \\(f(\\sqrt5;1)\\approx-29{,}9\\), \\(f(-\\sqrt2;2+\\sqrt3)\\approx-22{,}4\\), \\(f(1;4)\\approx-51{,}8\\): đều âm."], "solution": "", "concl": "Chọn B.", "note": "Với hệ số chứa căn, rút gọn về dạng \\(ax+by+c&gt;0\\) rồi dùng máy tính thay số cho nhanh.", "opts": ["\\(A(2;-2)\\) và \\(B(2;2)\\).", "\\(C\\left(-\\sqrt3;-\\sqrt2\\right)\\) và \\(D\\left(\\sqrt2;-1-\\sqrt5\\right)\\).", "\\(E\\left(\\sqrt2;\\sqrt2\\right)\\) và \\(F\\left(\\sqrt5;1\\right)\\).", "\\(G\\left(-\\sqrt2;2+\\sqrt3\\right)\\) và \\(H(1;4)\\)."], "ans": 1}, {"q": "Cho tam giác \\(ABC\\). Biết \\(BC=a\\), \\(AC=b\\), \\(AB=c\\). Đẳng thức nào sau đây đúng?", "q2": "", "table": null, "extra_html": "", "hint": "Định lí côsin: bình phương một cạnh bằng tổng bình phương hai cạnh kia trừ hai lần tích của chúng nhân côsin góc xen giữa.", "mistake": "Nhầm dấu “+” hoặc nhầm côsin thành sin.", "steps": ["Góc \\(C\\) xen giữa hai cạnh \\(a=BC\\), \\(b=AC\\) và đối diện cạnh \\(c\\).", "Theo định lí côsin: \\(c^2=a^2+b^2-2ab\\cos C\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(c^2=a^2+b^2-2ab\\cos C\\).", "opts": ["\\(c^2=a^2+b^2+2ab\\cos C\\).", "\\(c^2=a^2+b^2-2ab\\sin C\\).", "\\(c^2=a^2+b^2-2ab\\cos C\\).", "\\(c^2=a^2+b^2+2ab\\sin C\\)."], "ans": 2}, {"q": "Tam giác \\(ABC\\) cân tại \\(A\\) có \\(AB=AC=10\\), \\(BC=12\\). Bán kính đường tròn nội tiếp tam giác \\(ABC\\) bằng", "q2": "", "table": null, "extra_html": "", "hint": "Tính diện tích \\(S\\) (đường cao từ \\(A\\) hoặc công thức Heron) và nửa chu vi \\(p\\), rồi dùng \\(S=pr\\).", "mistake": "Dùng chu vi \\(2p=32\\) thay cho nửa chu vi nên ra \\(r=1{,}5\\).", "steps": ["Nửa chu vi \\(p=\\dfrac{10+10+12}2=16\\).", "Đường cao từ \\(A\\): \\(\\sqrt{10^2-6^2}=8\\), nên \\(S=\\tfrac12\\cdot12\\cdot8=48\\).", "\\(r=\\dfrac Sp=\\dfrac{48}{16}=3\\)."], "solution": "", "concl": "Chọn D.", "note": "\\(S=pr\\) với \\(p\\) là <b>nửa<\/b> chu vi.", "opts": ["6.", "4,8.", "1,5.", "3."], "ans": 3}, {"q": "Cho đoạn thẳng \\(AB\\), gọi \\(M\\) là trung điểm của \\(AB\\). Đẳng thức vectơ nào sau đây đúng?", "q2": "", "table": null, "extra_html": "", "hint": "Kiểm tra cả độ dài và hướng của hai vế.", "mistake": "Chỉ so độ dài mà quên hướng: \\(\\overrightarrow{MA}\\), \\(\\overrightarrow{BM}\\) đều ngược hướng với \\(\\overrightarrow{AB}\\); \\(\\overrightarrow{AM}\\) và \\(\\overrightarrow{BM}\\) ngược hướng nhau.", "steps": ["\\(\\overrightarrow{AM}\\) cùng hướng với \\(\\overrightarrow{AB}\\) và \\(AM=\\tfrac12AB\\), nên \\(\\overrightarrow{AM}=\\tfrac12\\overrightarrow{AB}\\).", "Các đẳng thức còn lại sai hướng: đúng phải là \\(\\overrightarrow{AM}=\\overrightarrow{MB}\\), \\(\\overrightarrow{AB}=2\\overrightarrow{AM}=-2\\overrightarrow{MA}\\), \\(\\overrightarrow{AB}=2\\overrightarrow{MB}\\)."], "solution": "", "concl": "Chọn C.", "note": "Hai vectơ bằng nhau phải cùng độ dài và cùng hướng.", "opts": ["\\(\\overrightarrow{AM}=\\overrightarrow{BM}\\).", "\\(\\overrightarrow{AB}=2\\overrightarrow{MA}\\).", "\\(\\overrightarrow{AM}=\\dfrac12\\overrightarrow{AB}\\).", "\\(\\overrightarrow{AB}=2\\overrightarrow{BM}\\)."], "ans": 2}, {"q": "Trong mặt phẳng \\(Oxy\\), cho \\(\\vec u=(1;-2)\\) và \\(\\vec v=(-3;1)\\). Góc giữa hai vectơ \\(\\vec u\\) và \\(\\vec v\\) bằng", "q2": "", "table": null, "extra_html": "", "hint": "\\(\\cos(\\vec u,\\vec v)=\\dfrac{\\vec u\\cdot\\vec v}{|\\vec u|\\,|\\vec v|}\\).", "mistake": "Quên dấu âm của tích vô hướng nên ra \\(45^\\circ\\).", "steps": ["\\(\\vec u\\cdot\\vec v=1\\cdot(-3)+(-2)\\cdot1=-5\\); \\(|\\vec u|=\\sqrt5\\), \\(|\\vec v|=\\sqrt{10}\\).", "\\(\\cos(\\vec u,\\vec v)=\\dfrac{-5}{\\sqrt{50}}=-\\dfrac{\\sqrt2}{2}\\Rightarrow(\\vec u,\\vec v)=135^\\circ\\)."], "solution": "", "concl": "Chọn A.", "note": "\\(\\vec u\\cdot\\vec v=x_1x_2+y_1y_2\\); tích vô hướng âm thì góc tù.", "opts": ["\\(135^\\circ\\).", "\\(45^\\circ\\).", "\\(120^\\circ\\).", "\\(150^\\circ\\)."], "ans": 0}, {"q": "Độ lệch chuẩn của một dãy số liệu thống kê được tính là giá trị nào sau đây của dãy?", "q2": "", "table": null, "extra_html": "", "hint": "Phương sai có đơn vị là bình phương đơn vị của số liệu; độ lệch chuẩn đưa về cùng đơn vị với số liệu.", "mistake": "Nhầm chiều: phương sai mới là bình phương của độ lệch chuẩn.", "steps": ["\\(s=\\sqrt{s^2}\\): độ lệch chuẩn là căn bậc hai của phương sai."], "solution": "", "concl": "Chọn C.", "note": "\\(s=\\sqrt{s^2}\\).", "opts": ["Bình phương của phương sai.", "Một nửa của phương sai.", "Căn bậc hai của phương sai.", "Hai lần phương sai."], "ans": 2}, {"q": "Khoảng tứ phân vị \\(\\Delta_Q\\) của một mẫu số liệu chính là khoảng biến thiên của khoảng bao nhiêu phần trăm số liệu nằm ở giữa mẫu số liệu đã sắp xếp?", "q2": "", "table": null, "extra_html": "", "hint": "\\(Q_1\\) và \\(Q_3\\) chia mẫu thành 4 phần bằng nhau; giữa \\(Q_1\\) và \\(Q_3\\) có mấy phần?", "mistake": "Chọn 75% vì nghĩ tới Q3, hoặc 100% (đó là khoảng biến thiên của cả mẫu).", "steps": ["Dưới \\(Q_1\\) có khoảng 25% số liệu, trên \\(Q_3\\) có khoảng 25%.", "Từ \\(Q_1\\) đến \\(Q_3\\) chứa khoảng 50% số liệu ở giữa, nên \\(\\Delta_Q=Q_3-Q_1\\) là khoảng biến thiên của 50% đó."], "solution": "", "concl": "Chọn D.", "note": "\\(\\Delta_Q=Q_3-Q_1\\) - ít bị ảnh hưởng bởi giá trị ngoại lệ.", "opts": ["25%.", "75%.", "100%.", "50%."], "ans": 3}, {"q": "Đo độ cao của một ngọn cây là \\(h=347{,}53\\text{ m}\\pm0{,}2\\text{ m}\\). Hãy viết số quy tròn của số gần đúng \\(347{,}53\\).", "q2": "", "table": null, "extra_html": "", "hint": "Độ chính xác d thuộc hàng nào thì quy tròn số gần đúng đến hàng liền trước (lớn hơn) hàng đó.", "mistake": "Quy tròn đến hàng phần mười (347,5) - chính hàng của độ chính xác.", "steps": ["\\(d=0{,}2\\) thuộc hàng phần mười.", "Quy tròn \\(347{,}53\\) đến hàng đơn vị: \\(348\\)."], "solution": "", "concl": "Chọn B.", "note": "Độ chính xác ở hàng nào thì quy tròn đến hàng kề trên hàng đó.", "opts": ["345.", "348.", "347,6.", "347,5."], "ans": 1}], "p2": [{"q": "Cho hệ bất phương trình \\(\\begin{cases}y-2x\\le2\\\\ 2y-x\\ge4\\\\ x+y\\le5\\end{cases}\\ (I)\\). Khi đó", "q2": "", "table": null, "extra_html": "", "hint": "Ý a), b) thay toạ độ vào cả ba bất phương trình. Ý c) thử cộng hai bất phương trình cùng chiều. Ý d) miền nghiệm là tam giác - tìm ba đỉnh rồi tính \\(F\\) tại mỗi đỉnh.", "mistake": "Ý a): chỉ thử bất phương trình 2, 3 mà bỏ sót bất phương trình 1. Ý d): tìm sai giao điểm hoặc tính \\(F=x-y\\) thay vì \\(y-x\\).", "steps": ["a) Sai. \\(3-0=3\\le2\\) sai.", "b) Đúng. \\(3-2=1\\le2\\); \\(6-1=5\\ge4\\); \\(1+3=4\\le5\\).", "c) Đúng. Cộng bất phương trình 1 và 3: \\((y-2x)+(x+y)\\le2+5\\Leftrightarrow2y-x\\le7\\).", "d) Đúng. Ba đỉnh: \\(A(0;2)\\) (giao của \\(y-2x=2\\) và \\(2y-x=4\\)), \\(B(1;4)\\) (giao của \\(y-2x=2\\) và \\(x+y=5\\)), \\(C(2;3)\\) (giao của \\(2y-x=4\\) và \\(x+y=5\\)). \\(F(A)=2\\), \\(F(B)=3\\), \\(F(C)=1\\). Vậy \\(\\min F=1\\) tại \\(x=2,y=3\\)."], "solution": "", "concl": "S - Đ - Đ - Đ.", "note": "Biểu thức \\(F=ax+by\\) đạt giá trị lớn nhất, nhỏ nhất trên miền đa giác tại các đỉnh.", "items": ["\\((0;3)\\) là một nghiệm của \\((I)\\).", "Miền nghiệm của \\((I)\\) chứa điểm \\((1;3)\\).", "\\(M(x;y)\\) thuộc miền nghiệm của \\((I)\\) thì \\(2y-x\\le7\\).", "Giá trị nhỏ nhất của biểu thức \\(F=y-x\\) trên miền xác định bởi hệ là \\(1\\)."], "ans": [false, true, true, true]}, {"q": "Từ vị trí \\(A\\) người ta quan sát một cây cao (hình vẽ). Biết \\(AH=4\\) m, \\(HB=20\\) m, \\(\\widehat{BAC}=45^\\circ\\).", "q2": "", "table": null, "extra_html": "", "hint": "Tam giác \\(AHB\\) vuông tại \\(H\\), cây \\(BC\\) vuông góc với mặt đất \\(HB\\). Tính \\(\\widehat{ABH}\\), suy ra \\(\\widehat{CBA}=90^\\circ-\\widehat{ABH}\\), rồi dùng tổng ba góc và định lí sin trong tam giác \\(ABC\\).", "mistake": "Ý a): cộng \\(AH+HB=24\\) thay vì dùng Pythago. Ý d): làm tròn góc giữa chừng nên \\(BC\\) ra số lẻ, không nhận ra đúng \\(\\tfrac{52}3\\).", "steps": ["a) Sai. \\(AB=\\sqrt{4^2+20^2}=\\sqrt{416}=4\\sqrt{26}\\approx20{,}4\\).", "b) Đúng. \\(\\tan\\widehat{ABH}=\\dfrac{AH}{HB}=\\dfrac4{20}=\\dfrac15\\).", "c) Đúng (theo đáp án gốc). \\(\\widehat{CBA}=90^\\circ-\\widehat{ABH}\\approx78^\\circ41'\\), nên \\(\\widehat{ACB}=180^\\circ-45^\\circ-\\widehat{CBA}\\approx56^\\circ18'\\). Chính xác: \\(\\widehat{ACB}=45^\\circ+\\widehat{ABH}\\), \\(\\tan\\widehat{ACB}=\\dfrac{1+\\frac15}{1-\\frac15}=\\dfrac32\\), \\(\\widehat{ACB}\\approx56^\\circ18'36''\\).", "d) Đúng. \\(\\sin\\widehat{ACB}=\\dfrac{3}{\\sqrt{13}}\\). Định lí sin: \\(BC=\\dfrac{AB\\sin45^\\circ}{\\sin\\widehat{ACB}}=\\dfrac{4\\sqrt{26}\\cdot\\frac{\\sqrt2}2}{\\frac3{\\sqrt{13}}}=\\dfrac{4\\cdot26}{6}=\\dfrac{52}3\\)."], "solution": "", "concl": "S - Đ - Đ - Đ.", "note": "Định lí sin: \\(\\dfrac{BC}{\\sin A}=\\dfrac{AB}{\\sin C}\\). Lưu ý ở ý c): giá trị chính xác là \\(56^\\circ18'36''\\), làm tròn đến phút theo quy tắc thông thường sẽ là \\(56^\\circ19'\\); đáp án gốc lấy \\(56^\\circ18'\\).", "img": "data:image/png;base64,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", "items": ["Độ dài đoạn \\(AB=24\\).", "\\(\\tan\\widehat{ABH}=\\dfrac15\\).", "Số đo góc \\(\\widehat{ACB}\\) làm tròn đến phút là \\(56^\\circ18'\\).", "Độ dài đoạn \\(BC=\\dfrac{52}{3}\\)."], "ans": [false, true, true, true]}], "p3": [{"q": "Một công viên có dạng hình tam giác với ba cạnh dài \\(120\\) m, \\(150\\) m và \\(200\\) m. Tính số đo góc lớn nhất của công viên đó (đơn vị: độ, làm tròn đến hàng đơn vị).", "q2": "", "table": null, "extra_html": "", "hint": "Góc lớn nhất đối diện cạnh dài nhất. Dùng định lí côsin để tính côsin của góc đó.", "mistake": "Tính góc đối diện cạnh \\(120\\) m (góc nhỏ nhất), hoặc thấy \\(\\cos\\) âm mà vẫn lấy góc nhọn.", "steps": ["Góc lớn nhất \\(\\alpha\\) đối diện cạnh \\(200\\) m.", "\\(\\cos\\alpha=\\dfrac{120^2+150^2-200^2}{2\\cdot120\\cdot150}=\\dfrac{-3100}{36000}\\approx-0{,}0861\\).", "\\(\\alpha\\approx94{,}94^\\circ\\approx95^\\circ\\)."], "solution": "", "concl": "Đáp số: 95.", "note": "Trong tam giác, cạnh lớn hơn đối diện góc lớn hơn.", "ans": "95", "accept": []}, {"q": "Cho bất phương trình \\(3x+y&lt;4\\). Trong các cặp số \\((1;1)\\), \\((0;4)\\), \\((-1;5)\\), \\((2;-3)\\), \\((1;0)\\), \\((-2;11)\\), có bao nhiêu cặp số là nghiệm của bất phương trình đã cho?", "q2": "", "table": null, "extra_html": "", "hint": "Thay từng cặp vào vế trái 3x + y, so sánh với 4. Dấu bất đẳng thức là chặt.", "mistake": "Tính cả các cặp cho đúng \\(3x+y=4\\) (như \\((1;1)\\), \\((0;4)\\)).", "steps": ["\\((1;1)\\): \\(4&lt;4\\) sai; \\((0;4)\\): \\(4&lt;4\\) sai; \\((-1;5)\\): \\(2&lt;4\\) đúng.", "\\((2;-3)\\): \\(3&lt;4\\) đúng; \\((1;0)\\): \\(3&lt;4\\) đúng; \\((-2;11)\\): \\(5&lt;4\\) sai."], "solution": "", "concl": "Đáp số: 3.", "note": "Với dấu “<”, điểm làm vế trái bằng đúng vế phải không phải là nghiệm.", "ans": "3", "accept": []}, {"q": "Cho các câu sau:<br>(1) \\(x-2&gt;0\\).<br>(2) \\(4-2&gt;0\\).<br>(3) Số \\(y\\) chia hết cho \\(3\\).<br>(4) Có số thực \\(x\\) để \\(x^2=2\\).<br>(5) Tam giác đều có ba góc bằng \\(60^\\circ\\).<br>(6) \\(a\\) là số chính phương.<br>Tính tổng các số thứ tự của những câu là mệnh đề chứa biến.", "q2": "", "table": null, "extra_html": "", "hint": "Mệnh đề chứa biến: câu có biến mà tính đúng sai phụ thuộc giá trị của biến. Câu có lượng từ “có số thực x” đã là mệnh đề.", "mistake": "Coi câu (4) là mệnh đề chứa biến vì có chữ \\(x\\) - nhưng “có số thực \\(x\\)…” đã khẳng định được đúng/sai (đúng, với \\(x=\\sqrt2\\)).", "steps": ["(2), (5) là mệnh đề, không chứa biến.", "(4) là mệnh đề với lượng từ “tồn tại”, đúng (\\(x=\\sqrt2\\)).", "(1), (3), (6) có biến \\(x,y,a\\) và tính đúng sai phụ thuộc biến: là mệnh đề chứa biến.", "Tổng: \\(1+3+6=10\\)."], "solution": "", "concl": "Đáp số: 10.", "note": "Gắn lượng từ ∀ hoặc ∃ vào mệnh đề chứa biến thì được một mệnh đề.", "ans": "10", "accept": []}, {"q": "Kim phút của một chiếc đồng hồ dài \\(10\\) cm. Tính độ dài (cm) của vectơ dịch chuyển của đầu kim phút từ lúc 8 giờ đúng đến lúc 8 giờ 20 phút (làm tròn đến hàng phần mười).", "q2": "", "table": null, "extra_html": "", "hint": "Trong 20 phút kim phút quay được bao nhiêu độ? Vectơ dịch chuyển nối hai vị trí đầu kim - dùng định lí côsin trong tam giác cân có hai cạnh \\(10\\) cm.", "mistake": "Tính độ dài cung (quãng đường đầu kim đi) thay cho độ dài vectơ, hoặc lấy góc \\(20\\cdot6^\\circ\\) sai thành \\(60^\\circ\\).", "steps": ["Kim phút quay \\(\\dfrac{20}{60}\\cdot360^\\circ=120^\\circ\\).", "\\(AB^2=10^2+10^2-2\\cdot10\\cdot10\\cos120^\\circ=300\\).", "\\(AB=10\\sqrt3\\approx17{,}3\\) (cm)."], "solution": "", "concl": "Đáp số: 17,3.", "note": "Kim phút quay \\(6^\\circ\\) mỗi phút. Vectơ dịch chuyển chỉ phụ thuộc vị trí đầu và cuối.", "ans": "17.3", "accept": []}]};
+const L = 'ABCDEFGH', K = 'abcdefgh';
+const S = []; // state per question
+const main = document.getElementById('main');
+document.getElementById('ttl').textContent = D.title;
+document.getElementById('sub').textContent = D.sub||''; if(!D.sub) document.getElementById('sub').remove();
+
+function el(tag, cls, html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function stem(q, n){
+  let h = '<span class="qn sans">Câu '+n+':</span> '+q.q;
+  if(q.img) h += '<img class="fig" src="'+q.img+'" alt="Hình vẽ">';
+  if(q.table){ h += '<table class="tb"><tr>'+q.table.header.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+q.table.rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'; }
+  if(q.extra_html) h += q.extra_html;
+  if(q.q2) h += '<div>'+q.q2+'</div>';
+  return el('div','stem',h);
+}
+function boxes(q){
+  const w = el('div');
+  const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+q.hint);
+  const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+  const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải chi tiết</div><ol>'+q.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div><b>'+q.concl+'</b></div>');
+  const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+  if(!q.mistake) mis.dataset.empty=1; if(!q.note) note.dataset.empty=1;
+  w.append(hint,mis,sol,note);
+  return {w,hint,mis,sol,note};
+}
+function section(title, list, type, start){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans',title));
+  list.forEach((q,i)=>{
+    const card = el('div','q'); const n=i+(start||1);
+    card.appendChild(stem(q,n));
+    const st = {type,q,card,tries:0,locked:false,result:null};
+    if(type==='mc'){
+      const box = el('div','opts'); st.opts=[];
+      q.opts.forEach((o,j)=>{
+        const lab = el('label','opt','<input type="radio" name="mc'+i+'"><span class="lb sans">'+L[j]+'.</span><span>'+o+'</span>');
+        lab.onclick=()=>{ if(st.locked) return; st.sel=j; st.opts.forEach((x,k)=>x.classList.toggle('sel',k===j)); };
+        st.opts.push(lab); box.appendChild(lab);
+      });
+      card.appendChild(box);
+    } else if(type==='tf'){
+      const t = el('table','tf'); st.sel=q.items.map(()=>null); st.btns=[];
+      q.items.forEach((it,j)=>{
+        const tr = el('tr'); tr.appendChild(el('td','k sans',K[j]+')')); tr.appendChild(el('td','',it));
+        const td = el('td','b sans'); const bs=[];
+        [['Đúng',true],['Sai',false]].forEach(([txt,v])=>{
+          const b = el('button','tfb',txt); b.type='button';
+          b.onclick=()=>{ if(st.locked) return; st.sel[j]=v; bs.forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); };
+          b.val=v; bs.push(b); td.appendChild(b);
+        });
+        st.btns.push(bs); tr.appendChild(td); t.appendChild(tr);
+      });
+      card.appendChild(t);
+    } else {
+      const w = el('div','sa sans','<span>Đáp số:</span>'); const inp = el('input'); inp.placeholder='Nhập kết quả';
+      inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(st); });
+      st.inp=inp; w.appendChild(inp); card.appendChild(w);
+    }
+    const act = el('div','act sans');
+    const bc = el('button','btn','Kiểm tra đáp án'); bc.onclick=()=>check(st);
+    const bv = el('button','btn ghost hidden','Xem lời giải'); bv.onclick=()=>{ const show = st.bx.sol.classList.contains('hidden'); [st.bx.sol,st.bx.note].forEach(x=>x.classList.toggle('hidden',!show || !!x.dataset.empty)); bv.textContent = show?'Ẩn lời giải':'Xem lời giải'; };
+    const msg = el('span','msg');
+    act.append(bc,bv,msg); card.appendChild(act);
+    st.bc=bc; st.bv=bv; st.msg=msg;
+    st.bx = boxes(q); card.appendChild(st.bx.w);
+    S.push(st); main.appendChild(card);
+  });
+}
+function norm(s){ return String(s).trim().replace(/\s+/g,'').replace(',', '.'); }
+function isRight(st){
+  const q=st.q;
+  if(st.type==='mc') return st.sel===q.ans;
+  if(st.type==='tf') return st.sel.every((v,j)=>v===q.ans[j]);
+  const a=norm(st.inp.value); if(a==='') return false;
+  return [q.ans].concat(q.accept||[]).some(t=>{ const b=norm(t); if(a===b) return true;
+    const x=parseFloat(a), y=parseFloat(b); return /^-?\d+(\.\d+)?$/.test(a) && /^-?\d+(\.\d+)?$/.test(b) && Math.abs(x-y)<1e-9; });
+}
+function empty(st){
+  if(st.type==='mc') return st.sel==null;
+  if(st.type==='tf') return st.sel.some(v=>v===null);
+  return norm(st.inp.value)==='';
+}
+function reveal(st){ // mark correct answers
+  const q=st.q;
+  if(st.type==='mc'){ st.opts.forEach((o,k)=>{ o.classList.remove('sel'); if(k===q.ans) o.classList.add('right'); else if(k===st.sel) o.classList.add('wrong'); }); }
+  else if(st.type==='tf'){ st.btns.forEach((bs,j)=>bs.forEach(b=>{ b.classList.remove('sel'); if(b.val===q.ans[j]) b.classList.add('right'); else if(st.sel[j]===b.val) b.classList.add('wrong'); })); }
+  else { st.inp.classList.add(isRight(st)?'right':'wrong'); }
+}
+function lock(st, ok){
+  st.locked=true; st.result=ok; st.bc.disabled=true; st.bc.textContent='Đã chấm';
+  if(st.inp) st.inp.disabled=true;
+  st.card.classList.add(ok?'done-ok':'done-bad'); st.bx.hint.classList.add('hidden');
+  reveal(st);
+  if(ok){ st.msg.className='msg ok'; st.msg.textContent='✔ Chính xác!'; st.bv.classList.remove('hidden'); }
+  else {
+    st.msg.className='msg bad';
+    st.msg.textContent = '✘ Chưa đúng. ' + (st.type==='sa' ? 'Đáp số đúng: '+String(st.q.ans).replace('.',',') : st.type==='mc' ? 'Đáp án đúng: '+L[st.q.ans] : 'Đáp án: '+st.q.ans.map((v,j)=>K[j]+') '+(v?'Đ':'S')).join('  '));
+    [st.bx.mis,st.bx.sol,st.bx.note].forEach(x=>{ if(!x.dataset.empty) x.classList.remove('hidden'); });
+  }
+  update();
+}
+function check(st){
+  if(st.locked) return;
+  if(empty(st)){ st.msg.className='msg hint'; st.msg.textContent = st.type==='tf'?'Hãy chọn Đúng/Sai cho tất cả các ý.':'Hãy chọn/nhập đáp án trước khi kiểm tra.'; return; }
+  const ok=isRight(st);
+  if(ok) return lock(st,true);
+  st.tries++;
+  if(st.tries===1){
+    st.msg.className='msg hint'; st.msg.textContent='Chưa đúng - xem gợi ý rồi thử lại.';
+    st.bx.hint.classList.remove('hidden'); st.bc.textContent='Kiểm tra lại (còn 1 lần)';
+  } else lock(st,false);
+}
+function update(){
+  const ok=S.filter(s=>s.result===true).length, bad=S.filter(s=>s.result===false).length;
+  document.getElementById('cOk').textContent=ok; document.getElementById('cBad').textContent=bad;
+  
+  return {ok,bad};
+}
+section('Phần I. Trắc nghiệm nhiều phương án lựa chọn', D.p1, 'mc', D.start_number);
+section('Phần II. Trắc nghiệm đúng sai', D.p2, 'tf');
+section('Phần III. Trắc nghiệm trả lời ngắn', D.p3, 'sa');
+const sub = el('div','submit sans'); const bs = el('button','btn','Nộp bài'); sub.appendChild(bs); main.appendChild(sub);
+const res = el('div','sans hidden'); res.id='result'; main.appendChild(res);
+bs.onclick=()=>{
+  S.forEach(st=>{ if(!st.locked) lock(st, !empty(st) && isRight(st)); });
+  const r=update(); bs.disabled=true;
+  res.innerHTML='<div style="font-size:18px;font-weight:700;margin-bottom:6px">Kết quả</div>Số câu đúng: <b style="color:var(--ok)">'+r.ok+'</b> / '+S.length+'<br>Số câu sai: <b style="color:var(--bad)">'+r.bad+'</b>';
+  res.classList.remove('hidden'); res.scrollIntoView({behavior:'smooth',block:'center'});
+};
+update(); layout();
+function fits(box){ return [...box.children].every(o=>o.scrollWidth<=o.clientWidth+1); }
+function layout(){ document.querySelectorAll('.opts').forEach(box=>{ box.classList.remove('c2','c1'); if(fits(box)) return; box.classList.add('c2'); if(fits(box)) return; box.classList.remove('c2'); box.classList.add('c1'); }); }
+window.addEventListener('resize',layout);
+function typeset(){ if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().then(layout); }
+document.getElementById('mj').addEventListener('load',()=>{ MathJax.startup.promise.then(typeset); });
+</script>
+</body>
+</html>
