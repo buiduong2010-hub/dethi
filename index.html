@@ -394,6 +394,22 @@
     function b64FromText(s) { const b = new TextEncoder().encode(s); let r = ''; b.forEach(c => r += String.fromCharCode(c)); return btoa(r); }
     function textFromB64(b) { const bin = atob(b.replace(/\n/g, '')); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); }
     function fileToB64(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); }); }
+    /* Tự gắn bộ lưu bài làm (luu-bai.js) vào đề HTML khi đăng; bỏ qua đề thi online có gửi điểm hoặc đề đã tự lưu */
+    function fileToB64Saved(f) {
+        return new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = () => {
+                const u = new Uint8Array(r.result); let bin = '';
+                for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+                if (/\.html?$/i.test(f.name) && !/luu-bai\.js|localStorage|SHEET_URL/.test(bin)) {
+                    const m = /<head[^>]*>/i.exec(bin);
+                    if (m) bin = bin.slice(0, m.index + m[0].length) + '<script src="../luu-bai.js"><\/script>' + bin.slice(m.index + m[0].length);
+                }
+                res(btoa(bin));
+            };
+            r.onerror = rej; r.readAsArrayBuffer(f);
+        });
+    }
     function cleanName(n) {
         let s = n.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
         s = s.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
@@ -549,7 +565,7 @@
             const f = pick[i];
             try {
                 msg('Đang tải file ' + (i + 1) + '/' + pick.length + ': ' + f.name + ' ...');
-                const content = await fileToB64(f);
+                const content = await fileToB64Saved(f);
                 const path = sec + '/' + cleanName(f.name);
                 const ex = await gh('GET', 'contents/' + path + '?ref=' + BRANCH);
                 const body = { message: 'Đăng: ' + path, content, branch: BRANCH };
