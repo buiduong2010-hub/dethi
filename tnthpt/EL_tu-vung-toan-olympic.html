@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Từ vựng tiếng Anh Toán: Olympic VMO – IMO và THPT</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e4e2dc;
+  --accent:#2f5fd0; --accent-soft:#e7eefc; --ok:#1f8a4c; --ok-soft:#e3f4ea; --bad:#c23b32; --bad-soft:#fbe7e5;
+  --chip:#efede7; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#141416; --card:#1e1e22; --ink:#f0f0f2; --muted:#a0a0a8; --line:#2e2e34;
+    --accent:#7aa2ff; --accent-soft:#22304f; --ok:#4cc985; --ok-soft:#173326; --bad:#ff7a70; --bad-soft:#3a1d1b; --chip:#2a2a30;
+    --shadow:none;}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:16px 14px 110px}
+header h1{font-size:1.25rem;margin:4px 0 2px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:.9rem}
+.progress{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.progress>i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.stat{font-size:.85rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin:12px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:140px}
+label.small{font-size:.82rem;color:var(--muted);display:block;margin-bottom:3px}
+select,input[type=search],input[type=number]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.big{padding:13px 20px;font-size:1.05rem;border-radius:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid transparent;background:var(--chip);border-radius:99px;padding:6px 12px;font-size:.88rem;cursor:pointer}
+.chip.on{background:var(--accent);color:#fff}
+.topic-h{margin:22px 2px 6px;font-size:1rem;display:flex;justify-content:space-between;align-items:baseline}
+.topic-h small{color:var(--muted);font-weight:400}
+.word{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-bottom:1px solid var(--line)}
+.word:last-child{border-bottom:0}
+.word .main{flex:1;min-width:0}
+.en{font-weight:650;font-size:1.04rem}
+.ipa{color:var(--muted);font-size:.88rem;margin-left:6px;font-family:"Lucida Sans Unicode","Arial Unicode MS",sans-serif}
+.vi{margin-top:1px}
+.ex{font-size:.86rem;color:var(--muted);font-style:italic;margin-top:2px}
+.icon{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:1rem}
+.icon.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.list{padding:0;overflow:hidden}
+.word.learned .en{color:var(--ok)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.tabs button{flex:1;max-width:195px;border:0;background:none;padding:9px 4px 10px;cursor:pointer;color:var(--muted);font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button b{font-size:1.25rem;font-weight:400;line-height:1}
+nav.tabs button.on{color:var(--accent)}
+section{display:none}
+section.on{display:block}
+/* flashcard */
+.flash{perspective:1200px;margin:14px 0}
+.flash .inner{position:relative;min-height:250px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.flash.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face .big{font-size:1.75rem;font-weight:700;line-height:1.25}
+.face .sub{color:var(--muted);margin-top:8px}
+.face .tag{position:absolute;top:12px;left:14px;font-size:.75rem;color:var(--muted)}
+.hint{text-align:center;color:var(--muted);font-size:.82rem}
+/* quiz */
+.q-prompt{font-size:1.45rem;font-weight:700;text-align:center;margin:10px 0 4px}
+.q-sub{text-align:center;color:var(--muted);margin-bottom:12px;min-height:1.5em}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1rem}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.score{font-size:2.4rem;font-weight:800;text-align:center}
+/* listen */
+.now{text-align:center;padding:26px 10px 18px}
+.now .en{font-size:clamp(2.4rem,9vw,4.2rem);line-height:1.15;word-break:break-word}
+.now .ipa{display:block;margin:10px 0 0;font-size:clamp(1.15rem,4vw,1.6rem)}
+.now .vi{font-size:clamp(1.8rem,7vw,3rem);line-height:1.25;margin-top:14px;font-weight:600;color:var(--accent)}
+.now .ex{font-size:clamp(1rem,3.4vw,1.3rem);margin-top:12px}
+.ctrl{display:flex;justify-content:center;gap:12px;align-items:center;margin:6px 0 4px}
+.ctrl .icon{width:52px;height:52px;font-size:1.2rem}
+.ctrl .play{width:68px;height:68px;background:var(--accent);color:#fff;border-color:var(--accent);font-size:1.6rem}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:8px}
+.toggles label{display:flex;gap:8px;align-items:center;font-size:.93rem;cursor:pointer}
+.note{font-size:.84rem;color:var(--muted);background:var(--chip);padding:9px 11px;border-radius:10px;margin-top:10px}
+.warn{background:var(--bad-soft);color:var(--ink)}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:10px}
+.pgrid button{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 0;cursor:pointer;font-size:.88rem}
+.pgrid button.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pgrid button.today{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pgrid button.view{outline:2px solid var(--accent);outline-offset:1px}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.phead h2{font-size:1.15rem;margin:0}
+.pact{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pact .btn{padding:11px 6px}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--muted)}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"player" "list" "words" "set" "voice"}
+.a-player{grid-area:player}.a-list{grid-area:list}.a-words{grid-area:words}.a-set{grid-area:set}.a-voice{grid-area:voice}
+.tree{max-height:45vh;overflow-y:auto;border-top:1px solid var(--line)}
+.tree details{border-bottom:1px solid var(--line)}
+.tree summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 14px;cursor:pointer;font-weight:700}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:'📁';width:20px}
+.tree details[open] summary::before{content:'📂'}
+.tree summary small{color:var(--muted);font-weight:400;margin-left:auto}
+.tree .tnode{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 40px;cursor:pointer;font-size:.92rem}
+.tree .tnode::before{content:'📄';font-size:.85rem}
+.tree .tnode:hover{background:var(--chip)}
+.tree .tnode .nm{flex:1;min-width:0}
+.tree .tnode small{color:var(--muted)}
+.tree .tnode.sel{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tree .tnode.playing .nm::after{content:' 🔊';font-size:.8rem}
+.tree .tnode .btn{padding:3px 9px;font-size:.78rem}
+.wl{height:220px;overflow-y:auto;position:relative;border-top:1px solid var(--line)}
+.wl .it{height:44px;box-sizing:border-box;white-space:nowrap;overflow:hidden;align-items:center}
+.wl .it>span:last-child{overflow:hidden;text-overflow:ellipsis}
+.wl .it{padding-left:14px}
+body.wide .wrap{max-width:1240px}
+@media (min-width:900px){
+  .lgrid{grid-template-columns:minmax(320px,400px) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;
+    grid-template-areas:"list player" "list words" "list set" "list voice";grid-template-rows:auto auto auto 1fr;align-items:start}
+  .a-list{position:sticky;top:12px;margin-top:12px}
+  .a-list .tree{max-height:calc(100vh - 190px)}
+}
+
+.wl .it{display:flex;gap:10px;padding:7px 14px 7px 34px;cursor:pointer;font-size:.92rem;align-items:baseline}
+.wl .it:hover{background:var(--chip)}
+.wl .it .n{color:var(--muted);width:2.4em;flex:none;text-align:right;font-size:.8rem}
+.wl .it .v{color:var(--muted)}
+.wl .it.cur{background:var(--accent-soft)}
+.wl .it.cur b{color:var(--accent)}
+.wl .it.done b{color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Từ vựng tiếng Anh Toán học</h1>
+    <p>Olympic VMO – IMO và Toán THPT lớp 10, 11, 12 (bộ Kết nối tri thức), theo từng chương</p>
+    <div class="progress"><i id="pbar"></i></div>
+    <div class="stat" id="pstat"></div>
+  </header>
+
+  <!-- KẾ HOẠCH MỖI NGÀY -->
+  <section id="tab-plan" class="on">
+    <div class="card">
+      <div class="row">
+        <div class="grow"><label class="small">Lộ trình học</label><select id="pTrack"></select></div>
+      </div>
+      <div class="progress" style="margin-top:12px"><i id="pPbar"></i></div>
+      <div class="stat" id="pInfo"></div>
+    </div>
+
+    <div class="card" id="pToday"></div>
+
+    <div class="card">
+      <b>Ôn lại theo lịch</b> <span class="stat">(gói đã học cách đây 1, 3 và 7 ngày)</span>
+      <div class="chips" id="pReview" style="flex-wrap:wrap;margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <b>Tất cả các gói</b> <span class="stat">· chạm để xem</span>
+      <div class="pgrid" id="pGrid"></div>
+    </div>
+  </section>
+
+  <!-- TỪ VỰNG -->
+  <section id="tab-learn">
+    <div class="card" style="padding:10px 12px">
+      <input type="search" id="search" placeholder="Tìm từ tiếng Anh hoặc tiếng Việt…">
+      <div class="chips" id="gchips" style="margin-top:8px"></div>
+      <div class="chips" id="chips"></div>
+      <div class="row" style="justify-content:space-between">
+        <label class="small" style="margin:0"><input type="checkbox" id="hideLearned"> Ẩn từ đã thuộc</label>
+        <span class="stat" id="count"></span>
+      </div>
+    </div>
+    <div id="vocab"></div>
+  </section>
+
+  <!-- FLASHCARD -->
+  <section id="tab-cards">
+    <div class="card">
+      <div class="row">
+        <div class="grow"><label class="small">Chủ đề</label><select id="fTopic"></select></div>
+        <div class="grow"><label class="small">Mặt trước</label>
+          <select id="fDir"><option value="en">Tiếng Anh → nghĩa</option><option value="vi">Tiếng Việt → từ tiếng Anh</option></select></div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="fOnlyNew" checked> Chỉ từ chưa thuộc</label>
+        <label><input type="checkbox" id="fShuffle" checked> Xáo trộn</label>
+        <label><input type="checkbox" id="fAuto" checked> Tự đọc khi lật</label>
+        <span></span>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="fStart">Bắt đầu bộ thẻ</button><span class="stat" id="fInfo"></span></div>
+    </div>
+    <div id="fArea"></div>
+  </section>
+
+  <!-- ÔN TẬP -->
+  <section id="tab-quiz">
+    <div class="card" id="qSetup">
+      <div class="row">
+        <div class="grow"><label class="small">Chủ đề</label><select id="qTopic"></select></div>
+        <div class="grow"><label class="small">Kiểu câu hỏi</label>
+          <select id="qMode">
+            <option value="en">Đọc từ tiếng Anh → chọn nghĩa</option>
+            <option value="vi">Đọc nghĩa → chọn từ tiếng Anh</option>
+            <option value="ear">Nghe phát âm → chọn nghĩa</option>
+            <option value="mix">Trộn cả 3 kiểu</option>
+          </select></div>
+        <div style="width:110px"><label class="small">Số câu</label>
+          <select id="qCount"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
+      </div>
+      <div class="toggles"><label><input type="checkbox" id="qOnlyNew"> Chỉ từ chưa thuộc</label><span></span></div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="qStart">Làm bài</button></div>
+    </div>
+    <div id="qArea"></div>
+  </section>
+
+  <!-- NGHE LIÊN TỤC -->
+  <section id="tab-listen"><div class="lgrid">
+    <div class="card a-player">
+      <div class="now" id="lNow">
+        <div class="stat" id="lTopicName">Bấm ▶ để nghe toàn bộ từ vựng từ đầu đến cuối</div>
+        <div class="en" id="lEn">—</div>
+        <span class="ipa" id="lIpa"></span>
+        <div class="vi" id="lVi"></div>
+        <div class="ex" id="lEx"></div>
+      </div>
+      <div class="ctrl">
+        <button class="icon" id="lPrev" title="Từ trước">⏮</button>
+        <button class="icon play" id="lPlay" title="Phát / tạm dừng">▶</button>
+        <button class="icon" id="lNext" title="Từ sau">⏭</button>
+      </div>
+      <input type="range" id="lSeek" min="0" max="0" value="0">
+      <div class="row" style="justify-content:space-between"><span class="stat" id="lPos">0 / 0</span><span class="stat" id="lEta"></span></div>
+    </div>
+
+    <div class="card a-list" style="padding:0;overflow:hidden">
+      <div class="row" style="padding:12px 14px 8px;justify-content:space-between">
+        <b>Chủ đề</b>
+        <span class="row" style="gap:6px"><button class="btn" id="plOpen" style="padding:5px 10px;font-size:.82rem">Mở hết</button><button class="btn" id="plClose" style="padding:5px 10px;font-size:.82rem">Thu gọn</button></span>
+      </div>
+      <div class="tree" id="pl"></div>
+    </div>
+
+    <div class="card a-words" style="padding:0;overflow:hidden">
+      <div class="row" style="padding:12px 14px 8px;justify-content:space-between">
+        <b id="wlTitle">Các từ trong chủ đề</b>
+        <button class="btn primary" id="wlPlay" style="padding:5px 12px;font-size:.85rem">▶ Nghe chủ đề này</button>
+      </div>
+      <div class="wl" id="wl"></div>
+    </div>
+
+    <div class="card a-set">
+      <div class="row">
+        <div class="grow"><label class="small">Phạm vi nghe</label><select id="lTopic"></select></div>
+        <div style="width:130px"><label class="small">Đọc tiếng Anh</label>
+          <select id="lRepeat"><option value="1">1 lần</option><option value="2" selected>2 lần</option><option value="3">3 lần</option></select></div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="lVi2" checked> Đọc nghĩa tiếng Việt</label>
+        <label><input type="checkbox" id="lEx2"> Đọc câu ví dụ</label>
+        <label><input type="checkbox" id="lShuffle"> Xáo trộn thứ tự</label>
+        <label><input type="checkbox" id="lLoop" checked> Hết thì nghe lại</label>
+        <label><input type="checkbox" id="lSkipLearned"> Bỏ qua từ đã thuộc</label>
+        <label><input type="checkbox" id="lSpell"> Đánh vần từ đơn</label>
+        <label><input type="checkbox" id="lAnn" checked> Đọc tên chủ đề khi chuyển</label>
+      </div>
+      <div style="margin-top:12px"><label class="small">Khoảng nghỉ giữa các từ: <b id="lGapV"></b> giây</label><input type="range" id="lGap" min="0" max="5" step="0.5" value="1"></div>
+    </div>
+
+    <div class="card a-voice">
+      <b>Giọng đọc &amp; tốc độ</b> <span class="stat">(áp dụng cho cả trang)</span>
+      <div class="row" style="margin-top:8px">
+        <div class="grow"><label class="small">Giọng tiếng Anh</label><select id="vEn"></select></div>
+        <div class="grow"><label class="small">Giọng tiếng Việt</label><select id="vVi"></select></div>
+      </div>
+      <div style="margin-top:10px"><label class="small">Tốc độ đọc: <b id="rateV"></b>×</label><input type="range" id="rate" min="0.5" max="1.4" step="0.05" value="0.9"></div>
+      <div class="row" style="margin-top:8px"><button class="btn" id="vTest">Nghe thử</button></div>
+      <div class="note" id="vNote"></div>
+    </div>
+  </div></section>
+</div>
+
+<nav class="tabs">
+  <button data-tab="plan" class="on"><b>📅</b>Mỗi ngày</button>
+  <button data-tab="learn"><b>📖</b>Từ vựng</button>
+  <button data-tab="cards"><b>🃏</b>Flashcard</button>
+  <button data-tab="quiz"><b>✅</b>Ôn tập</button>
+  <button data-tab="listen"><b>🎧</b>Nghe liên tục</button>
+</nav>
+
+<script>
+/* ====== DỮ LIỆU: từ | phiên âm IPA | nghĩa | ví dụ (tuỳ chọn) ====== */
+const RAW = `
+#Ngôn ngữ đề bài & chứng minh
+prove|pruːv|chứng minh|Prove that n² + 1 is not divisible by 3.
+show that|ʃoʊ ðæt|chứng tỏ rằng|Show that the sequence is bounded.
+determine|dɪˈtɜːrmɪn|xác định, tìm|Determine all functions f such that f(x + y) = f(x) + f(y).
+find all|faɪnd ɔːl|tìm tất cả|Find all positive integers n such that n divides 2ⁿ − 1.
+evaluate|ɪˈvæljueɪt|tính giá trị|Evaluate the sum.
+compute|kəmˈpjuːt|tính|
+simplify|ˈsɪmplɪfaɪ|rút gọn|
+solve|sɑːlv|giải|Solve the equation in real numbers.
+let|let|cho, đặt|Let ABC be an acute triangle.
+given|ˈɡɪvən|cho trước|Given a positive integer n, …
+suppose|səˈpoʊz|giả sử|Suppose that a is greater than b.
+assume|əˈsuːm|giả sử, giả định|Assume the contrary.
+such that|sʌtʃ ðæt|sao cho|
+satisfy|ˈsætɪsfaɪ|thỏa mãn|The numbers satisfy a + b + c = 3.
+condition|kənˈdɪʃən|điều kiện|
+hence|hens|do đó|
+therefore|ˈðerfɔːr|vì vậy|
+thus|ðʌs|như vậy, do vậy|
+it follows that|ɪt ˈfɑːloʊz ðæt|suy ra rằng|
+implies|ɪmˈplaɪz|kéo theo, suy ra|
+if and only if (iff)|ɪf ənd ˈoʊnli ɪf|khi và chỉ khi|Equality holds if and only if a = b = c.
+necessary|ˈnesəseri|cần|
+sufficient|səˈfɪʃənt|đủ|
+necessary and sufficient condition|ˈnesəseri ənd səˈfɪʃənt kənˈdɪʃən|điều kiện cần và đủ|
+without loss of generality (WLOG)|wɪˈðaʊt lɔːs əv ˌdʒenəˈræləti|không mất tính tổng quát|Without loss of generality, assume a ≥ b ≥ c.
+contradiction|ˌkɑːntrəˈdɪkʃən|mâu thuẫn|This is a contradiction.
+proof by contradiction|pruːf baɪ ˌkɑːntrəˈdɪkʃən|chứng minh bằng phản chứng|
+contrapositive|ˌkɑːntrəˈpɑːzətɪv|mệnh đề phản đảo|
+induction|ɪnˈdʌkʃən|quy nạp|We proceed by induction on n.
+base case|beɪs keɪs|bước cơ sở (quy nạp)|
+inductive step|ɪnˈdʌktɪv step|bước quy nạp|
+induction hypothesis|ɪnˈdʌkʃən haɪˈpɑːθəsɪs|giả thiết quy nạp|
+strong induction|strɔːŋ ɪnˈdʌkʃən|quy nạp mạnh|
+lemma|ˈlemə|bổ đề|
+theorem|ˈθɪərəm|định lý|
+corollary|ˈkɔːrəleri|hệ quả|
+claim|kleɪm|khẳng định (trong lời giải)|Claim: f is injective.
+conjecture|kənˈdʒektʃər|giả thuyết|
+hypothesis|haɪˈpɑːθəsɪs|giả thiết|
+conclusion|kənˈkluːʒən|kết luận|
+statement|ˈsteɪtmənt|mệnh đề, phát biểu|
+case|keɪs|trường hợp|Case 1: n is even.
+consider|kənˈsɪdər|xét|
+denote|dɪˈnoʊt|ký hiệu|Denote by S the set of all such numbers.
+notation|noʊˈteɪʃən|ký hiệu (cách ghi)|
+respectively|rɪˈspektɪvli|lần lượt, tương ứng|Let M and N be the midpoints of AB and AC, respectively.
+arbitrary|ˈɑːrbɪtreri|tùy ý|
+distinct|dɪˈstɪŋkt|phân biệt|
+pairwise|ˈperwaɪz|đôi một|pairwise distinct real numbers
+at least|ət liːst|ít nhất|
+at most|ət moʊst|nhiều nhất|
+exactly|ɪɡˈzæktli|đúng (bằng)|exactly one solution
+there exists|ðer ɪɡˈzɪsts|tồn tại|
+for all|fɔːr ɔːl|với mọi|for all real numbers x
+unique|juˈniːk|duy nhất|
+equality holds|ɪˈkwɑːləti hoʊldz|dấu bằng xảy ra|
+maximum|ˈmæksɪməm|giá trị lớn nhất|
+minimum|ˈmɪnɪməm|giá trị nhỏ nhất|
+largest possible|ˈlɑːrdʒɪst ˈpɑːsəbl|lớn nhất có thể|Find the largest possible value of k.
+smallest possible|ˈsmɔːlɪst ˈpɑːsəbl|nhỏ nhất có thể|
+in terms of|ɪn tɜːrmz əv|theo, biểu diễn qua|Express the answer in terms of n.
+positive|ˈpɑːzətɪv|dương|
+negative|ˈneɡətɪv|âm|
+non-negative|nɑːn ˈneɡətɪv|không âm|
+trivial|ˈtrɪviəl|tầm thường, hiển nhiên|
+obvious|ˈɑːbviəs|hiển nhiên|
+similarly|ˈsɪmələrli|tương tự|
+analogously|əˈnæləɡəsli|một cách tương tự|
+counterexample|ˈkaʊntərɪɡˌzæmpəl|phản ví dụ|
+construction|kənˈstrʌkʃən|cách xây dựng (ví dụ)|
+example|ɪɡˈzæmpəl|ví dụ|
+well-defined|wel dɪˈfaɪnd|được xác định đúng đắn|
+Q.E.D.|ˌkjuː iː ˈdiː|điều phải chứng minh (đpcm)|
+
+#Logic, tập hợp & ánh xạ
+set|set|tập hợp|
+element|ˈelɪmənt|phần tử|
+subset|ˈsʌbset|tập con|
+empty set|ˈempti set|tập rỗng|
+union|ˈjuːnjən|hợp (của tập hợp)|
+intersection|ˌɪntərˈsekʃən|giao (của tập hợp); giao điểm|
+complement|ˈkɑːmplɪmənt|phần bù|
+disjoint|dɪsˈdʒɔɪnt|rời nhau|
+partition|pɑːrˈtɪʃən|phân hoạch, chia thành các phần|Partition the set into two subsets.
+finite|ˈfaɪnaɪt|hữu hạn|
+infinite|ˈɪnfɪnɪt|vô hạn|
+infinitely many|ˈɪnfɪnɪtli ˈmeni|vô số|There are infinitely many primes.
+countable|ˈkaʊntəbəl|đếm được|
+cardinality|ˌkɑːrdɪˈnæləti|lực lượng, số phần tử|
+ordered pair|ˈɔːrdərd per|cặp có thứ tự|
+tuple|ˈtuːpəl|bộ (n phần tử)|Find all triples (a, b, c).
+mapping|ˈmæpɪŋ|ánh xạ|
+domain|doʊˈmeɪn|tập xác định|
+codomain|ˈkoʊdoʊmeɪn|tập đích|
+range|reɪndʒ|tập giá trị|
+image|ˈɪmɪdʒ|ảnh|
+preimage|ˈpriːɪmɪdʒ|tạo ảnh|
+injective|ɪnˈdʒektɪv|đơn ánh|
+surjective|sərˈdʒektɪv|toàn ánh|
+bijective|baɪˈdʒektɪv|song ánh (tính từ)|
+bijection|baɪˈdʒekʃən|song ánh|
+composition|ˌkɑːmpəˈzɪʃən|hợp của hai hàm|
+inverse function|ˈɪnvɜːrs ˈfʌŋkʃən|hàm ngược|
+identity function|aɪˈdentəti ˈfʌŋkʃən|hàm đồng nhất f(x) = x|
+relation|rɪˈleɪʃən|quan hệ|
+equivalence relation|ɪˈkwɪvələns rɪˈleɪʃən|quan hệ tương đương|
+negation|nɪˈɡeɪʃən|phủ định|
+quantifier|ˈkwɑːntɪfaɪər|lượng từ|
+
+#Số & phép toán cơ bản
+integer|ˈɪntɪdʒər|số nguyên|
+natural number|ˈnætʃərəl ˈnʌmbər|số tự nhiên|
+positive integer|ˈpɑːzətɪv ˈɪntɪdʒər|số nguyên dương|
+rational number|ˈræʃənəl ˈnʌmbər|số hữu tỉ|
+irrational number|ɪˈræʃənəl ˈnʌmbər|số vô tỉ|
+real number|ˈriːəl ˈnʌmbər|số thực|
+complex number|ˈkɑːmpleks ˈnʌmbər|số phức|
+digit|ˈdɪdʒɪt|chữ số|
+decimal|ˈdesɪməl|thập phân|
+fraction|ˈfrækʃən|phân số|
+numerator|ˈnuːməreɪtər|tử số|
+denominator|dɪˈnɑːmɪneɪtər|mẫu số|
+sum|sʌm|tổng|
+difference|ˈdɪfrəns|hiệu|
+product|ˈprɑːdʌkt|tích|
+quotient|ˈkwoʊʃənt|thương|
+remainder|rɪˈmeɪndər|số dư|
+power|ˈpaʊər|lũy thừa|
+exponent|ɪkˈspoʊnənt|số mũ|
+square|skwer|bình phương; hình vuông|
+cube|kjuːb|lập phương|
+square root|skwer ruːt|căn bậc hai|
+absolute value|ˈæbsəluːt ˈvæljuː|giá trị tuyệt đối|
+reciprocal|rɪˈsɪprəkəl|số nghịch đảo (1/x)|
+odd|ɑːd|lẻ|
+even|ˈiːvən|chẵn|
+parity|ˈpærəti|tính chẵn lẻ|
+consecutive|kənˈsekjətɪv|liên tiếp|three consecutive integers
+factorial|fækˈtɔːriəl|giai thừa|
+floor function|flɔːr ˈfʌŋkʃən|phần nguyên ⌊x⌋|
+ceiling function|ˈsiːlɪŋ ˈfʌŋkʃən|phần nguyên trên ⌈x⌉|
+fractional part|ˈfrækʃənəl pɑːrt|phần lẻ {x}|
+real part|ˈriːəl pɑːrt|phần thực|
+imaginary part|ɪˈmædʒɪneri pɑːrt|phần ảo|
+modulus|ˈmɑːdʒələs|mô-đun (của số phức)|
+conjugate|ˈkɑːndʒəɡət|số phức liên hợp|
+root of unity|ruːt əv ˈjuːnəti|căn đơn vị|
+logarithm|ˈlɔːɡərɪðəm|lôgarit|
+ratio|ˈreɪʃioʊ|tỉ số|
+proportional|prəˈpɔːrʃənəl|tỉ lệ|
+arithmetic mean|əˈrɪθmətɪk miːn|trung bình cộng|
+geometric mean|ˌdʒiːəˈmetrɪk miːn|trung bình nhân|
+harmonic mean|hɑːrˈmɑːnɪk miːn|trung bình điều hòa|
+quadratic mean|kwɑːˈdrætɪk miːn|trung bình bậc hai|
+
+#Đại số: biểu thức, phương trình, hàm số
+expression|ɪkˈspreʃən|biểu thức|
+variable|ˈveriəbəl|biến|
+constant|ˈkɑːnstənt|hằng số|
+coefficient|ˌkoʊɪˈfɪʃənt|hệ số|
+term|tɜːrm|số hạng|
+equation|ɪˈkweɪʒən|phương trình|
+system of equations|ˈsɪstəm əv ɪˈkweɪʒənz|hệ phương trình|
+identity|aɪˈdentəti|đồng nhất thức; hằng đẳng thức|
+solution|səˈluːʃən|nghiệm; lời giải|
+factor|ˈfæktər|nhân tử; phân tích thành nhân tử|
+factorization|ˌfæktərəˈzeɪʃən|sự phân tích thành nhân tử|
+expand|ɪkˈspænd|khai triển|
+substitution|ˌsʌbstɪˈtuːʃən|phép thế, đổi biến|
+symmetric|sɪˈmetrɪk|đối xứng|
+cyclic|ˈsaɪklɪk|hoán vị vòng quanh|a cyclic inequality
+homogeneous|ˌhoʊməˈdʒiːniəs|thuần nhất, đẳng cấp|
+function|ˈfʌŋkʃən|hàm số|
+increasing|ɪnˈkriːsɪŋ|đồng biến, tăng|
+decreasing|dɪˈkriːsɪŋ|nghịch biến, giảm|
+strictly increasing|ˈstrɪktli ɪnˈkriːsɪŋ|tăng ngặt|
+monotonic|ˌmɑːnəˈtɑːnɪk|đơn điệu|
+convex|ˈkɑːnveks|lồi|
+concave|kɑːnˈkeɪv|lõm|
+periodic|ˌpɪriˈɑːdɪk|tuần hoàn|
+period|ˈpɪriəd|chu kỳ|
+odd function|ɑːd ˈfʌŋkʃən|hàm lẻ|
+even function|ˈiːvən ˈfʌŋkʃən|hàm chẵn|
+bounded|ˈbaʊndɪd|bị chặn|
+upper bound|ˈʌpər baʊnd|cận trên|
+lower bound|ˈloʊər baʊnd|cận dưới|
+interval|ˈɪntərvəl|khoảng|
+closed interval|kloʊzd ˈɪntərvəl|đoạn [a, b]|
+open interval|ˈoʊpən ˈɪntərvəl|khoảng (a, b)|
+linear|ˈlɪniər|bậc nhất, tuyến tính|
+quadratic|kwɑːˈdrætɪk|bậc hai|
+cubic|ˈkjuːbɪk|bậc ba|
+binomial coefficient|baɪˈnoʊmiəl ˌkoʊɪˈfɪʃənt|hệ số nhị thức|
+binomial theorem|baɪˈnoʊmiəl ˈθɪərəm|định lý nhị thức Newton|
+summation|sʌˈmeɪʃən|phép lấy tổng (ký hiệu Sigma)|
+telescoping sum|ˈtelɪskoʊpɪŋ sʌm|tổng triệt tiêu dần (sai phân)|
+trigonometric|ˌtrɪɡənəˈmetrɪk|lượng giác|
+sine, cosine, tangent|saɪn, ˈkoʊsaɪn, ˈtændʒənt|sin, cos, tan|
+
+#Bất đẳng thức
+inequality|ˌɪnɪˈkwɑːləti|bất đẳng thức|
+AM-GM inequality|ˌeɪ em ˌdʒiː ˈem ˌɪnɪˈkwɑːləti|bất đẳng thức AM-GM (Cauchy)|
+Cauchy-Schwarz inequality|ˈkoʊʃi ʃwɔːrts ˌɪnɪˈkwɑːləti|bất đẳng thức Cauchy-Schwarz (Bunhiacopxki)|
+Hölder's inequality|ˈhɜːldərz ˌɪnɪˈkwɑːləti|bất đẳng thức Hölder|
+Jensen's inequality|ˈdʒensənz ˌɪnɪˈkwɑːləti|bất đẳng thức Jensen|
+Schur's inequality|ʃʊrz ˌɪnɪˈkwɑːləti|bất đẳng thức Schur|
+Chebyshev's inequality|ˈtʃebɪʃefs ˌɪnɪˈkwɑːləti|bất đẳng thức Chebyshev|
+rearrangement inequality|ˌriːəˈreɪndʒmənt ˌɪnɪˈkwɑːləti|bất đẳng thức hoán vị (sắp xếp lại)|
+triangle inequality|ˈtraɪæŋɡəl ˌɪnɪˈkwɑːləti|bất đẳng thức tam giác|
+power mean inequality|ˈpaʊər miːn ˌɪnɪˈkwɑːləti|bất đẳng thức trung bình lũy thừa|
+weighted|ˈweɪtɪd|có trọng số|weighted AM-GM
+greater than or equal to|ˈɡreɪtər ðæn ɔːr ˈiːkwəl tuː|lớn hơn hoặc bằng|
+less than|les ðæn|nhỏ hơn|
+strict inequality|strɪkt ˌɪnɪˈkwɑːləti|bất đẳng thức ngặt|
+sharp|ʃɑːrp|chặt, tốt nhất (hằng số)|The constant 2 is sharp.
+estimate|ˈestɪmeɪt|đánh giá, ước lượng|
+smoothing|ˈsmuːðɪŋ|dồn biến|
+sum of squares (SOS)|sʌm əv skwerz|phương pháp tổng bình phương (SOS)|
+tangent line trick|ˈtændʒənt laɪn trɪk|kỹ thuật tiếp tuyến|
+normalize|ˈnɔːrməlaɪz|chuẩn hóa|Normalize so that a + b + c = 3.
+Lagrange multipliers|ləˈɡrɑːndʒ ˈmʌltɪplaɪərz|phương pháp nhân tử Lagrange|
+extremum|ɪkˈstriːməm|cực trị|
+
+#Phương trình hàm
+functional equation|ˈfʌŋkʃənəl ɪˈkweɪʒən|phương trình hàm|
+Cauchy's functional equation|ˈkoʊʃiz ˈfʌŋkʃənəl ɪˈkweɪʒən|phương trình hàm Cauchy|
+additive|ˈædətɪv|cộng tính|
+multiplicative|ˌmʌltɪˈplɪkətɪv|nhân tính|
+plug in|plʌɡ ɪn|thay (giá trị) vào|Plugging in x = 0 gives f(0) = 0.
+fixed point|fɪkst pɔɪnt|điểm bất động|
+involution|ˌɪnvəˈluːʃən|hàm đối hợp, f(f(x)) = x|
+continuous|kənˈtɪnjuəs|liên tục|
+dense|dens|trù mật|
+iterate|ˈɪtəreɪt|lặp (hàm)|
+assertion|əˈsɜːrʃən|đẳng thức giả thiết P(x, y)|Let P(x, y) denote the assertion.
+constant function|ˈkɑːnstənt ˈfʌŋkʃən|hàm hằng|
+
+#Đa thức
+polynomial|ˌpɑːliˈnoʊmiəl|đa thức|
+degree|dɪˈɡriː|bậc|
+leading coefficient|ˈliːdɪŋ ˌkoʊɪˈfɪʃənt|hệ số cao nhất|
+constant term|ˈkɑːnstənt tɜːrm|hệ số tự do|
+monic|ˈmɑːnɪk|có hệ số cao nhất bằng 1|
+root|ruːt|nghiệm|
+multiplicity|ˌmʌltɪˈplɪsəti|bội (của nghiệm)|
+double root|ˈdʌbəl ruːt|nghiệm kép|
+Vieta's formulas|viˈeɪtəz ˈfɔːrmjələz|hệ thức Viète|
+irreducible|ˌɪrɪˈduːsəbəl|bất khả quy|
+reducible|rɪˈduːsəbəl|khả quy|
+Eisenstein's criterion|ˈaɪzənʃtaɪnz kraɪˈtɪriən|tiêu chuẩn Eisenstein|
+integer coefficients|ˈɪntɪdʒər ˌkoʊɪˈfɪʃənts|hệ số nguyên|a polynomial with integer coefficients
+long division|lɔːŋ dɪˈvɪʒən|phép chia đa thức|
+interpolation|ɪnˌtɜːrpəˈleɪʃən|nội suy|Lagrange interpolation
+discriminant|dɪˈskrɪmɪnənt|biệt thức (Delta)|
+Chebyshev polynomial|ˈtʃebɪʃef ˌpɑːliˈnoʊmiəl|đa thức Chebyshev|
+symmetric polynomial|sɪˈmetrɪk ˌpɑːliˈnoʊmiəl|đa thức đối xứng|
+Fundamental Theorem of Algebra|ˌfʌndəˈmentəl ˈθɪərəm əv ˈældʒɪbrə|định lý cơ bản của đại số|
+
+#Dãy số & giải tích
+sequence|ˈsiːkwəns|dãy số|
+general term|ˈdʒenərəl tɜːrm|số hạng tổng quát|
+recurrence relation|rɪˈkɜːrəns rɪˈleɪʃən|hệ thức truy hồi|
+recursive|rɪˈkɜːrsɪv|truy hồi, đệ quy|
+arithmetic progression|əˈrɪθmətɪk prəˈɡreʃən|cấp số cộng|
+geometric progression|ˌdʒiːəˈmetrɪk prəˈɡreʃən|cấp số nhân|
+common difference|ˈkɑːmən ˈdɪfrəns|công sai|
+common ratio|ˈkɑːmən ˈreɪʃioʊ|công bội|
+series|ˈsɪriːz|chuỗi|
+limit|ˈlɪmɪt|giới hạn|Find the limit of the sequence.
+converge|kənˈvɜːrdʒ|hội tụ|Prove that the sequence converges.
+diverge|daɪˈvɜːrdʒ|phân kỳ|
+tend to infinity|tend tuː ɪnˈfɪnəti|tiến ra vô cùng|
+subsequence|ˈsʌbsiːkwəns|dãy con|
+monotone convergence theorem|ˈmɑːnətoʊn kənˈvɜːrdʒəns ˈθɪərəm|định lý dãy đơn điệu bị chặn thì hội tụ|
+squeeze theorem|skwiːz ˈθɪərəm|định lý kẹp|
+Stolz–Cesàro theorem|ʃtɔːlts tʃeˈzɑːroʊ ˈθɪərəm|định lý Stolz–Cesàro|
+contraction mapping|kənˈtrækʃən ˈmæpɪŋ|ánh xạ co|
+derivative|dɪˈrɪvətɪv|đạo hàm|
+differentiable|ˌdɪfəˈrenʃəbəl|khả vi|
+integral|ˈɪntɪɡrəl|tích phân|
+intermediate value theorem|ˌɪntərˈmiːdiət ˈvæljuː ˈθɪərəm|định lý giá trị trung gian|
+mean value theorem|miːn ˈvæljuː ˈθɪərəm|định lý giá trị trung bình (Lagrange)|
+Rolle's theorem|roʊlz ˈθɪərəm|định lý Rolle|
+supremum|suːˈpriːməm|cận trên đúng|
+infimum|ɪnˈfaɪməm|cận dưới đúng|
+asymptotic|ˌæsɪmˈtɑːtɪk|tiệm cận|
+characteristic equation|ˌkærəktəˈrɪstɪk ɪˈkweɪʒən|phương trình đặc trưng|
+eventually|ɪˈventʃuəli|kể từ một lúc nào đó|The sequence is eventually periodic.
+arbitrarily large|ˌɑːrbɪˈtrerəli lɑːrdʒ|lớn tùy ý|
+epsilon|ˈepsɪlɑːn|epsilon (số dương bé tùy ý)|
+
+#Số học
+number theory|ˈnʌmbər ˈθɪəri|số học (lý thuyết số)|
+divisible|dɪˈvɪzəbəl|chia hết|n² − 1 is divisible by 8.
+divides|dɪˈvaɪdz|chia hết (a là ước của b)|a divides b
+divisor|dɪˈvaɪzər|ước|
+multiple|ˈmʌltɪpəl|bội|
+prime|praɪm|số nguyên tố|
+composite|kəmˈpɑːzɪt|hợp số|
+prime factorization|praɪm ˌfæktərəˈzeɪʃən|phân tích thừa số nguyên tố|
+greatest common divisor (gcd)|ˈɡreɪtɪst ˈkɑːmən dɪˈvaɪzər|ước chung lớn nhất|
+least common multiple (lcm)|liːst ˈkɑːmən ˈmʌltɪpəl|bội chung nhỏ nhất|
+coprime|koʊˈpraɪm|nguyên tố cùng nhau|
+relatively prime|ˈrelətɪvli praɪm|nguyên tố cùng nhau|
+Euclidean algorithm|juːˈklɪdiən ˈælɡərɪðəm|thuật toán Euclid|
+Bézout's identity|beɪˈzuːz aɪˈdentəti|định lý Bézout|
+congruent|ˈkɑːŋɡruənt|đồng dư; bằng nhau (hình)|
+congruence|ˈkɑːŋɡruəns|đồng dư thức|
+modulo|ˈmɑːdʒəloʊ|theo môđun|7 is congruent to 2 modulo 5.
+residue|ˈrezɪduː|thặng dư, số dư|
+complete residue system|kəmˈpliːt ˈrezɪduː ˈsɪstəm|hệ thặng dư đầy đủ|
+Fermat's little theorem|ferˈmɑːz ˈlɪtəl ˈθɪərəm|định lý Fermat nhỏ|
+Euler's theorem|ˈɔɪlərz ˈθɪərəm|định lý Euler|
+Euler's totient function|ˈɔɪlərz ˈtoʊʃənt ˈfʌŋkʃən|hàm phi Euler|
+Wilson's theorem|ˈwɪlsənz ˈθɪərəm|định lý Wilson|
+Chinese Remainder Theorem|ˌtʃaɪˈniːz rɪˈmeɪndər ˈθɪərəm|định lý số dư Trung Hoa|
+order|ˈɔːrdər|cấp (của một số theo mod n); thứ tự|
+primitive root|ˈprɪmətɪv ruːt|căn nguyên thủy|
+quadratic residue|kwɑːˈdrætɪk ˈrezɪduː|thặng dư bậc hai|
+Legendre symbol|ləˈʒɑːndrə ˈsɪmbəl|ký hiệu Legendre|
+Lifting The Exponent lemma (LTE)|ˈlɪftɪŋ ði ɪkˈspoʊnənt ˈlemə|bổ đề nâng lũy thừa|
+p-adic valuation|piː ˈædɪk ˌvæljuˈeɪʃən|số mũ đúng của p (v_p)|
+Diophantine equation|ˌdaɪəˈfæntaɪn ɪˈkweɪʒən|phương trình nghiệm nguyên|
+Pell's equation|pelz ɪˈkweɪʒən|phương trình Pell|
+infinite descent|ˈɪnfɪnɪt dɪˈsent|phương pháp lùi vô hạn|
+perfect square|ˈpɜːrfɪkt skwer|số chính phương|
+perfect power|ˈpɜːrfɪkt ˈpaʊər|lũy thừa đúng|
+square-free|ˈskwer friː|không có ước chính phương lớn hơn 1|
+number of divisors|ˈnʌmbər əv dɪˈvaɪzərz|số ước (tau)|
+sum of divisors|sʌm əv dɪˈvaɪzərz|tổng các ước (sigma)|
+base ten representation|beɪs ten ˌreprɪzenˈteɪʃən|biểu diễn trong hệ thập phân|
+sum of digits|sʌm əv ˈdɪdʒɪts|tổng các chữ số|
+last digit|læst ˈdɪdʒɪt|chữ số tận cùng|
+arithmetic function|ˌærɪθˈmetɪk ˈfʌŋkʃən|hàm số học|
+Zsigmondy's theorem|ˈʒɪɡmɒndiz ˈθɪərəm|định lý Zsigmondy|
+
+#Tổ hợp
+combinatorics|ˌkɑːmbɪnəˈtɔːrɪks|tổ hợp (môn học)|
+permutation|ˌpɜːrmjuˈteɪʃən|hoán vị|
+combination|ˌkɑːmbɪˈneɪʃən|tổ hợp (cách chọn)|
+choose|tʃuːz|chọn|n choose k
+arrangement|əˈreɪndʒmənt|cách sắp xếp|
+counting|ˈkaʊntɪŋ|phép đếm|
+double counting|ˈdʌbəl ˈkaʊntɪŋ|đếm bằng hai cách|
+inclusion–exclusion principle|ɪnˈkluːʒən ɪkˈskluːʒən ˈprɪnsəpəl|nguyên lý bù trừ|
+pigeonhole principle|ˈpɪdʒənhoʊl ˈprɪnsəpəl|nguyên lý Dirichlet (chuồng bồ câu)|By the pigeonhole principle, two of them have the same color.
+extremal principle|ɪkˈstriːməl ˈprɪnsəpəl|nguyên lý cực hạn|
+invariant|ɪnˈveriənt|bất biến|
+monovariant|ˌmɑːnoʊˈveriənt|đơn biến (đại lượng chỉ tăng hoặc chỉ giảm)|
+generating function|ˈdʒenəreɪtɪŋ ˈfʌŋkʃən|hàm sinh|
+recursion|rɪˈkɜːrʒən|đệ quy|
+coloring|ˈkʌlərɪŋ|tô màu|
+tiling|ˈtaɪlɪŋ|lát gạch, phủ kín|
+domino|ˈdɑːmɪnoʊ|quân domino (hình 1×2)|
+grid|ɡrɪd|lưới ô vuông, bảng|an n × n grid
+cell|sel|ô (của bảng)|
+unit square|ˈjuːnɪt skwer|ô vuông đơn vị|
+row|roʊ|hàng|
+column|ˈkɑːləm|cột|
+adjacent|əˈdʒeɪsənt|kề nhau|two adjacent cells
+game|ɡeɪm|trò chơi|
+winning strategy|ˈwɪnɪŋ ˈstrætədʒi|chiến lược thắng|Which player has a winning strategy?
+player|ˈpleɪər|người chơi|
+move|muːv|nước đi|
+turn|tɜːrn|lượt|
+alternately|ˈɔːltərnətli|lần lượt, luân phiên|Alice and Bob alternately write numbers.
+configuration|kənˌfɪɡjəˈreɪʃən|cấu hình, trạng thái|
+operation|ˌɑːpəˈreɪʃən|thao tác, phép biến đổi|
+terminate|ˈtɜːrmɪneɪt|dừng, kết thúc (quá trình)|Prove that the process terminates.
+algorithm|ˈælɡərɪðəm|thuật toán|
+family of subsets|ˈfæməli əv ˈsʌbsets|họ các tập con|
+probability|ˌprɑːbəˈbɪləti|xác suất|
+expected value|ɪkˈspektɪd ˈvæljuː|kỳ vọng|
+convex hull|ˈkɑːnveks hʌl|bao lồi|
+lattice point|ˈlætɪs pɔɪnt|điểm nguyên|
+in general position|ɪn ˈdʒenərəl pəˈzɪʃən|ở vị trí tổng quát (không có 3 điểm thẳng hàng)|
+binary string|ˈbaɪnəri strɪŋ|xâu nhị phân|
+
+#Lý thuyết đồ thị
+graph|ɡræf|đồ thị|
+vertex|ˈvɜːrteks|đỉnh (số nhiều: vertices)|
+edge|edʒ|cạnh|
+degree of a vertex|dɪˈɡriː əv ə ˈvɜːrteks|bậc của đỉnh|
+neighbor|ˈneɪbər|đỉnh kề, hàng xóm|
+connected|kəˈnektɪd|liên thông|
+path|pæθ|đường đi|
+cycle|ˈsaɪkəl|chu trình|
+tree|triː|cây|
+complete graph|kəmˈpliːt ɡræf|đồ thị đầy đủ|
+bipartite graph|baɪˈpɑːrtaɪt ɡræf|đồ thị hai phía|
+directed graph|dɪˈrektɪd ɡræf|đồ thị có hướng|
+tournament|ˈtʊrnəmənt|giải đấu (đồ thị có hướng đầy đủ)|
+subgraph|ˈsʌbɡræf|đồ thị con|
+matching|ˈmætʃɪŋ|cặp ghép|
+Hall's marriage theorem|hɔːlz ˈmærɪdʒ ˈθɪərəm|định lý Hall (định lý hôn nhân)|
+Eulerian path|ɔɪˈlɪriən pæθ|đường đi Euler|
+Hamiltonian cycle|ˌhæmɪlˈtoʊniən ˈsaɪkəl|chu trình Hamilton|
+Ramsey's theorem|ˈræmziz ˈθɪərəm|định lý Ramsey|
+Turán's theorem|ˈtʊrɑːnz ˈθɪərəm|định lý Turán|
+planar graph|ˈpleɪnər ɡræf|đồ thị phẳng|
+chromatic number|kroʊˈmætɪk ˈnʌmbər|sắc số|
+independent set|ˌɪndɪˈpendənt set|tập độc lập|
+clique|kliːk|clique (nhóm đỉnh đôi một kề nhau)|
+acquainted|əˈkweɪntɪd|quen nhau|Among any six people, three are mutually acquainted.
+
+#Hình học
+geometry|dʒiˈɑːmətri|hình học|
+point|pɔɪnt|điểm|
+line|laɪn|đường thẳng|
+segment|ˈseɡmənt|đoạn thẳng|
+ray|reɪ|tia|
+angle|ˈæŋɡəl|góc|
+acute|əˈkjuːt|nhọn|an acute triangle
+obtuse|əbˈtuːs|tù|
+right angle|raɪt ˈæŋɡəl|góc vuông|
+plane|pleɪn|mặt phẳng|
+triangle|ˈtraɪæŋɡəl|tam giác|
+isosceles|aɪˈsɑːsəliːz|cân|
+equilateral|ˌiːkwɪˈlætərəl|đều|
+scalene|ˈskeɪliːn|thường (ba cạnh khác nhau)|
+quadrilateral|ˌkwɑːdrɪˈlætərəl|tứ giác|
+parallelogram|ˌpærəˈleləɡræm|hình bình hành|
+rectangle|ˈrektæŋɡəl|hình chữ nhật|
+rhombus|ˈrɑːmbəs|hình thoi|
+trapezoid|ˈtræpəzɔɪd|hình thang|
+polygon|ˈpɑːliɡɑːn|đa giác|
+regular polygon|ˈreɡjələr ˈpɑːliɡɑːn|đa giác đều|
+side|saɪd|cạnh|
+diagonal|daɪˈæɡənəl|đường chéo|
+perimeter|pəˈrɪmɪtər|chu vi|
+area|ˈeriə|diện tích|
+circle|ˈsɜːrkəl|đường tròn|
+center|ˈsentər|tâm|
+radius|ˈreɪdiəs|bán kính|
+diameter|daɪˈæmɪtər|đường kính|
+chord|kɔːrd|dây cung|
+arc|ɑːrk|cung|
+tangent line|ˈtændʒənt laɪn|tiếp tuyến|
+tangent to|ˈtændʒənt tuː|tiếp xúc với|The circle is tangent to BC at D.
+point of tangency|pɔɪnt əv ˈtændʒənsi|tiếp điểm|
+secant|ˈsiːkənt|cát tuyến|
+circumcircle|ˈsɜːrkəmsɜːrkəl|đường tròn ngoại tiếp|
+circumcenter|ˈsɜːrkəmsentər|tâm đường tròn ngoại tiếp|
+circumradius|ˌsɜːrkəmˈreɪdiəs|bán kính đường tròn ngoại tiếp (R)|
+incircle|ˈɪnsɜːrkəl|đường tròn nội tiếp|
+incenter|ˈɪnsentər|tâm đường tròn nội tiếp|
+inradius|ˈɪnreɪdiəs|bán kính đường tròn nội tiếp (r)|
+excircle|ˈeksɜːrkəl|đường tròn bàng tiếp|
+excenter|ˈeksentər|tâm đường tròn bàng tiếp|
+semiperimeter|ˌsemipəˈrɪmɪtər|nửa chu vi|
+inscribed|ɪnˈskraɪbd|nội tiếp|
+circumscribed|ˈsɜːrkəmskraɪbd|ngoại tiếp|
+cyclic quadrilateral|ˈsaɪklɪk ˌkwɑːdrɪˈlætərəl|tứ giác nội tiếp|
+concyclic|kɑːnˈsaɪklɪk|cùng nằm trên một đường tròn|Prove that A, B, C, D are concyclic.
+collinear|kəˈlɪniər|thẳng hàng|
+concurrent|kənˈkɜːrənt|đồng quy|Prove that the three lines are concurrent.
+parallel|ˈpærəlel|song song|
+perpendicular|ˌpɜːrpənˈdɪkjələr|vuông góc|
+intersect|ˌɪntərˈsekt|cắt nhau|Lines AD and BE intersect at P.
+midpoint|ˈmɪdpɔɪnt|trung điểm|
+median|ˈmiːdiən|đường trung tuyến|
+centroid|ˈsentrɔɪd|trọng tâm|
+altitude|ˈæltɪtuːd|đường cao|
+foot of the altitude|fʊt əv ði ˈæltɪtuːd|chân đường cao|
+orthocenter|ˈɔːrθoʊsentər|trực tâm|
+angle bisector|ˈæŋɡəl baɪˈsektər|đường phân giác|
+perpendicular bisector|ˌpɜːrpənˈdɪkjələr baɪˈsektər|đường trung trực|
+symmedian|sɪˈmiːdiən|đường đối trung|
+nine-point circle|naɪn pɔɪnt ˈsɜːrkəl|đường tròn Euler (đường tròn chín điểm)|
+Euler line|ˈɔɪlər laɪn|đường thẳng Euler|
+Simson line|ˈsɪmsən laɪn|đường thẳng Simson|
+reflection|rɪˈflekʃən|phép đối xứng; điểm đối xứng|Let D be the reflection of A over BC.
+projection|prəˈdʒekʃən|hình chiếu|
+similar triangles|ˈsɪmələr ˈtraɪæŋɡəlz|tam giác đồng dạng|
+congruent triangles|ˈkɑːŋɡruənt ˈtraɪæŋɡəlz|tam giác bằng nhau|
+homothety|hoʊˈmɑːθəti|phép vị tự|
+spiral similarity|ˈspaɪrəl ˌsɪməˈlærəti|phép vị tự quay|
+rotation|roʊˈteɪʃən|phép quay|
+translation|trænsˈleɪʃən|phép tịnh tiến|
+inversion|ɪnˈvɜːrʒən|phép nghịch đảo|
+power of a point|ˈpaʊər əv ə pɔɪnt|phương tích của một điểm|
+radical axis|ˈrædɪkəl ˈæksɪs|trục đẳng phương|
+radical center|ˈrædɪkəl ˈsentər|tâm đẳng phương|
+harmonic division|hɑːrˈmɑːnɪk dɪˈvɪʒən|hàng điểm điều hòa|
+cross ratio|krɔːs ˈreɪʃioʊ|tỉ số kép|
+pole and polar|poʊl ənd ˈpoʊlər|cực và đối cực|
+projective geometry|prəˈdʒektɪv dʒiˈɑːmətri|hình học xạ ảnh|
+Ceva's theorem|ˈtʃeɪvəz ˈθɪərəm|định lý Ceva|
+Menelaus' theorem|ˌmenəˈleɪəs ˈθɪərəm|định lý Menelaus|
+Ptolemy's theorem|ˈtɑːləmiz ˈθɪərəm|định lý Ptolemy|
+Pascal's theorem|pæsˈkælz ˈθɪərəm|định lý Pascal|
+Desargues' theorem|deɪˈzɑːrɡ ˈθɪərəm|định lý Desargues|
+Stewart's theorem|ˈstuːərts ˈθɪərəm|định lý Stewart|
+law of sines|lɔː əv saɪnz|định lý sin|
+law of cosines|lɔː əv ˈkoʊsaɪnz|định lý cos|
+Pythagorean theorem|pɪˌθæɡəˈriːən ˈθɪərəm|định lý Pythagore|
+locus|ˈloʊkəs|quỹ tích|Find the locus of point P.
+fixed point|fɪkst pɔɪnt|điểm cố định|Prove that line EF passes through a fixed point.
+passes through|ˈpæsɪz θruː|đi qua|
+coordinates|koʊˈɔːrdɪnəts|tọa độ|
+barycentric coordinates|ˌbærɪˈsentrɪk koʊˈɔːrdɪnəts|tọa độ tỉ cự (barycentric)|
+vector|ˈvektər|vectơ|
+directed angle|dɪˈrektɪd ˈæŋɡəl|góc định hướng|
+angle chasing|ˈæŋɡəl ˈtʃeɪsɪŋ|biến đổi góc (tính góc)|
+tetrahedron|ˌtetrəˈhiːdrən|tứ diện|
+
+#Lớp 10|Chương 1. Mệnh đề và tập hợp
+proposition|ˌprɑːpəˈzɪʃən|mệnh đề|Is this sentence a proposition?
+true or false|truː ɔːr fɔːls|đúng hay sai (tính đúng sai)|
+propositional function|ˌprɑːpəˈzɪʃənəl ˈfʌŋkʃən|mệnh đề chứa biến|
+negation|nɪˈɡeɪʃən|mệnh đề phủ định|
+implication|ˌɪmplɪˈkeɪʃən|mệnh đề kéo theo|
+converse|ˈkɑːnvɜːrs|mệnh đề đảo|
+equivalent propositions|ɪˈkwɪvələnt ˌprɑːpəˈzɪʃənz|hai mệnh đề tương đương|
+universal quantifier|ˌjuːnɪˈvɜːrsəl ˈkwɑːntɪfaɪər|lượng từ "với mọi" (∀)|
+existential quantifier|ˌeɡzɪˈstenʃəl ˈkwɑːntɪfaɪər|lượng từ "tồn tại" (∃)|
+set|set|tập hợp|
+element|ˈelɪmənt|phần tử|
+belongs to|bɪˈlɔːŋz tuː|thuộc (ký hiệu ∈)|2 belongs to the set A.
+subset|ˈsʌbset|tập con|
+equal sets|ˈiːkwəl sets|hai tập hợp bằng nhau|
+empty set|ˈempti set|tập rỗng|
+union|ˈjuːnjən|hợp của hai tập hợp|
+intersection|ˌɪntərˈsekʃən|giao của hai tập hợp|
+difference of two sets|ˈdɪfrəns əv tuː sets|hiệu của hai tập hợp|
+complement|ˈkɑːmplɪmənt|phần bù|
+list the elements|lɪst ði ˈelɪmənts|liệt kê các phần tử|
+characteristic property|ˌkærəktəˈrɪstɪk ˈprɑːpərti|tính chất đặc trưng|
+Venn diagram|ven ˈdaɪəɡræm|biểu đồ Ven|
+half-open interval|ˌhæf ˈoʊpən ˈɪntərvəl|nửa khoảng|
+
+#Lớp 10|Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn
+linear inequality in two variables|ˈlɪniər ˌɪnɪˈkwɑːləti ɪn tuː ˈveriəbəlz|bất phương trình bậc nhất hai ẩn|
+system of linear inequalities|ˈsɪstəm əv ˈlɪniər ˌɪnɪˈkwɑːlətiz|hệ bất phương trình bậc nhất hai ẩn|
+unknown|ʌnˈnoʊn|ẩn số|
+solution set|səˈluːʃən set|tập nghiệm|
+half-plane|ˈhæf pleɪn|nửa mặt phẳng|
+boundary line|ˈbaʊndri laɪn|đường thẳng bờ|
+feasible region|ˈfiːzəbəl ˈriːdʒən|miền nghiệm (miền khả thi)|Shade the feasible region.
+vertex of the region|ˈvɜːrteks əv ðə ˈriːdʒən|đỉnh của miền nghiệm|
+objective function|əbˈdʒektɪv ˈfʌŋkʃən|hàm mục tiêu|
+linear programming|ˈlɪniər ˈproʊɡræmɪŋ|quy hoạch tuyến tính|
+constraint|kənˈstreɪnt|ràng buộc, điều kiện|
+optimal value|ˈɑːptɪməl ˈvæljuː|giá trị tối ưu|
+maximize|ˈmæksɪmaɪz|làm cho lớn nhất|Maximize the profit.
+minimize|ˈmɪnɪmaɪz|làm cho nhỏ nhất|
+coordinate plane|koʊˈɔːrdɪnət pleɪn|mặt phẳng tọa độ|
+origin|ˈɔːrɪdʒɪn|gốc tọa độ|
+
+#Lớp 10|Chương 3. Hệ thức lượng trong tam giác
+trigonometric ratio|ˌtrɪɡənəˈmetrɪk ˈreɪʃioʊ|giá trị lượng giác (của góc)|
+sine|saɪn|sin|
+cosine|ˈkoʊsaɪn|côsin|
+tangent|ˈtændʒənt|tang (tan)|
+cotangent|koʊˈtændʒənt|côtang (cot)|
+unit semicircle|ˈjuːnɪt ˈsemisɜːrkəl|nửa đường tròn đơn vị|
+supplementary angles|ˌsʌplɪˈmentəri ˈæŋɡəlz|hai góc bù nhau|
+complementary angles|ˌkɑːmplɪˈmentəri ˈæŋɡəlz|hai góc phụ nhau|
+law of sines|lɔː əv saɪnz|định lý sin|
+law of cosines|lɔː əv ˈkoʊsaɪnz|định lý côsin|
+solving a triangle|ˈsɑːlvɪŋ ə ˈtraɪæŋɡəl|giải tam giác|
+area of a triangle|ˈeriə əv ə ˈtraɪæŋɡəl|diện tích tam giác|
+Heron's formula|ˈherənz ˈfɔːrmjələ|công thức Heron|
+circumradius|ˌsɜːrkəmˈreɪdiəs|bán kính đường tròn ngoại tiếp (R)|
+inradius|ˈɪnreɪdiəs|bán kính đường tròn nội tiếp (r)|
+semiperimeter|ˌsemipəˈrɪmɪtər|nửa chu vi|
+angle of elevation|ˈæŋɡəl əv ˌelɪˈveɪʃən|góc nâng (góc nhìn lên)|
+degree|dɪˈɡriː|độ (đơn vị đo góc)|
+
+#Lớp 10|Chương 4. Vectơ
+vector|ˈvektər|vectơ|
+directed segment|dɪˈrektɪd ˈseɡmənt|đoạn thẳng có hướng|
+initial point|ɪˈnɪʃəl pɔɪnt|điểm đầu|
+terminal point|ˈtɜːrmɪnəl pɔɪnt|điểm cuối|
+magnitude of a vector|ˈmæɡnɪtuːd əv ə ˈvektər|độ dài vectơ|
+zero vector|ˈzɪroʊ ˈvektər|vectơ-không|
+collinear vectors|kəˈlɪniər ˈvektərz|hai vectơ cùng phương|
+same direction|seɪm dəˈrekʃən|cùng hướng|
+opposite direction|ˈɑːpəzɪt dəˈrekʃən|ngược hướng|
+equal vectors|ˈiːkwəl ˈvektərz|hai vectơ bằng nhau|
+opposite vector|ˈɑːpəzɪt ˈvektər|vectơ đối|
+vector addition|ˈvektər əˈdɪʃən|phép cộng vectơ|
+triangle rule|ˈtraɪæŋɡəl ruːl|quy tắc ba điểm|
+parallelogram rule|ˌpærəˈleləɡræm ruːl|quy tắc hình bình hành|
+difference of two vectors|ˈdɪfrəns əv tuː ˈvektərz|hiệu của hai vectơ|
+scalar multiplication|ˈskeɪlər ˌmʌltɪplɪˈkeɪʃən|phép nhân vectơ với một số|
+scalar|ˈskeɪlər|số vô hướng (số thực)|
+dot product|dɑːt ˈprɑːdʌkt|tích vô hướng|
+angle between two vectors|ˈæŋɡəl bɪˈtwiːn tuː ˈvektərz|góc giữa hai vectơ|
+coordinates of a vector|koʊˈɔːrdɪnəts əv ə ˈvektər|tọa độ của vectơ|
+unit vector|ˈjuːnɪt ˈvektər|vectơ đơn vị|
+resultant force|rɪˈzʌltənt fɔːrs|hợp lực|
+
+#Lớp 10|Chương 5. Các số đặc trưng của mẫu số liệu không ghép nhóm
+data|ˈdeɪtə|dữ liệu, số liệu|
+sample|ˈsæmpəl|mẫu|
+sample size|ˈsæmpəl saɪz|cỡ mẫu|
+approximate value|əˈprɑːksɪmət ˈvæljuː|số gần đúng|
+exact value|ɪɡˈzækt ˈvæljuː|giá trị đúng|
+absolute error|ˈæbsəluːt ˈerər|sai số tuyệt đối|
+relative error|ˈrelətɪv ˈerər|sai số tương đối|
+round to|raʊnd tuː|làm tròn đến|Round to two decimal places.
+mean|miːn|số trung bình|
+median|ˈmiːdiən|trung vị|
+mode|moʊd|mốt|
+quartile|ˈkwɔːrtaɪl|tứ phân vị|
+range|reɪndʒ|khoảng biến thiên|
+interquartile range|ˌɪntərˈkwɔːrtaɪl reɪndʒ|khoảng tứ phân vị|
+variance|ˈveriəns|phương sai|
+standard deviation|ˈstændərd ˌdiːviˈeɪʃən|độ lệch chuẩn|
+outlier|ˈaʊtlaɪər|giá trị bất thường (ngoại lai)|
+frequency|ˈfriːkwənsi|tần số|
+relative frequency|ˈrelətɪv ˈfriːkwənsi|tần số tương đối|
+frequency table|ˈfriːkwənsi ˈteɪbəl|bảng tần số|
+box plot|bɑːks plɑːt|biểu đồ hộp|
+
+#Lớp 10|Chương 6. Hàm số, đồ thị và ứng dụng
+graph of a function|ɡræf əv ə ˈfʌŋkʃən|đồ thị hàm số|
+domain|doʊˈmeɪn|tập xác định|
+increasing|ɪnˈkriːsɪŋ|đồng biến|
+decreasing|dɪˈkriːsɪŋ|nghịch biến|
+quadratic function|kwɑːˈdrætɪk ˈfʌŋkʃən|hàm số bậc hai|
+parabola|pəˈræbələ|parabol|
+vertex of a parabola|ˈvɜːrteks əv ə pəˈræbələ|đỉnh của parabol|
+axis of symmetry|ˈæksɪs əv ˈsɪmətri|trục đối xứng|
+opens upward|ˈoʊpənz ˈʌpwərd|bề lõm quay lên trên|The parabola opens upward.
+x-intercept|ˈeks ˌɪntərsept|giao điểm với trục hoành|
+y-intercept|ˈwaɪ ˌɪntərsept|giao điểm với trục tung|
+horizontal axis|ˌhɔːrɪˈzɑːntəl ˈæksɪs|trục hoành|
+vertical axis|ˈvɜːrtɪkəl ˈæksɪs|trục tung|
+table of values|ˈteɪbəl əv ˈvæljuːz|bảng giá trị|
+quadratic trinomial|kwɑːˈdrætɪk traɪˈnoʊmiəl|tam thức bậc hai|
+sign of a quadratic trinomial|saɪn əv ə kwɑːˈdrætɪk traɪˈnoʊmiəl|dấu của tam thức bậc hai|
+quadratic inequality|kwɑːˈdrætɪk ˌɪnɪˈkwɑːləti|bất phương trình bậc hai một ẩn|
+equation with radicals|ɪˈkweɪʒən wɪð ˈrædɪkəlz|phương trình chứa căn thức|
+square both sides|skwer boʊθ saɪdz|bình phương hai vế|
+extraneous solution|ɪkˈstreɪniəs səˈluːʃən|nghiệm ngoại lai (không thỏa mãn)|
+
+#Lớp 10|Chương 7. Phương pháp tọa độ trong mặt phẳng
+coordinate system|koʊˈɔːrdɪnət ˈsɪstəm|hệ trục tọa độ|
+abscissa|æbˈsɪsə|hoành độ|
+ordinate|ˈɔːrdɪnət|tung độ|
+direction vector|dəˈrekʃən ˈvektər|vectơ chỉ phương|
+normal vector|ˈnɔːrməl ˈvektər|vectơ pháp tuyến|
+general equation of a line|ˈdʒenərəl ɪˈkweɪʒən əv ə laɪn|phương trình tổng quát của đường thẳng|
+parametric equation|ˌpærəˈmetrɪk ɪˈkweɪʒən|phương trình tham số|
+slope|sloʊp|hệ số góc|
+distance from a point to a line|ˈdɪstəns frəm ə pɔɪnt tuː ə laɪn|khoảng cách từ một điểm đến một đường thẳng|
+angle between two lines|ˈæŋɡəl bɪˈtwiːn tuː laɪnz|góc giữa hai đường thẳng|
+equation of a circle|ɪˈkweɪʒən əv ə ˈsɜːrkəl|phương trình đường tròn|
+tangent line to a circle|ˈtændʒənt laɪn tuː ə ˈsɜːrkəl|tiếp tuyến của đường tròn|
+conic section|ˈkɑːnɪk ˈsekʃən|đường cônic|
+ellipse|ɪˈlɪps|elip|
+hyperbola|haɪˈpɜːrbələ|hypebol|
+focus|ˈfoʊkəs|tiêu điểm (số nhiều: foci)|
+focal length|ˈfoʊkəl leŋθ|tiêu cự|
+directrix|dəˈrektrɪks|đường chuẩn|
+major axis|ˈmeɪdʒər ˈæksɪs|trục lớn|
+minor axis|ˈmaɪnər ˈæksɪs|trục nhỏ|
+standard equation|ˈstændərd ɪˈkweɪʒən|phương trình chính tắc|
+eccentricity|ˌeksenˈtrɪsəti|tâm sai|
+
+#Lớp 10|Chương 8. Đại số tổ hợp
+rule of sum|ruːl əv sʌm|quy tắc cộng|
+rule of product|ruːl əv ˈprɑːdʌkt|quy tắc nhân|
+tree diagram|triː ˈdaɪəɡræm|sơ đồ hình cây|
+permutation|ˌpɜːrmjuˈteɪʃən|hoán vị|
+k-permutation|keɪ ˌpɜːrmjuˈteɪʃən|chỉnh hợp chập k|
+combination|ˌkɑːmbɪˈneɪʃən|tổ hợp|
+factorial|fækˈtɔːriəl|giai thừa|
+number of ways|ˈnʌmbər əv weɪz|số cách|In how many ways can we choose 3 students?
+order matters|ˈɔːrdər ˈmætərz|có kể đến thứ tự|
+without repetition|wɪˈðaʊt ˌrepəˈtɪʃən|không lặp lại|
+binomial theorem|baɪˈnoʊmiəl ˈθɪərəm|công thức nhị thức Newton|
+Pascal's triangle|pæsˈkælz ˈtraɪæŋɡəl|tam giác Pascal|
+expansion|ɪkˈspænʃən|khai triển|
+
+#Lớp 10|Chương 9. Tính xác suất theo định nghĩa cổ điển
+random experiment|ˈrændəm ɪkˈsperɪmənt|phép thử ngẫu nhiên|
+outcome|ˈaʊtkʌm|kết quả có thể|
+sample space|ˈsæmpəl speɪs|không gian mẫu|
+event|ɪˈvent|biến cố|
+favorable outcome|ˈfeɪvərəbəl ˈaʊtkʌm|kết quả thuận lợi|
+complementary event|ˌkɑːmplɪˈmentəri ɪˈvent|biến cố đối|
+impossible event|ɪmˈpɑːsəbəl ɪˈvent|biến cố không thể|
+certain event|ˈsɜːrtən ɪˈvent|biến cố chắc chắn|
+classical probability|ˈklæsɪkəl ˌprɑːbəˈbɪləti|xác suất cổ điển|
+equally likely|ˈiːkwəli ˈlaɪkli|đồng khả năng|
+toss a coin|tɔːs ə kɔɪn|gieo một đồng xu|
+roll a die|roʊl ə daɪ|gieo một con xúc xắc (số nhiều: dice)|
+draw at random|drɔː ət ˈrændəm|lấy ngẫu nhiên|Draw two balls at random.
+probability|ˌprɑːbəˈbɪləti|xác suất|
+
+#Lớp 11|Chương 1. Hàm số lượng giác và phương trình lượng giác
+radian|ˈreɪdiən|rađian|
+arc length|ɑːrk leŋθ|độ dài cung|
+trigonometric angle|ˌtrɪɡənəˈmetrɪk ˈæŋɡəl|góc lượng giác|
+initial side|ɪˈnɪʃəl saɪd|tia đầu|
+terminal side|ˈtɜːrmɪnəl saɪd|tia cuối|
+counterclockwise|ˌkaʊntərˈklɑːkwaɪz|ngược chiều kim đồng hồ (chiều dương)|
+clockwise|ˈklɑːkwaɪz|cùng chiều kim đồng hồ|
+unit circle|ˈjuːnɪt ˈsɜːrkəl|đường tròn lượng giác|
+trigonometric identity|ˌtrɪɡənəˈmetrɪk aɪˈdentəti|hệ thức lượng giác|
+addition formula|əˈdɪʃən ˈfɔːrmjələ|công thức cộng|
+double-angle formula|ˈdʌbəl ˈæŋɡəl ˈfɔːrmjələ|công thức nhân đôi|
+product-to-sum formula|ˈprɑːdʌkt tə sʌm ˈfɔːrmjələ|công thức biến đổi tích thành tổng|
+sum-to-product formula|sʌm tə ˈprɑːdʌkt ˈfɔːrmjələ|công thức biến đổi tổng thành tích|
+trigonometric function|ˌtrɪɡənəˈmetrɪk ˈfʌŋkʃən|hàm số lượng giác|
+periodic function|ˌpɪriˈɑːdɪk ˈfʌŋkʃən|hàm số tuần hoàn|
+period|ˈpɪriəd|chu kỳ|
+odd function|ɑːd ˈfʌŋkʃən|hàm số lẻ|
+even function|ˈiːvən ˈfʌŋkʃən|hàm số chẵn|
+trigonometric equation|ˌtrɪɡənəˈmetrɪk ɪˈkweɪʒən|phương trình lượng giác|
+basic trigonometric equation|ˈbeɪsɪk ˌtrɪɡənəˈmetrɪk ɪˈkweɪʒən|phương trình lượng giác cơ bản|
+general solution|ˈdʒenərəl səˈluːʃən|họ nghiệm (nghiệm tổng quát)|
+amplitude|ˈæmplɪtuːd|biên độ|
+
+#Lớp 11|Chương 2. Dãy số. Cấp số cộng và cấp số nhân
+sequence|ˈsiːkwəns|dãy số|
+finite sequence|ˈfaɪnaɪt ˈsiːkwəns|dãy số hữu hạn|
+infinite sequence|ˈɪnfɪnɪt ˈsiːkwəns|dãy số vô hạn|
+increasing sequence|ɪnˈkriːsɪŋ ˈsiːkwəns|dãy số tăng|
+decreasing sequence|dɪˈkriːsɪŋ ˈsiːkwəns|dãy số giảm|
+bounded sequence|ˈbaʊndɪd ˈsiːkwəns|dãy số bị chặn|
+first term|fɜːrst tɜːrm|số hạng đầu|
+nth term|enθ tɜːrm|số hạng thứ n|
+explicit formula|ɪkˈsplɪsɪt ˈfɔːrmjələ|công thức số hạng tổng quát|
+recursive formula|rɪˈkɜːrsɪv ˈfɔːrmjələ|công thức truy hồi|
+arithmetic sequence|əˈrɪθmətɪk ˈsiːkwəns|cấp số cộng|
+geometric sequence|ˌdʒiːəˈmetrɪk ˈsiːkwəns|cấp số nhân|
+common difference|ˈkɑːmən ˈdɪfrəns|công sai|
+common ratio|ˈkɑːmən ˈreɪʃioʊ|công bội|
+sum of the first n terms|sʌm əv ðə fɜːrst en tɜːrmz|tổng của n số hạng đầu|
+compound interest|ˈkɑːmpaʊnd ˈɪntrəst|lãi kép|
+
+#Lớp 11|Chương 3. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm
+grouped data|ɡruːpt ˈdeɪtə|mẫu số liệu ghép nhóm|
+class interval|klæs ˈɪntərvəl|nhóm số liệu|
+class width|klæs wɪdθ|độ dài nhóm|
+class midpoint|klæs ˈmɪdpɔɪnt|giá trị đại diện của nhóm|
+grouped frequency table|ɡruːpt ˈfriːkwənsi ˈteɪbəl|bảng tần số ghép nhóm|
+cumulative frequency|ˈkjuːmjələtɪv ˈfriːkwənsi|tần số tích lũy|
+modal class|ˈmoʊdəl klæs|nhóm chứa mốt|
+histogram|ˈhɪstəɡræm|biểu đồ tần số dạng cột (histogram)|
+measure of central tendency|ˈmeʒər əv ˈsentrəl ˈtendənsi|số đặc trưng đo xu thế trung tâm|
+mean|miːn|số trung bình|
+median|ˈmiːdiən|trung vị|
+mode|moʊd|mốt|
+first quartile|fɜːrst ˈkwɔːrtaɪl|tứ phân vị thứ nhất|
+third quartile|θɜːrd ˈkwɔːrtaɪl|tứ phân vị thứ ba|
+
+#Lớp 11|Chương 4. Quan hệ song song trong không gian
+solid geometry|ˈsɑːlɪd dʒiˈɑːmətri|hình học không gian|
+plane|pleɪn|mặt phẳng|
+determine a plane|dɪˈtɜːrmɪn ə pleɪn|xác định một mặt phẳng|
+coplanar|koʊˈpleɪnər|đồng phẳng|
+skew lines|skjuː laɪnz|hai đường thẳng chéo nhau|
+parallel lines|ˈpærəlel laɪnz|hai đường thẳng song song|
+line of intersection|laɪn əv ˌɪntərˈsekʃən|giao tuyến|
+line parallel to a plane|laɪn ˈpærəlel tuː ə pleɪn|đường thẳng song song với mặt phẳng|
+parallel planes|ˈpærəlel pleɪnz|hai mặt phẳng song song|
+pyramid|ˈpɪrəmɪd|hình chóp|
+apex|ˈeɪpeks|đỉnh của hình chóp|
+base|beɪs|mặt đáy|
+lateral face|ˈlætərəl feɪs|mặt bên|
+lateral edge|ˈlætərəl edʒ|cạnh bên|
+tetrahedron|ˌtetrəˈhiːdrən|hình tứ diện|
+prism|ˈprɪzəm|hình lăng trụ|
+parallelepiped|ˌpærəˌleləˈpaɪpɪd|hình hộp|
+frustum|ˈfrʌstəm|hình chóp cụt|
+cross-section|ˈkrɔːs ˌsekʃən|thiết diện (mặt cắt)|
+parallel projection|ˈpærəlel prəˈdʒekʃən|phép chiếu song song|
+
+#Lớp 11|Chương 5. Giới hạn. Hàm số liên tục
+limit of a sequence|ˈlɪmɪt əv ə ˈsiːkwəns|giới hạn của dãy số|
+finite limit|ˈfaɪnaɪt ˈlɪmɪt|giới hạn hữu hạn|
+infinite limit|ˈɪnfɪnɪt ˈlɪmɪt|giới hạn vô cực|
+limit of a function|ˈlɪmɪt əv ə ˈfʌŋkʃən|giới hạn của hàm số|
+one-sided limit|wʌn ˈsaɪdɪd ˈlɪmɪt|giới hạn một bên|
+left-hand limit|left hænd ˈlɪmɪt|giới hạn bên trái|
+right-hand limit|raɪt hænd ˈlɪmɪt|giới hạn bên phải|
+approaches|əˈproʊtʃɪz|dần tới|as x approaches 2
+infinity|ɪnˈfɪnəti|vô cực|
+positive infinity|ˈpɑːzətɪv ɪnˈfɪnəti|dương vô cực|
+negative infinity|ˈneɡətɪv ɪnˈfɪnəti|âm vô cực|
+indeterminate form|ˌɪndɪˈtɜːrmɪnət fɔːrm|dạng vô định|
+infinite geometric series|ˈɪnfɪnɪt ˌdʒiːəˈmetrɪk ˈsɪriːz|cấp số nhân lùi vô hạn|
+recurring decimal|rɪˈkɜːrɪŋ ˈdesɪməl|số thập phân vô hạn tuần hoàn|
+continuous at a point|kənˈtɪnjuəs ət ə pɔɪnt|liên tục tại một điểm|
+continuous on an interval|kənˈtɪnjuəs ɑːn ən ˈɪntərvəl|liên tục trên một khoảng|
+discontinuous|ˌdɪskənˈtɪnjuəs|gián đoạn|
+
+#Lớp 11|Chương 6. Hàm số mũ và hàm số lôgarit
+power with rational exponent|ˈpaʊər wɪð ˈræʃənəl ɪkˈspoʊnənt|lũy thừa với số mũ hữu tỉ|
+power with real exponent|ˈpaʊər wɪð ˈriːəl ɪkˈspoʊnənt|lũy thừa với số mũ thực|
+base|beɪs|cơ số|
+nth root|enθ ruːt|căn bậc n|
+logarithm|ˈlɔːɡərɪðəm|lôgarit|
+natural logarithm|ˈnætʃərəl ˈlɔːɡərɪðəm|lôgarit tự nhiên (ln)|
+common logarithm|ˈkɑːmən ˈlɔːɡərɪðəm|lôgarit thập phân (log)|
+change of base formula|tʃeɪndʒ əv beɪs ˈfɔːrmjələ|công thức đổi cơ số|
+Euler's number|ˈɔɪlərz ˈnʌmbər|số e|
+exponential function|ˌekspəˈnenʃəl ˈfʌŋkʃən|hàm số mũ|
+logarithmic function|ˌlɔːɡəˈrɪðmɪk ˈfʌŋkʃən|hàm số lôgarit|
+exponential equation|ˌekspəˈnenʃəl ɪˈkweɪʒən|phương trình mũ|
+logarithmic equation|ˌlɔːɡəˈrɪðmɪk ɪˈkweɪʒən|phương trình lôgarit|
+exponential inequality|ˌekspəˈnenʃəl ˌɪnɪˈkwɑːləti|bất phương trình mũ|
+logarithmic inequality|ˌlɔːɡəˈrɪðmɪk ˌɪnɪˈkwɑːləti|bất phương trình lôgarit|
+exponential growth|ˌekspəˈnenʃəl ɡroʊθ|tăng trưởng mũ|
+half-life|ˈhæf laɪf|chu kỳ bán rã|
+
+#Lớp 11|Chương 7. Quan hệ vuông góc trong không gian
+angle between two lines|ˈæŋɡəl bɪˈtwiːn tuː laɪnz|góc giữa hai đường thẳng|
+perpendicular lines|ˌpɜːrpənˈdɪkjələr laɪnz|hai đường thẳng vuông góc|
+line perpendicular to a plane|laɪn ˌpɜːrpənˈdɪkjələr tuː ə pleɪn|đường thẳng vuông góc với mặt phẳng|
+perpendicular planes|ˌpɜːrpənˈdɪkjələr pleɪnz|hai mặt phẳng vuông góc|
+orthogonal projection|ɔːrˈθɑːɡənəl prəˈdʒekʃən|phép chiếu vuông góc|
+three perpendiculars theorem|θriː ˌpɜːrpənˈdɪkjələrz ˈθɪərəm|định lý ba đường vuông góc|
+angle between a line and a plane|ˈæŋɡəl bɪˈtwiːn ə laɪn ənd ə pleɪn|góc giữa đường thẳng và mặt phẳng|
+dihedral angle|daɪˈhiːdrəl ˈæŋɡəl|góc nhị diện|
+plane angle of a dihedral angle|pleɪn ˈæŋɡəl əv ə daɪˈhiːdrəl ˈæŋɡəl|góc phẳng nhị diện|
+distance from a point to a plane|ˈdɪstəns frəm ə pɔɪnt tuː ə pleɪn|khoảng cách từ một điểm đến một mặt phẳng|
+distance between two skew lines|ˈdɪstəns bɪˈtwiːn tuː skjuː laɪnz|khoảng cách giữa hai đường thẳng chéo nhau|
+common perpendicular|ˈkɑːmən ˌpɜːrpənˈdɪkjələr|đường vuông góc chung|
+right prism|raɪt ˈprɪzəm|hình lăng trụ đứng|
+regular pyramid|ˈreɡjələr ˈpɪrəmɪd|hình chóp đều|
+cuboid|ˈkjuːbɔɪd|hình hộp chữ nhật|
+cube|kjuːb|hình lập phương|
+height of a pyramid|haɪt əv ə ˈpɪrəmɪd|chiều cao của hình chóp|
+volume|ˈvɑːljuːm|thể tích|
+
+#Lớp 11|Chương 8. Các quy tắc tính xác suất
+union of two events|ˈjuːnjən əv tuː ɪˈvents|biến cố hợp|
+intersection of two events|ˌɪntərˈsekʃən əv tuː ɪˈvents|biến cố giao|
+mutually exclusive events|ˈmjuːtʃuəli ɪkˈskluːsɪv ɪˈvents|hai biến cố xung khắc|
+independent events|ˌɪndɪˈpendənt ɪˈvents|hai biến cố độc lập|
+addition rule|əˈdɪʃən ruːl|công thức cộng xác suất|
+multiplication rule|ˌmʌltɪplɪˈkeɪʃən ruːl|công thức nhân xác suất|
+with replacement|wɪð rɪˈpleɪsmənt|có hoàn lại|
+without replacement|wɪˈðaʊt rɪˈpleɪsmənt|không hoàn lại|
+
+#Lớp 11|Chương 9. Đạo hàm
+derivative|dɪˈrɪvətɪv|đạo hàm|
+increment|ˈɪŋkrəmənt|số gia|
+average rate of change|ˈævərɪdʒ reɪt əv tʃeɪndʒ|tốc độ thay đổi trung bình|
+instantaneous rate of change|ˌɪnstənˈteɪniəs reɪt əv tʃeɪndʒ|tốc độ thay đổi tức thời|
+differentiate|ˌdɪfəˈrenʃieɪt|tính đạo hàm|
+differentiable|ˌdɪfəˈrenʃəbəl|có đạo hàm (khả vi)|
+slope of the tangent line|sloʊp əv ðə ˈtændʒənt laɪn|hệ số góc của tiếp tuyến|
+equation of the tangent line|ɪˈkweɪʒən əv ðə ˈtændʒənt laɪn|phương trình tiếp tuyến|
+point of tangency|pɔɪnt əv ˈtændʒənsi|tiếp điểm|
+differentiation rules|ˌdɪfəˌrenʃiˈeɪʃən ruːlz|các quy tắc tính đạo hàm|
+product rule|ˈprɑːdʌkt ruːl|đạo hàm của một tích|
+quotient rule|ˈkwoʊʃənt ruːl|đạo hàm của một thương|
+composite function|kəmˈpɑːzɪt ˈfʌŋkʃən|hàm số hợp|
+chain rule|tʃeɪn ruːl|đạo hàm của hàm số hợp (quy tắc dây chuyền)|
+second derivative|ˈsekənd dɪˈrɪvətɪv|đạo hàm cấp hai|
+instantaneous velocity|ˌɪnstənˈteɪniəs vəˈlɑːsəti|vận tốc tức thời|
+acceleration|əkˌseləˈreɪʃən|gia tốc|
+
+#Lớp 12|Chương 1. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số
+monotonicity|ˌmɑːnətəˈnɪsəti|tính đơn điệu|
+interval of increase|ˈɪntərvəl əv ˈɪnkriːs|khoảng đồng biến|
+interval of decrease|ˈɪntərvəl əv ˈdiːkriːs|khoảng nghịch biến|
+critical point|ˈkrɪtɪkəl pɔɪnt|điểm tới hạn|
+local maximum|ˈloʊkəl ˈmæksɪməm|cực đại|
+local minimum|ˈloʊkəl ˈmɪnɪməm|cực tiểu|
+extreme point|ɪkˈstriːm pɔɪnt|điểm cực trị|
+absolute maximum|ˈæbsəluːt ˈmæksɪməm|giá trị lớn nhất (của hàm số)|
+absolute minimum|ˈæbsəluːt ˈmɪnɪməm|giá trị nhỏ nhất (của hàm số)|
+variation table|ˌveriˈeɪʃən ˈteɪbəl|bảng biến thiên|
+asymptote|ˈæsɪmptoʊt|đường tiệm cận|
+vertical asymptote|ˈvɜːrtɪkəl ˈæsɪmptoʊt|tiệm cận đứng|
+horizontal asymptote|ˌhɔːrɪˈzɑːntəl ˈæsɪmptoʊt|tiệm cận ngang|
+oblique asymptote|əˈbliːk ˈæsɪmptoʊt|tiệm cận xiên|
+curve sketching|kɜːrv ˈsketʃɪŋ|khảo sát và vẽ đồ thị|
+point of inflection|pɔɪnt əv ɪnˈflekʃən|điểm uốn|
+center of symmetry|ˈsentər əv ˈsɪmətri|tâm đối xứng|
+rational function|ˈræʃənəl ˈfʌŋkʃən|hàm phân thức|
+optimization problem|ˌɑːptɪmaɪˈzeɪʃən ˈprɑːbləm|bài toán tối ưu|
+marginal cost|ˈmɑːrdʒɪnəl kɔːst|chi phí biên|
+
+#Lớp 12|Chương 2. Vectơ và hệ trục tọa độ trong không gian
+vector in space|ˈvektər ɪn speɪs|vectơ trong không gian|
+three-dimensional coordinate system|θriː dɪˈmenʃənəl koʊˈɔːrdɪnət ˈsɪstəm|hệ trục tọa độ Oxyz|
+x-axis, y-axis, z-axis|ˈeks ˌæksɪs, ˈwaɪ ˌæksɪs, ˈziː ˌæksɪs|trục Ox, trục Oy, trục Oz|
+coordinate planes|koʊˈɔːrdɪnət pleɪnz|các mặt phẳng tọa độ|
+z-coordinate|ˈziː koʊˌɔːrdɪnət|cao độ|
+component|kəmˈpoʊnənt|thành phần tọa độ|
+coplanar vectors|koʊˈpleɪnər ˈvektərz|các vectơ đồng phẳng|
+dot product|dɑːt ˈprɑːdʌkt|tích vô hướng|
+cross product|krɔːs ˈprɑːdʌkt|tích có hướng|
+magnitude of a vector|ˈmæɡnɪtuːd əv ə ˈvektər|độ dài vectơ|
+midpoint formula|ˈmɪdpɔɪnt ˈfɔːrmjələ|công thức tọa độ trung điểm|
+centroid|ˈsentrɔɪd|trọng tâm|
+
+#Lớp 12|Chương 3. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm
+measure of dispersion|ˈmeʒər əv dɪˈspɜːrʒən|số đặc trưng đo mức độ phân tán|
+spread|spred|độ phân tán|
+range|reɪndʒ|khoảng biến thiên|
+interquartile range|ˌɪntərˈkwɔːrtaɪl reɪndʒ|khoảng tứ phân vị|
+variance|ˈveriəns|phương sai|
+standard deviation|ˈstændərd ˌdiːviˈeɪʃən|độ lệch chuẩn|
+risk|rɪsk|độ rủi ro|
+grouped data|ɡruːpt ˈdeɪtə|mẫu số liệu ghép nhóm|
+
+#Lớp 12|Chương 4. Nguyên hàm và tích phân
+antiderivative|ˌæntidɪˈrɪvətɪv|nguyên hàm|
+indefinite integral|ɪnˈdefɪnət ˈɪntɪɡrəl|họ nguyên hàm (tích phân bất định)|
+constant of integration|ˈkɑːnstənt əv ˌɪntɪˈɡreɪʃən|hằng số C|
+integrand|ˈɪntɪɡrænd|hàm số dưới dấu tích phân|
+definite integral|ˈdefɪnət ˈɪntɪɡrəl|tích phân|
+lower limit of integration|ˈloʊər ˈlɪmɪt əv ˌɪntɪˈɡreɪʃən|cận dưới|
+upper limit of integration|ˈʌpər ˈlɪmɪt əv ˌɪntɪˈɡreɪʃən|cận trên|
+Newton–Leibniz formula|ˈnuːtən ˈlaɪbnɪts ˈfɔːrmjələ|công thức Newton–Leibniz|
+integrate|ˈɪntɪɡreɪt|lấy nguyên hàm, tính tích phân|
+area between two curves|ˈeriə bɪˈtwiːn tuː kɜːrvz|diện tích hình phẳng giới hạn bởi hai đồ thị|
+area under a curve|ˈeriə ˈʌndər ə kɜːrv|diện tích hình phẳng dưới đồ thị|
+solid of revolution|ˈsɑːlɪd əv ˌrevəˈluːʃən|khối tròn xoay|
+volume of a solid|ˈvɑːljuːm əv ə ˈsɑːlɪd|thể tích vật thể|
+cross-sectional area|ˌkrɔːs ˈsekʃənəl ˈeriə|diện tích mặt cắt (thiết diện)|
+displacement|dɪsˈpleɪsmənt|độ dịch chuyển|
+
+#Lớp 12|Chương 5. Phương pháp tọa độ trong không gian
+equation of a plane|ɪˈkweɪʒən əv ə pleɪn|phương trình mặt phẳng|
+normal vector|ˈnɔːrməl ˈvektər|vectơ pháp tuyến|
+pair of direction vectors|per əv dəˈrekʃən ˈvektərz|cặp vectơ chỉ phương (của mặt phẳng)|
+intercept form|ˈɪntərsept fɔːrm|phương trình mặt phẳng theo đoạn chắn|
+direction vector|dəˈrekʃən ˈvektər|vectơ chỉ phương|
+parametric equations of a line|ˌpærəˈmetrɪk ɪˈkweɪʒənz əv ə laɪn|phương trình tham số của đường thẳng|
+symmetric equations of a line|sɪˈmetrɪk ɪˈkweɪʒənz əv ə laɪn|phương trình chính tắc của đường thẳng|
+lies in|laɪz ɪn|nằm trong|The line lies in the plane.
+angle between two planes|ˈæŋɡəl bɪˈtwiːn tuː pleɪnz|góc giữa hai mặt phẳng|
+angle between a line and a plane|ˈæŋɡəl bɪˈtwiːn ə laɪn ənd ə pleɪn|góc giữa đường thẳng và mặt phẳng|
+distance from a point to a plane|ˈdɪstəns frəm ə pɔɪnt tuː ə pleɪn|khoảng cách từ một điểm đến một mặt phẳng|
+sphere|sfɪr|mặt cầu|
+equation of a sphere|ɪˈkweɪʒən əv ə sfɪr|phương trình mặt cầu|
+
+#Lớp 12|Chương 6. Xác suất có điều kiện
+conditional probability|kənˈdɪʃənəl ˌprɑːbəˈbɪləti|xác suất có điều kiện|
+given that|ˈɡɪvən ðæt|biết rằng, với điều kiện|the probability of A given that B has occurred
+law of total probability|lɔː əv ˈtoʊtəl ˌprɑːbəˈbɪləti|công thức xác suất toàn phần|
+Bayes' formula|beɪz ˈfɔːrmjələ|công thức Bayes|
+prior probability|ˈpraɪər ˌprɑːbəˈbɪləti|xác suất tiên nghiệm|
+posterior probability|pɑːˈstɪriər ˌprɑːbəˈbɪləti|xác suất hậu nghiệm|
+tree diagram|triː ˈdaɪəɡræm|sơ đồ hình cây|
+false positive|fɔːls ˈpɑːzətɪv|dương tính giả|
+`;
+
+/* ====== Parse ====== */
+const TOPICS = [], TG = [], GROUPS = [], W = [];
+const OLY = 'Olympic VMO – IMO';
+RAW.trim().split('\n').forEach(l => {
+  l = l.trim(); if (!l) return;
+  if (l[0] === '#') {
+    const h = l.slice(1).split('|'), g = h.length > 1 ? h[0].trim() : OLY;
+    if (!GROUPS.includes(g)) GROUPS.push(g);
+    TOPICS.push(h[h.length - 1].trim()); TG.push(GROUPS.indexOf(g)); return;
+  }
+  const [en, ipa, vi, ex] = l.split('|');
+  W.push({ id: W.length, en: en.trim(), ipa: (ipa||'').trim(), vi: (vi||'').trim(), ex: (ex||'').trim(), t: TOPICS.length - 1 });
+});
+
+// tên chủ đề đầy đủ (kèm khối) và lọc theo phạm vi: '-1' tất cả, 'g:N' một khối, 'N' một chủ đề
+const tname = t => TG[t] === 0 ? TOPICS[t] : GROUPS[TG[t]] + ' · ' + TOPICS[t];
+let PACKS = [];
+const inScope = (v, w) => v === '-1' || (v.startsWith('p:') ? (PACKS[+v.slice(2)] || []).includes(w) : v.startsWith('g:') ? TG[w.t] === +v.slice(2) : w.t === +v);
+const multiScope = v => v === '-1' || v.startsWith('g:');
+function uniqEn(list) { const seen = new Set(); return list.filter(w => { const k = w.en.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); }
+
+/* ====== Lưu trữ ====== */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('tvtoan_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('tvtoan_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const learned = new Set(store.get('learned', []));
+function setLearned(w, on) { on ? learned.add(w.en) : learned.delete(w.en); store.set('learned', [...learned]); updateProgress(); }
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function updateProgress() {
+  const n = W.filter(w => learned.has(w.en)).length;
+  $('#pbar').style.width = (100 * n / W.length) + '%';
+  $('#pstat').textContent = `Đã thuộc ${n} / ${W.length} từ · ${GROUPS.length} phần · ${TOPICS.length} chủ đề`;
+}
+
+/* ====== Giọng đọc ====== */
+const synth = window.speechSynthesis;
+let voices = [];
+const settings = Object.assign({ rate: 0.9, vEn: '', vVi: '' }, store.get('settings', {}));
+function loadVoices() {
+  if (!synth) return;
+  voices = synth.getVoices();
+  const en = voices.filter(v => /^en/i.test(v.lang));
+  const vi = voices.filter(v => /^vi/i.test(v.lang));
+  const pref = ['Google US English', 'Samantha', 'Microsoft Aria', 'Microsoft Jenny', 'Alex', 'Google UK English'];
+  en.sort((a, b) => {
+    const s = v => { const i = pref.findIndex(p => v.name.includes(p)); return (i < 0 ? 50 : i) + (/en[-_]US/i.test(v.lang) ? 0 : 10); };
+    return s(a) - s(b);
+  });
+  $('#vEn').innerHTML = en.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${v.lang})</option>`).join('') || '<option value="">(Không có giọng tiếng Anh)</option>';
+  $('#vVi').innerHTML = vi.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${v.lang})</option>`).join('') || '<option value="">(Máy chưa có giọng tiếng Việt)</option>';
+  if (settings.vEn && en.some(v => v.name === settings.vEn)) $('#vEn').value = settings.vEn;
+  if (settings.vVi && vi.some(v => v.name === settings.vVi)) $('#vVi').value = settings.vVi;
+  let note = `Tìm thấy ${en.length} giọng tiếng Anh, ${vi.length} giọng tiếng Việt trên thiết bị này.`;
+  if (!vi.length) note += ' Không có giọng tiếng Việt nên nghĩa chỉ hiện trên màn hình. Để có giọng Việt: Android vào Cài đặt → Chuyển văn bản thành giọng nói → tải gói Tiếng Việt; iPhone vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt; Windows vào Settings → Time & language → Speech → thêm Vietnamese.';
+  $('#vNote').textContent = note;
+  $('#vNote').classList.toggle('warn', !vi.length);
+}
+function voiceFor(lang) {
+  const id = lang === 'vi' ? '#vVi' : '#vEn';
+  const name = $(id).value;
+  return voices.find(v => v.name === name) || voices.find(v => v.lang.toLowerCase().startsWith(lang));
+}
+const hasVi = () => !!voiceFor('vi');
+function sayable(s) { return s.replace(/\s*\/\s*/g, ', ').replace(/[()]/g, ', ').replace(/ⁿ/g, ' to the n').replace(/²/g, ' squared').replace(/−/g, ' minus ').replace(/≥/g, ' greater than or equal to ').replace(/…/g, ''); }
+function sayableVi(s) { return s.replace(/\(.*?\)/g, '').replace(/[⌊⌋⌈⌉{}]/g, ''); }
+function speak(text, lang = 'en', rateMul = 1) {
+  return new Promise(res => {
+    if (!synth || !text) return res();
+    const u = new SpeechSynthesisUtterance(lang === 'vi' ? sayableVi(text) : sayable(text));
+    const v = voiceFor(lang);
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : (lang === 'vi' ? 'vi-VN' : 'en-US');
+    u.rate = settings.rate * rateMul;
+    let done = false; const fin = () => { if (!done) { done = true; clearTimeout(t); res(); } };
+    const t = setTimeout(fin, 2500 + text.length * 160 / u.rate);
+    u.onend = fin; u.onerror = fin;
+    synth.speak(u);
+  });
+}
+function speakNow(text, lang, rateMul) { if (synth) synth.cancel(); return speak(text, lang, rateMul); }
+if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; setTimeout(loadVoices, 600); }
+$('#rate').value = settings.rate; $('#rateV').textContent = settings.rate;
+$('#rate').oninput = e => { settings.rate = +e.target.value; $('#rateV').textContent = settings.rate; store.set('settings', settings); };
+$('#vEn').onchange = e => { settings.vEn = e.target.value; store.set('settings', settings); };
+$('#vVi').onchange = e => { settings.vVi = e.target.value; store.set('settings', settings); };
+$('#vTest').onclick = async () => { await speakNow('Prove that the three lines are concurrent.', 'en'); if (hasVi()) await speak('Chứng minh ba đường thẳng đồng quy.', 'vi'); };
+
+/* ====== Tabs ====== */
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 'tab-' + b.dataset.tab));
+  document.body.classList.toggle('wide', b.dataset.tab === 'listen');
+  window.scrollTo(0, 0);
+});
+function fillTopicSel(sel) {
+  let h = `<option value="-1">Tất cả (${W.length} từ)</option>`;
+  GROUPS.forEach((g, gi) => {
+    h += `<optgroup label="${esc(g)}"><option value="g:${gi}">▸ Toàn bộ ${esc(g)} (${W.filter(w => TG[w.t] === gi).length} từ)</option>`;
+    TOPICS.forEach((t, i) => { if (TG[i] === gi) h += `<option value="${i}">${esc(t)} (${W.filter(w => w.t === i).length})</option>`; });
+    h += '</optgroup>';
+  });
+  sel.innerHTML = h;
+}
+['#fTopic', '#qTopic', '#lTopic'].forEach(s => fillTopicSel($(s)));
+
+/* ====== TỪ VỰNG ====== */
+let curTopic = -1, curGroup = -1;
+function renderChips() {
+  $('#gchips').innerHTML = `<button class="chip${curGroup === -1 ? ' on' : ''}" data-g="-1">Tất cả</button>` +
+    GROUPS.map((g, i) => `<button class="chip${curGroup === i ? ' on' : ''}" data-g="${i}">${esc(g)}</button>`).join('');
+  $('#chips').innerHTML = curGroup === -1 ? '' : `<button class="chip${curTopic === -1 ? ' on' : ''}" data-t="-1">Cả ${esc(GROUPS[curGroup])}</button>` +
+    TOPICS.map((t, i) => TG[i] === curGroup ? `<button class="chip${curTopic === i ? ' on' : ''}" data-t="${i}">${esc(t)}</button>` : '').join('');
+  $('#chips').style.display = curGroup === -1 ? 'none' : '';
+}
+$('#gchips').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; curGroup = +c.dataset.g; curTopic = -1; renderChips(); renderVocab(); };
+$('#chips').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; curTopic = +c.dataset.t; renderChips(); renderVocab(); };
+renderChips();
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+function wordRow(w) {
+  const on = learned.has(w.en);
+  return `<div class="word${on ? ' learned' : ''}" data-id="${w.id}">
+    <button class="icon" data-act="say" title="Phát âm">🔊</button>
+    <div class="main"><span class="en">${esc(w.en)}</span><span class="ipa">/${esc(w.ipa)}/</span>
+      <div class="vi">${esc(w.vi)}</div>${w.ex ? `<div class="ex">${esc(w.ex)}</div>` : ''}</div>
+    <button class="icon" data-act="slow" title="Đọc chậm">🐢</button>
+    <button class="icon${on ? ' on' : ''}" data-act="learn" title="Đánh dấu đã thuộc">✓</button></div>`;
+}
+function renderVocab() {
+  const q = norm($('#search').value.trim()), hide = $('#hideLearned').checked;
+  let html = '', total = 0;
+  TOPICS.forEach((t, ti) => {
+    if ((curTopic !== -1 && curTopic !== ti) || (curGroup !== -1 && TG[ti] !== curGroup)) return;
+    const ws = W.filter(w => w.t === ti && (!hide || !learned.has(w.en)) && (!q || norm(w.en).includes(q) || norm(w.vi).includes(q)));
+    if (!ws.length) return;
+    total += ws.length;
+    const done = W.filter(w => w.t === ti && learned.has(w.en)).length, all = W.filter(w => w.t === ti).length;
+    html += `<div class="topic-h"><span>${esc(tname(ti))}</span><small>${done}/${all} đã thuộc</small></div><div class="card list">${ws.map(wordRow).join('')}</div>`;
+  });
+  $('#vocab').innerHTML = html || '<div class="empty">Không có từ nào phù hợp.</div>';
+  $('#count').textContent = total + ' từ';
+}
+$('#vocab').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const w = W[+b.closest('.word').dataset.id];
+  if (b.dataset.act === 'say') speakNow(w.en, 'en');
+  if (b.dataset.act === 'slow') speakNow(w.en, 'en', 0.6);
+  if (b.dataset.act === 'learn') { setLearned(w, !learned.has(w.en)); renderVocab(); }
+};
+$('#search').oninput = renderVocab; $('#hideLearned').onchange = renderVocab;
+
+/* ====== FLASHCARD ====== */
+let deck = [], fi = 0;
+$('#fStart').onclick = () => {
+  const v = $('#fTopic').value;
+  deck = W.filter(w => inScope(v, w) && (!$('#fOnlyNew').checked || !learned.has(w.en)));
+  if (multiScope(v)) deck = uniqEn(deck);
+  if ($('#fShuffle').checked) deck = shuffle(deck);
+  fi = 0; renderCard();
+};
+function renderCard() {
+  const area = $('#fArea');
+  if (!deck.length) { area.innerHTML = '<div class="card empty">Không còn từ nào trong bộ này. Bạn có thể bỏ chọn "Chỉ từ chưa thuộc".</div>'; $('#fInfo').textContent = ''; return; }
+  if (fi >= deck.length) {
+    const left = deck.filter(w => !learned.has(w.en)).length;
+    area.innerHTML = `<div class="card empty"><div class="score">🎉</div>Hết bộ thẻ! Còn <b>${left}</b> từ chưa thuộc.<div class="row" style="justify-content:center;margin-top:12px"><button class="btn primary" onclick="deck=shuffle(deck.filter(w=>!learned.has(w.en)));fi=0;renderCard()">Ôn lại các từ chưa thuộc</button></div></div>`;
+    $('#fInfo').textContent = ''; return;
+  }
+  const w = deck[fi], enFront = $('#fDir').value === 'en';
+  const enFace = `<div class="big">${esc(w.en)}</div><div class="sub">/${esc(w.ipa)}/</div>`;
+  const viFace = `<div class="big" style="font-size:1.45rem">${esc(w.vi)}</div>${w.ex && !enFront ? '' : ''}`;
+  const backExtra = w.ex ? `<div class="sub" style="font-style:italic">${esc(w.ex)}</div>` : '';
+  area.innerHTML = `
+    <div class="flash" id="flash"><div class="inner">
+      <div class="face front"><span class="tag">${esc(tname(w.t))}</span>${enFront ? enFace : viFace}<div class="sub" style="margin-top:18px;font-size:.8rem">Chạm để lật thẻ</div></div>
+      <div class="face back"><span class="tag">${esc(tname(w.t))}</span>${enFront ? viFace + `<div class="sub">${esc(w.en)} /${esc(w.ipa)}/</div>` : enFace + `<div class="sub">${esc(w.vi)}</div>`}${backExtra}</div>
+    </div></div>
+    <div class="row" style="justify-content:center">
+      <button class="icon" id="fSay" title="Phát âm">🔊</button>
+      <button class="btn bad" id="fNo">✗ Chưa thuộc</button>
+      <button class="btn ok" id="fYes">✓ Đã thuộc</button>
+      <button class="icon" id="fBack" title="Thẻ trước">↩</button>
+    </div>
+    <p class="hint">${fi + 1} / ${deck.length}</p>`;
+  $('#fInfo').textContent = `${deck.length} thẻ`;
+  const flash = $('#flash');
+  flash.onclick = () => { flash.classList.toggle('flipped'); if (flash.classList.contains('flipped') && $('#fAuto').checked && !enFront) speakNow(w.en, 'en'); };
+  if (enFront && $('#fAuto').checked) speakNow(w.en, 'en');
+  $('#fSay').onclick = () => speakNow(w.en, 'en');
+  $('#fNo').onclick = () => { setLearned(w, false); fi++; renderCard(); };
+  $('#fYes').onclick = () => { setLearned(w, true); fi++; renderCard(); };
+  $('#fBack').onclick = () => { if (fi > 0) { fi--; renderCard(); } };
+}
+
+/* ====== ÔN TẬP ====== */
+let qs = [], qi = 0, qScore = 0, qWrong = [];
+function makeQuiz(pool) {
+  const mode = $('#qMode').value, n = +$('#qCount').value;
+  return shuffle(pool).slice(0, n).map(w => {
+    const m = mode === 'mix' ? ['en', 'vi', 'ear'][Math.random() * 3 | 0] : mode;
+    let same = W.filter(x => x.t === w.t && x.id !== w.id && x.vi !== w.vi && x.en !== w.en);
+    if (same.length < 3) same = W.filter(x => x.id !== w.id && x.vi !== w.vi);
+    const opts = shuffle([w, ...shuffle(same).slice(0, 3)]);
+    return { w, m, opts };
+  });
+}
+$('#qStart').onclick = () => {
+  const v = $('#qTopic').value;
+  let pool = W.filter(w => inScope(v, w) && (!$('#qOnlyNew').checked || !learned.has(w.en)));
+  if (multiScope(v)) pool = uniqEn(pool);
+  if (pool.length < 2) { $('#qArea').innerHTML = '<div class="card empty">Không đủ từ để làm bài.</div>'; return; }
+  startQuiz(pool);
+};
+function startQuiz(pool) { qs = makeQuiz(pool); qi = 0; qScore = 0; qWrong = []; renderQ(); }
+function renderQ() {
+  const area = $('#qArea');
+  if (qi >= qs.length) {
+    const pct = Math.round(100 * qScore / qs.length);
+    area.innerHTML = `<div class="card"><div class="score">${qScore}/${qs.length}</div><p class="hint">${pct >= 90 ? 'Xuất sắc!' : pct >= 70 ? 'Tốt lắm, ôn thêm chút nữa.' : 'Cần ôn lại các từ dưới đây.'}</p>
+      ${qWrong.length ? `<b>Các từ làm sai:</b><div class="list" style="margin-top:6px">${qWrong.map(wordRow).join('')}</div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="qRetry">Làm lại các câu sai</button></div>` : ''}
+      <div class="row" style="margin-top:8px"><button class="btn" id="qAgain">Làm bài mới</button></div></div>`;
+    $('#qAgain').onclick = () => $('#qStart').click();
+    if ($('#qRetry')) $('#qRetry').onclick = () => startQuiz(qWrong.slice());
+    area.querySelectorAll('.word').forEach(r => r.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return; const w = W[+r.dataset.id];
+      if (b.dataset.act === 'learn') { setLearned(w, !learned.has(w.en)); b.classList.toggle('on'); } else speakNow(w.en, 'en', b.dataset.act === 'slow' ? 0.6 : 1);
+    });
+    return;
+  }
+  const { w, m, opts } = qs[qi];
+  const prompt = m === 'vi' ? esc(w.vi) : m === 'ear' ? '🔊' : esc(w.en);
+  const sub = m === 'en' ? '/' + esc(w.ipa) + '/' : m === 'ear' ? 'Nghe và chọn nghĩa đúng (chạm 🔊 để nghe lại)' : 'Chọn từ tiếng Anh đúng';
+  area.innerHTML = `<div class="card"><p class="hint">Câu ${qi + 1}/${qs.length} · Đúng ${qScore}</p>
+    <div class="q-prompt" id="qPrompt" style="${m === 'ear' ? 'cursor:pointer;font-size:2.4rem' : ''}">${prompt}</div><div class="q-sub">${sub}</div>
+    <div class="opts">${opts.map(o => `<button class="opt" data-id="${o.id}">${esc(m === 'vi' ? o.en : o.vi)}</button>`).join('')}</div>
+    <div id="qNextBox" style="margin-top:12px;display:none" class="row"><button class="btn primary" id="qNext">Câu tiếp →</button></div></div>`;
+  if (m === 'ear') { speakNow(w.en, 'en'); $('#qPrompt').onclick = () => speakNow(w.en, 'en'); }
+  area.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (area.querySelector('.opt.right')) return;
+    const ok = +b.dataset.id === w.id;
+    area.querySelectorAll('.opt').forEach(x => { if (+x.dataset.id === w.id) x.classList.add('right'); });
+    if (ok) qScore++; else { b.classList.add('wrong'); qWrong.push(w); }
+    if (m === 'ear') $('#qPrompt').innerHTML = esc(w.en);
+    speakNow(w.en, 'en');
+    $('#qNextBox').style.display = 'flex';
+    $('#qNext').onclick = () => { qi++; renderQ(); };
+  });
+}
+
+/* ====== NGHE LIÊN TỤC ====== */
+const L = { list: [], idx: store.get('lIdx', 0), playing: false, token: 0, wake: null, lastT: null };
+const lOpts = store.get('lOpts', {});
+['lVi2', 'lEx2', 'lShuffle', 'lLoop', 'lSkipLearned', 'lSpell', 'lAnn'].forEach(id => { if (id in lOpts) $('#' + id).checked = lOpts[id]; });
+if (lOpts.topic != null) $('#lTopic').value = lOpts.topic;
+if (!$('#lTopic').value) $('#lTopic').value = '-1';
+if (lOpts.repeat) $('#lRepeat').value = lOpts.repeat;
+if (lOpts.gap != null) $('#lGap').value = lOpts.gap;
+$('#lGapV').textContent = $('#lGap').value;
+function saveLOpts() {
+  const o = {}; ['lVi2', 'lEx2', 'lShuffle', 'lLoop', 'lSkipLearned', 'lSpell', 'lAnn'].forEach(id => o[id] = $('#' + id).checked);
+  o.topic = $('#lTopic').value; o.repeat = $('#lRepeat').value; o.gap = $('#lGap').value; store.set('lOpts', o);
+}
+function buildList(keepPos) {
+  const v = $('#lTopic').value;
+  let l = W.filter(w => inScope(v, w) && (!$('#lSkipLearned').checked || !learned.has(w.en)));
+  if (multiScope(v)) l = uniqEn(l);
+  // luôn giữ thứ tự theo chủ đề; nếu xáo trộn thì chỉ xáo trong từng chủ đề
+  if ($('#lShuffle').checked) l = TOPICS.map((_, ti) => shuffle(l.filter(w => w.t === ti))).flat();
+  L.list = l;
+  if (!keepPos) L.idx = 0;
+  if (L.idx >= l.length) L.idx = 0;
+  $('#lSeek').max = Math.max(0, l.length - 1);
+  renderPL(); showL();
+}
+// cây thư mục: khối → chủ đề; các từ của chủ đề đang chọn hiện ở khung bên phải
+let selT = null;
+function topicRanges() {
+  const r = []; let i = 0;
+  while (i < L.list.length) { const t = L.list[i].t, st = i; while (i < L.list.length && L.list[i].t === t) i++; r.push({ t, st, n: i - st }); }
+  return r;
+}
+function renderPL() {
+  const R = topicRanges(); let html = '';
+  GROUPS.forEach((g, gi) => {
+    const rs = R.filter(x => TG[x.t] === gi); if (!rs.length) return;
+    html += `<details data-g="${gi}"><summary>${esc(g)} <small>${rs.reduce((a, x) => a + x.n, 0)} từ</small></summary>` +
+      rs.map(x => `<div class="tnode" data-t="${x.t}" data-start="${x.st}"><span class="nm">${esc(TOPICS[x.t])} <small>· ${x.n}</small></span><button class="btn" data-play="${x.st}" title="Nghe chủ đề này">▶</button></div>`).join('') + '</details>';
+  });
+  $('#pl').innerHTML = html || '<div class="empty">Không có từ nào.</div>';
+  if (selT === null || !R.some(x => x.t === selT)) selT = L.list[L.idx] ? L.list[L.idx].t : (R[0] && R[0].t);
+  renderWords();
+}
+function renderWords() {
+  const R = topicRanges().find(x => x.t === selT);
+  $('#pl').querySelectorAll('.tnode').forEach(n => n.classList.toggle('sel', +n.dataset.t === selT));
+  const node = $('#pl').querySelector(`.tnode[data-t="${selT}"]`);
+  if (node) { const d = node.closest('details'); if (!d.open) d.open = true; }
+  if (!R) { $('#wl').innerHTML = ''; $('#wlTitle').textContent = 'Các từ trong chủ đề'; return; }
+  $('#wlTitle').textContent = `${tname(selT)} · ${R.n} từ`;
+  let h = '';
+  for (let i = R.st; i < R.st + R.n; i++) {
+    const w = L.list[i];
+    h += `<div class="it${learned.has(w.en) ? ' done' : ''}${i === L.idx ? ' cur' : ''}" data-i="${i}"><span class="n">${i + 1}</span><span><b>${esc(w.en)}</b> <span class="v">— ${esc(w.vi)}</span></span></div>`;
+  }
+  $('#wl').innerHTML = h; $('#wl').scrollTop = 0;
+}
+function highlightPL(scroll) {
+  const w = L.list[L.idx]; if (!w) return;
+  $('#pl').querySelectorAll('.tnode').forEach(n => n.classList.toggle('playing', +n.dataset.t === w.t));
+  if (w.t !== L.hlT) { L.hlT = w.t; if (w.t !== selT) { selT = w.t; renderWords(); } }
+  const wl = $('#wl');
+  wl.querySelectorAll('.it.cur').forEach(e => e.classList.remove('cur'));
+  const el = wl.querySelector(`.it[data-i="${L.idx}"]`);
+  if (!el) return;
+  el.classList.add('cur');
+  if (scroll) wl.scrollTo({ top: el.offsetTop, behavior: 'smooth' }); // từ đang đọc ở dòng đầu, 4 từ sắp tới bên dưới
+}
+$('#pl').onclick = e => {
+  const b = e.target.closest('[data-play]');
+  if (b) { e.preventDefault(); e.stopPropagation(); L.lastT = null; jumpL(+b.dataset.play); if (!L.playing) playL(); return; }
+  const n = e.target.closest('.tnode');
+  if (n) { selT = +n.dataset.t; renderWords(); }
+};
+$('#wl').onclick = e => {
+  const it = e.target.closest('.it');
+  if (it) { jumpL(+it.dataset.i); if (!L.playing) playL(); }
+};
+$('#wlPlay').onclick = () => { const R = topicRanges().find(x => x.t === selT); if (R) { L.lastT = null; jumpL(R.st); if (!L.playing) playL(); } };
+$('#plOpen').onclick = () => $('#pl').querySelectorAll('details').forEach(d => d.open = true);
+$('#plClose').onclick = () => $('#pl').querySelectorAll('details').forEach(d => d.open = false);
+function showL() {
+  const w = L.list[L.idx];
+  $('#lSeek').value = L.idx;
+  $('#lPos').textContent = L.list.length ? `${L.idx + 1} / ${L.list.length}` : '0 / 0';
+  const per = 1.6 * +$('#lRepeat').value + ($('#lVi2').checked ? 2 : 0) + ($('#lEx2').checked ? 3 : 0) + +$('#lGap').value + 0.5;
+  const left = Math.round((L.list.length - L.idx) * per / settings.rate / 60);
+  $('#lEta').textContent = L.list.length ? `còn khoảng ${left} phút` : '';
+  if (!w) { $('#lEn').textContent = '—'; $('#lIpa').textContent = ''; $('#lVi').textContent = ''; $('#lEx').textContent = ''; return; }
+  $('#lTopicName').textContent = tname(w.t);
+  highlightPL(true);
+  $('#lEn').textContent = w.en; $('#lIpa').textContent = '/' + w.ipa + '/';
+  $('#lVi').textContent = w.vi; $('#lEx').textContent = $('#lEx2').checked ? w.ex : '';
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function runL() {
+  const my = ++L.token, alive = () => L.playing && my === L.token;
+  while (alive()) {
+    if (L.idx >= L.list.length) {
+      if ($('#lLoop').checked && L.list.length) { if ($('#lShuffle').checked) { buildList(false); } L.idx = 0; L.lastT = null; }
+      else { stopL(); L.idx = 0; showL(); return; }
+    }
+    const w = L.list[L.idx]; showL();
+    if ($('#lAnn').checked && w.t !== L.lastT) {
+      const name = tname(w.t).replace(/&/g, 'và').replace(/:/g, ',').replace(/·/g, '.');
+      if (hasVi()) await speak(name, 'vi'); else await sleep(400);
+      if (!alive()) return;
+      await sleep(600);
+    }
+    L.lastT = w.t;
+    const rep = +$('#lRepeat').value;
+    for (let r = 0; r < rep && alive(); r++) {
+      await speak(w.en, 'en', r === 1 ? 0.8 : 1);
+      if (alive()) await sleep(350);
+      if (r === 0 && $('#lSpell').checked && /^[A-Za-z]+$/.test(w.en) && alive()) { await speak(w.en.split('').join(', '), 'en', 1.1); await sleep(300); }
+    }
+    if (!alive()) return;
+    if ($('#lVi2').checked) { if (hasVi()) await speak(w.vi, 'vi'); else await sleep(1300); }
+    if (!alive()) return;
+    if ($('#lEx2').checked && w.ex) { await sleep(250); await speak(w.ex, 'en'); }
+    if (!alive()) return;
+    await sleep(+$('#lGap').value * 1000);
+    if (!alive()) return;
+    L.idx++; store.set('lIdx', L.idx);
+  }
+}
+async function wake(on) {
+  try {
+    if (on && 'wakeLock' in navigator) L.wake = await navigator.wakeLock.request('screen');
+    else if (!on && L.wake) { await L.wake.release(); L.wake = null; }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && L.playing) wake(true); });
+function playL() {
+  if (!synth) { alert('Trình duyệt này không hỗ trợ đọc giọng nói.'); return; }
+  if (!L.list.length) buildList(true);
+  if (!L.list.length) return;
+  L.playing = true; L.lastT = null; $('#lPlay').textContent = '⏸'; wake(true); runL();
+}
+function stopL() { L.playing = false; L.token++; if (synth) synth.cancel(); $('#lPlay').textContent = '▶'; wake(false); }
+function jumpL(i) {
+  const was = L.playing; L.token++; if (synth) synth.cancel();
+  L.idx = Math.max(0, Math.min(L.list.length - 1, i)); store.set('lIdx', L.idx); showL();
+  if (was) { L.playing = true; setTimeout(runL, 120); }
+}
+$('#lPlay').onclick = () => L.playing ? stopL() : playL();
+$('#lPrev').onclick = () => jumpL(L.idx - 1);
+$('#lNext').onclick = () => jumpL(L.idx + 1);
+$('#lSeek').oninput = e => jumpL(+e.target.value);
+['lTopic', 'lShuffle', 'lSkipLearned'].forEach(id => $('#' + id).onchange = () => { saveLOpts(); const was = L.playing; stopL(); buildList(false); if (was) playL(); });
+['lVi2', 'lEx2', 'lLoop', 'lRepeat', 'lSpell', 'lAnn'].forEach(id => $('#' + id).onchange = () => { saveLOpts(); showL(); });
+$('#lGap').oninput = () => { $('#lGapV').textContent = $('#lGap').value; saveLOpts(); showL(); };
+
+/* ====== Khởi động ====== */
+/* ====== KẾ HOẠCH MỖI NGÀY: gói 10 từ ====== */
+const PACK = 10;
+const PLAN = Object.assign({ track: '-1', done: {} }, store.get('plan', {}));
+let viewP = null;
+const dstr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const todayS = () => dstr(new Date());
+const daysAgo = s => Math.round((new Date(todayS()) - new Date(s)) / 864e5);
+const vnDate = d => `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+const pkey = n => PLAN.track + '|' + n;
+function savePlan() { store.set('plan', PLAN); }
+function buildPacks() {
+  const base = uniqEn(W.filter(w => PLAN.track === '-1' || (PLAN.track.startsWith('g:') && TG[w.t] === +PLAN.track.slice(2))));
+  PACKS = []; for (let i = 0; i < base.length; i += PACK) PACKS.push(base.slice(i, i + PACK));
+}
+function todayPack() { const k = PACKS.findIndex((_, i) => !PLAN.done[pkey(i)]); return k < 0 ? PACKS.length - 1 : k; }
+function packTopics(p) { return [...new Set(p.map(w => tname(w.t)))]; }
+function renderPlan() {
+  const tp = todayPack(), done = PACKS.filter((_, i) => PLAN.done[pkey(i)]).length;
+  if (viewP === null || viewP >= PACKS.length) viewP = tp;
+  $('#pPbar').style.width = (100 * done / PACKS.length) + '%';
+  const doneToday = PACKS.filter((_, i) => PLAN.done[pkey(i)] === todayS()).length;
+  const left = PACKS.length - done, end = new Date(); end.setDate(end.getDate() + left - (doneToday ? 0 : 1));
+  $('#pInfo').textContent = `${PACKS.length} gói × ${PACK} từ · đã xong ${done}/${PACKS.length} gói` + (left ? ` · học mỗi ngày 1 gói sẽ xong vào ${vnDate(end)}` : ' · đã hoàn thành lộ trình 🎉');
+  // gói đang xem
+  const p = PACKS[viewP] || [], isDone = PLAN.done[pkey(viewP)];
+  $('#pToday').innerHTML = `<div class="phead"><h2>${viewP === tp && !isDone ? (doneToday ? '⏭ Gói tiếp theo (cho ngày mai): ' : '📌 Hôm nay: ') : ''}Gói ${viewP + 1} <span class="stat">/ ${PACKS.length}</span></h2>
+      ${isDone ? `<span class="badge ok">✓ Đã học ngày ${isDone.split('-').reverse().join('/')}</span>` : '<span class="badge">Chưa học</span>'}</div>
+    <div class="stat" style="margin-top:2px">${packTopics(p).map(esc).join(' · ')}</div>
+    <div class="list" id="pWords" style="margin-top:8px">${p.map(wordRow).join('')}</div>
+    <div class="pact">
+      <button class="btn" data-use="listen">🎧 Nghe gói</button>
+      <button class="btn" data-use="cards">🃏 Flashcard</button>
+      <button class="btn" data-use="quiz">✅ Kiểm tra</button>
+    </div>
+    <div class="row" style="margin-top:10px;justify-content:space-between">
+      <button class="btn" id="pPrev">← Gói trước</button>
+      ${isDone ? '<button class="btn" id="pUndo">Bỏ đánh dấu</button>' : '<button class="btn ok" id="pDone">✓ Hoàn thành gói này</button>'}
+      <button class="btn" id="pNext">Gói sau →</button>
+    </div>`;
+  $('#pPrev').onclick = () => { if (viewP > 0) { viewP--; renderPlan(); } };
+  $('#pNext').onclick = () => { if (viewP < PACKS.length - 1) { viewP++; renderPlan(); } };
+  if ($('#pDone')) $('#pDone').onclick = () => { PLAN.done[pkey(viewP)] = todayS(); savePlan(); viewP = todayPack(); renderPlan(); };
+  if ($('#pUndo')) $('#pUndo').onclick = () => { delete PLAN.done[pkey(viewP)]; savePlan(); renderPlan(); };
+  // ôn lại theo lịch 1-3-7 ngày
+  const rv = PACKS.map((_, i) => i).filter(i => PLAN.done[pkey(i)] && [1, 3, 7].includes(daysAgo(PLAN.done[pkey(i)])));
+  $('#pReview').innerHTML = rv.length ? rv.map(i => `<button class="chip" data-p="${i}">Gói ${i + 1} · ${daysAgo(PLAN.done[pkey(i)])} ngày trước</button>`).join('')
+    : '<span class="stat">Hôm nay chưa có gói nào cần ôn. Học xong gói, sau 1, 3 và 7 ngày nó sẽ hiện ở đây.</span>';
+  $('#pGrid').innerHTML = PACKS.map((_, i) => `<button data-p="${i}" class="${PLAN.done[pkey(i)] ? 'done' : ''}${i === tp && !PLAN.done[pkey(i)] ? ' today' : ''}${i === viewP ? ' view' : ''}">${i + 1}</button>`).join('');
+}
+function usePack(n, mode) {
+  ['#fTopic', '#qTopic', '#lTopic'].forEach(id => {
+    const sel = $(id); let og = sel.querySelector('optgroup[data-pack]');
+    if (!og) { og = document.createElement('optgroup'); og.label = 'Gói 10 từ'; og.dataset.pack = '1'; sel.insertBefore(og, sel.children[1] || null); }
+    og.innerHTML = `<option value="p:${n}">Gói ${n + 1} (10 từ)</option>`; sel.value = 'p:' + n;
+  });
+  const tab = { listen: 'listen', cards: 'cards', quiz: 'quiz' }[mode];
+  document.querySelector(`nav.tabs button[data-tab="${tab}"]`).click();
+  if (mode === 'listen') { stopL(); buildList(false); playL(); }
+  if (mode === 'cards') { $('#fOnlyNew').checked = false; $('#fStart').click(); }
+  if (mode === 'quiz') { $('#qOnlyNew').checked = false; $('#qCount').value = '10'; $('#qStart').click(); }
+}
+$('#pToday').onclick = e => {
+  const u = e.target.closest('[data-use]'); if (u) { usePack(viewP, u.dataset.use); return; }
+  const b = e.target.closest('#pWords button'); if (!b) return;
+  const w = W[+b.closest('.word').dataset.id];
+  if (b.dataset.act === 'say') speakNow(w.en, 'en');
+  if (b.dataset.act === 'slow') speakNow(w.en, 'en', 0.6);
+  if (b.dataset.act === 'learn') { setLearned(w, !learned.has(w.en)); renderPlan(); }
+};
+$('#pGrid').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { viewP = +b.dataset.p; renderPlan(); $('#pToday').scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+$('#pReview').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { viewP = +b.dataset.p; renderPlan(); } };
+$('#pTrack').innerHTML = `<option value="-1">Tất cả (${uniqEn(W).length} từ)</option>` + GROUPS.map((g, i) => `<option value="g:${i}">${esc(g)} (${uniqEn(W.filter(w => TG[w.t] === i)).length} từ)</option>`).join('');
+$('#pTrack').value = PLAN.track;
+$('#pTrack').onchange = e => { PLAN.track = e.target.value; savePlan(); viewP = null; buildPacks(); renderPlan(); };
+buildPacks(); renderPlan();
+
+updateProgress(); renderVocab(); buildList(true);
+if (!synth) $('#vNote').textContent = 'Trình duyệt này không hỗ trợ đọc giọng nói. Hãy dùng Chrome, Edge hoặc Safari bản mới.';
+</script>
+</body>
+</html>
