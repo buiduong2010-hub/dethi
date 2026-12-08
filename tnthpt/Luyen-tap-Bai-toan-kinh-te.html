@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUYỆN TẬP – ỨNG DỤNG ĐẠO HÀM GIẢI BÀI TOÁN KINH TẾ</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' }, startup: { typeset: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async id="mj"></script>
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#dfe3ea;--bg:#f5f6f8;--card:#fff;--acc:#1f5fbf;--ok:#1d8a4e;--okbg:#e8f6ee;--bad:#c0392b;--badbg:#fdecea;--hint:#a86b00;--hintbg:#fff6e0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.55}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:22px 16px 16px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:18px;justify-content:center;font-size:14px}
+.bar b.ok{color:var(--ok)} .bar b.bad{color:var(--bad)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 80px}
+h2{font-size:16px;margin:28px 0 10px;color:var(--acc);text-transform:uppercase;letter-spacing:.4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q.done-ok{border-left:4px solid var(--ok)} .q.done-bad{border-left:4px solid var(--bad)}
+.qn{font-weight:700;color:var(--acc);margin-right:4px}
+.fig{display:block;max-width:300px;width:100%;margin:10px auto}
+table.tb{border-collapse:collapse;margin:10px auto}
+table.tb td,table.tb th{border:1px solid #999;padding:4px 14px;text-align:center}
+table.tb th{background:#f0f2f6;font-weight:normal}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px;margin-top:10px}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.c1{grid-template-columns:minmax(0,1fr)}
+.opt>span:last-child{min-width:0}
+.opts:not(.c1) .opt>span:last-child{white-space:nowrap}
+.opts.c1 .opt>span:last-child{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.stem,.box{overflow-x:auto}
+.opt{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{background:#f3f6fb}
+.opt input{display:none}
+.opt .lb{font-weight:700;min-width:20px}
+.opt.sel{border-color:var(--acc);background:#eaf1fc}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.tf{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+.tf .sx{overflow-x:auto;overflow-y:hidden}
+@media (max-width:520px){.tf td.b{width:104px}.tfb{padding:3px 8px}table.tb td,table.tb th{padding:3px 5px;font-size:15px}}
+.tf td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:baseline}
+.tf td.k{width:30px;font-weight:700}
+.tf td.b{width:118px;white-space:nowrap;text-align:right}
+.tfb{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 11px;margin-left:4px;cursor:pointer;font-size:14px}
+.tfb.sel{border-color:var(--acc);background:#eaf1fc;color:var(--acc);font-weight:700}
+.tfb.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.tfb.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.sa{margin-top:10px;display:flex;gap:8px;align-items:center}
+.sa input{font-size:17px;padding:6px 10px;border:1px solid #bbb;border-radius:6px;width:160px}
+.sa input.right{border-color:var(--ok);background:var(--okbg)} .sa input.wrong{border-color:var(--bad);background:var(--badbg)}
+.act{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:none;background:var(--acc);color:#fff;border-radius:7px;padding:7px 14px;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{background:#aab3c2;cursor:default}
+.msg{font-size:14px;font-weight:600}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)} .msg.hint{color:var(--hint)}
+.box{margin-top:12px;border-radius:8px;padding:10px 14px}
+.box .t{font-weight:700;font-size:14px;margin-bottom:4px}
+.box.hint{background:var(--hintbg);border:1px solid #f0d58c}
+.box.mis{background:var(--badbg);border:1px solid #f2b8b1}
+.box.sol{background:#f4f7fc;border:1px solid #cfdcf1}
+.box.note{background:#eef8f1;border:1px solid #b9e2c8}
+.box ol{margin:4px 0;padding-left:22px}
+.hidden{display:none}
+.submit{text-align:center;margin:30px 0 10px}
+.submit .btn{font-size:16px;padding:11px 28px}
+h2 .tag{font-weight:400;text-transform:none;color:var(--mute);font-size:13px;margin-left:6px}
+.ep{margin:6px 0 0 4px}
+.ep .pt{color:var(--mute);font-size:14px;white-space:nowrap}
+.q.essay{border-left:4px solid #8a9bb8}
+textarea.draft{width:100%;min-height:70px;margin-top:12px;padding:8px 10px;border:1px dashed #aab3c2;border-radius:8px;font:16px/1.5 "Times New Roman",Times,serif;resize:vertical;background:#fcfcfd}
+.box.sol li{margin-bottom:6px}
+.box.sol .es{margin:4px 0 10px}
+#result{max-width:420px;margin:14px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:16px}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><p id="sub" class="sans"></p></header>
+<div class="bar sans">Đúng: <b class="ok" id="cOk">0</b> · Sai: <b class="bad" id="cBad">0</b></div>
+<main id="main"></main>
+<script>
+const D = {"title": "LUYỆN TẬP – ỨNG DỤNG ĐẠO HÀM GIẢI BÀI TOÁN KINH TẾ", "sub": "Toán 12 · 27 bài từ đề thi thử TN THPT (Phần II: 3 câu đúng/sai · Phần III: 24 câu trả lời ngắn)", "start_number": 1, "p1": [], "p2": [{"q": "<i>(Bài 1 · THPT Trần Phú – tương tự VD4)<\/i><br> Chi phí tiền xăng \\(C\\) (nghìn đồng) khi xe đi 100 km phụ thuộc tốc độ trung bình \\(v\\) (km/h) theo công thức \\(C(v)=\\dfrac{16000}{v}+\\dfrac52 v\\) \\((0&lt;v\\le120)\\). Xét tính đúng sai của các mệnh đề sau:", "q2": "", "table": null, "extra_html": "", "hint": "Đạo hàm của \\(\\dfrac{a}{v}\\) là \\(-\\dfrac{a}{v^2}\\). Lập bảng biến thiên của \\(C\\) trên \\((0;120]\\) rồi xét đoạn \\((0;50]\\).", "mistake": "Quên dấu trừ khi đạo hàm \\(\\dfrac{16000}{v}\\); ở ý d) lấy giá trị tại điểm cực tiểu \\(v=80\\) dù 80 vượt giới hạn 50 km/h.", "steps": ["a) Đúng: \\(C(40)=400+100=500\\).", "b) Sai: \\(C'(v)=-\\dfrac{16000}{v^2}+\\dfrac52\\).", "c) Sai: \\(C'(v)=0\\Leftrightarrow v^2\\)\\({}=6400\\Leftrightarrow v\\)\\({}=80\\). \\(C\\) giảm trên \\((0;80)\\), tăng trên \\((80;120)\\), nên vượt 80 km/h chi phí lại tăng.", "d) Đúng: \\((0;50]\\) nằm trong khoảng \\(C\\) giảm nên nhỏ nhất tại \\(v=50\\): \\(C(50)=320+125=445\\)."], "solution": "", "concl": "Đ - S - S - Đ.", "note": "Có giới hạn trên biến (biển báo, công suất…) thì GTNN/GTLN có thể nằm ở đầu mút, không phải ở điểm cực trị.", "items": ["Nếu lái xe với tốc độ trung bình 40 km/h thì tiền xăng là 500 nghìn đồng.", "\\(C'(v)=\\dfrac{16000}{v^2}+\\dfrac52\\) (với \\(0&lt;v&lt;120\\)).", "Lái xe với tốc độ càng lớn thì chi phí tiền xăng càng giảm.", "Trên đường có biển báo tốc độ tối đa 50 km/h. Nếu tuân thủ luật thì chi phí xăng tối thiểu khi đi hết 100 km là 445 nghìn đồng."], "ans": [true, false, false, true]}, {"q": "<i>(Bài 12 · Sở GD&amp;ĐT Hải Phòng lần 2 – tương tự VD1)<\/i><br> Lợi nhuận biên (triệu đồng) của một sản phẩm là \\(P'(x)=-0{,}04x+10\\), trong đó \\(P(x)\\) là lợi nhuận (triệu đồng) khi bán \\(x\\) đơn vị sản phẩm. Khi chưa bán sản phẩm nào, lợi nhuận bằng 0. Xét tính đúng sai:", "q2": "", "table": null, "extra_html": "", "hint": "Lấy nguyên hàm của \\(P'(x)\\), dùng \\(P(0)=0\\) để tìm hằng số. Thay đổi lợi nhuận từ \\(m\\) lên \\(n\\) là \\(P(n)-P(m)\\).", "mistake": "Nguyên hàm \\(-0{,}04x\\) ra \\(-0{,}04x^2\\) (quên chia 2). Ở ý d) quên rằng bất phương trình \\(a^2-500a+45600&lt;0\\) cho miền \\(120&lt;a&lt;380\\), lấy nhầm \\(a=120\\).", "steps": ["\\(P(x)=\\int(-0{,}04x+10)\\,dx\\)\\({}=-0{,}02x^2+10x+C\\); \\(P(0)=0\\Rightarrow C=0\\).", "a) Sai: đúng là \\(P(x)=-0{,}02x^2+10x\\).", "b) Đúng: \\(P(100)=-200+1000=800\\).", "c) Đúng: \\(P(150)=1050\\); \\(\\Delta P=1050-800=250\\).", "d) Đúng: \\(P(a)-800&gt;112\\)\\({}\\Leftrightarrow a^2-500a+45600&lt;0\\)\\({}\\Leftrightarrow 120&lt;a&lt;380\\), nên \\(a_{\\min}=121\\)."], "solution": "", "concl": "S - Đ - Đ - Đ.", "note": "Lợi nhuận biên \\(L'(x)\\) ⇒ \\(L(x)=\\int L'(x)\\,dx\\); thay đổi lợi nhuận \\(\\Delta L=L(n)-L(m)\\).", "items": ["Lợi nhuận khi bán \\(x\\) đơn vị sản phẩm là \\(P(x)=-0{,}04x^2+10x\\).", "Lợi nhuận khi bán 100 sản phẩm đầu tiên là 800 triệu đồng.", "Sự thay đổi lợi nhuận khi doanh số tăng từ 100 lên 150 đơn vị là 250 triệu đồng.", "Biết sự thay đổi lợi nhuận khi doanh số tăng từ 100 lên \\(a\\) đơn vị (\\(a\\in\\mathbb N^*\\)) lớn hơn 112 triệu đồng; khi đó giá trị nhỏ nhất của \\(a\\) là 121."], "ans": [false, true, true, true]}, {"q": "<i>(Bài 22 · THPT Tây Tiền Hải – Thái Bình – tương tự VD4)<\/i><br> Một xưởng nhận đơn hàng 8000 sản phẩm Y. Mỗi máy sản xuất được 30 sản phẩm/giờ; chi phí thiết lập mỗi máy là 200 nghìn đồng. Sau khi thiết lập, máy chạy tự động và cần 2 người giám sát, mỗi người được trả 96 nghìn đồng/giờ. Gọi \\(x\\) là số máy dùng để sản xuất. Xét tính đúng sai:", "q2": "", "table": null, "extra_html": "", "hint": "Thời gian = số sản phẩm : (30x). Tiền giám sát = 2 người × 96 × số giờ. Tổng chi phí = tiền thiết lập + tiền giám sát.", "mistake": "Viết tổng chi phí bằng 200x cộng thời gian (quên nhân tiền công giám sát 2·96).", "steps": ["Thời gian: \\(\\dfrac{8000}{30x}=\\dfrac{800}{3x}\\) giờ. Tiền giám sát: \\(2\\cdot96\\cdot\\dfrac{800}{3x}\\)\\({}=\\dfrac{51200}{x}\\).", "Tổng chi phí \\(P(x)=200x+\\dfrac{51200}{x}\\).", "a) Đúng: \\(P'(x)=200-\\dfrac{51200}{x^2}&gt;0\\) với \\(x\\ge25\\), nên \\(\\min P=P(25)=5000+2048=7048\\).", "b) Đúng: \\(P(x)\\ge2\\sqrt{200\\cdot51200}=6400\\), dấu “=” khi \\(200x=\\dfrac{51200}{x}\\)\\({}\\Leftrightarrow x\\)\\({}=16\\).", "c) Sai: đúng là \\(P(x)=200x+\\dfrac{51200}{x}\\).", "d) Đúng."], "solution": "", "concl": "Đ - Đ - S - Đ.", "note": "Tổng chi phí = (chi phí mỗi giờ) × (số giờ) + chi phí cố định; dạng \\(ax+\\dfrac bx\\) dùng Cô-si: \\(\\ge2\\sqrt{ab}\\).", "items": ["Nếu dùng từ 25 máy trở lên thì chi phí ít nhất là 7048 (nghìn đồng).", "Xưởng cần đúng 16 máy để chi phí hoàn tất đơn hàng thấp nhất.", "Tổng chi phí sản xuất 8000 sản phẩm là \\(P(x)=200x+\\dfrac{800}{3x}\\) (nghìn đồng).", "Thời gian hoàn tất đơn hàng là \\(\\dfrac{800}{3x}\\) (giờ)."], "ans": [true, true, false, true]}], "p3": [{"q": "<i>(Bài 2 · THPT Lương Thế Vinh – Đà Nẵng – tương tự VD1)<\/i><br> Một nhà xuất bản bán tạp chí với giá 20 nghìn đồng mỗi cuốn. Chi phí xuất bản \\(x\\) cuốn là \\(C(x)=0{,}001x^2-2x+10000\\) (nghìn đồng). Chi phí phát hành mỗi cuốn là 4 nghìn đồng. Giả sử in ra bao nhiêu đều bán hết. Hỏi cần in bao nhiêu cuốn để nhà xuất bản có lãi và lãi nhiều nhất?", "q2": "", "table": null, "extra_html": "", "hint": "Tổng chi phí = chi phí xuất bản + chi phí phát hành \\(4x\\). Lợi nhuận là hàm bậc hai, tìm đỉnh.", "mistake": "Quên cộng chi phí phát hành \\(4x\\) nên ra đỉnh \\(x=11000\\).", "steps": ["Tổng chi phí \\(T(x)=0{,}001x^2+2x+10000\\); doanh thu \\(20x\\).", "\\(L(x)=-0{,}001x^2+18x-10000\\); có lãi khi \\(574\\le x\\le17426\\).", "Đỉnh \\(x_0=\\dfrac{18}{0{,}002}=9000\\) thuộc miền có lãi, \\(L(9000)=71000\\) nghìn đồng."], "solution": "", "concl": "Đáp số: 9000 cuốn.", "note": "Hàm bậc hai \\(ax^2+bx+c\\) với \\(a&lt;0\\) lớn nhất tại \\(x=-\\dfrac b{2a}\\).", "ans": "9000", "accept": []}, {"q": "<i>(Bài 3 · THPT Trần Phú lần 3 – Quảng Ninh – tương tự VD1)<\/i><br> Một nhóm bạn trẻ đăng video trên TikTok (kênh A) và YouTube Short (kênh B) trong đúng 10 ngày, mỗi ngày chỉ đăng trên một kênh. Nếu dành \\(x\\) ngày cho kênh A thì lượt tiếp cận là \\(P_A=x^2+2x\\) (nghìn lượt); dành \\(y\\) ngày cho kênh B thì \\(P_B=326y-27y^2\\) (nghìn lượt). Nhóm quyết định dành cho kênh B không quá 6 ngày. Hỏi nên dành bao nhiêu ngày cho kênh A để tổng lượt tiếp cận lớn nhất?", "q2": "", "table": null, "extra_html": "", "hint": "Thay \\(y=10-x\\), chú ý điều kiện \\(y\\le6\\Rightarrow x\\ge4\\) và \\(x\\) nguyên.", "mistake": "Lấy đỉnh \\(\\approx4{,}15\\) rồi làm tròn tuỳ ý, hoặc quên điều kiện \\(x\\ge4\\).", "steps": ["\\(P=x^2+2x+326(10-x)-27(10-x)^2\\)\\({}=-26x^2+216x+560\\), \\(4\\le x\\le10\\).", "Đỉnh \\(x_0=\\dfrac{54}{13}\\approx4{,}15\\) không nguyên; so sánh \\(P(4)=1008\\), \\(P(5)=990\\)."], "solution": "", "concl": "Đáp số: 4 ngày.", "note": "Nghiệm tối ưu không nguyên thì so sánh hai số nguyên kề nhau (trong miền cho phép).", "ans": "4", "accept": []}, {"q": "<i>(Bài 4 · THPT Chuyên Lê Khiết – Quảng Ngãi – tương tự VD3)<\/i><br> Một công ty du lịch thông báo giá chuyến tham quan cho một nhóm khách: 20 khách đầu tiên giá 30 USD/người; nếu có nhiều hơn 20 người thì cứ thêm 1 người, giá vé giảm 1 USD/người cho toàn bộ hành khách. Biết chi phí chuyến đi là 400 USD. Hỏi công ty nên giới hạn số khách tối đa là bao nhiêu để không bị lỗ?", "q2": "", "table": null, "extra_html": "", "hint": "Với \\(n&gt;20\\) khách, giá mỗi vé là \\(30-(n-20)\\). Không lỗ: doanh thu \\(\\ge400\\).", "mistake": "Đi tìm số khách cho doanh thu lớn nhất (25) thay vì số khách tối đa để không lỗ.", "steps": ["Giá vé \\(50-n\\); doanh thu \\(n(50-n)\\).", "\\(n(50-n)\\ge400\\)\\({}\\Leftrightarrow n^2-50n+400\\)\\({}\\le0\\Leftrightarrow10\\)\\({}\\le n\\le40\\)."], "solution": "", "concl": "Đáp số: 40 khách.", "note": "“Không lỗ” nghĩa là lợi nhuận \\(\\ge0\\) (doanh thu \\(\\ge\\) chi phí).", "ans": "40", "accept": []}, {"q": "<i>(Bài 5 · Sở GD&amp;ĐT Phú Thọ – tương tự VD1)<\/i><br> Một doanh nghiệp sản xuất \\(x\\) sản phẩm trong một tháng (\\(x\\in\\mathbb N^*\\), \\(1\\le x\\le5000\\)) thì doanh thu khi bán hết là \\(F(x)=-0{,}03x^2+800x\\) (nghìn đồng); chi phí sản xuất bình quân một sản phẩm là \\(G(x)=\\dfrac{50000}{x}+450\\) (nghìn đồng). Doanh nghiệp cần sản xuất ít nhất bao nhiêu sản phẩm để lợi nhuận lớn hơn 100 triệu đồng?", "q2": "", "table": null, "extra_html": "", "hint": "Tổng chi phí \\(=x\\cdot G(x)\\). Đổi 100 triệu ra nghìn đồng.", "mistake": "Lấy \\(G(x)\\) làm tổng chi phí, hoặc không đổi 100 triệu = 100 000 nghìn.", "steps": ["Tổng chi phí \\(50000+450x\\); \\(L(x)=-0{,}03x^2+350x-50000\\).", "\\(L(x)&gt;100000\\)\\({}\\Leftrightarrow-0{,}03x^2+350x-150000&gt;0\\)\\({}\\Leftrightarrow445{,}59&lt;x&lt;11221{,}08\\).", "\\(x\\) nguyên nhỏ nhất là 446."], "solution": "", "concl": "Đáp số: 446.", "note": "Chi phí bình quân \\(G(x)=\\dfrac{C(x)}x\\Rightarrow C(x)=x\\,G(x)\\).", "ans": "446", "accept": []}, {"q": "<i>(Bài 6 · Sở GD&amp;ĐT Vĩnh Long – tương tự VD1)<\/i><br> Một nghệ nhân mỗi ngày làm được \\(x\\) bình hoa (\\(1\\le x\\le18\\), \\(x\\in\\mathbb N\\)). Tổng chi phí một ngày là \\(C(x)=x^3-3x^2+40x+500\\) (nghìn đồng). Toàn bộ bình hoa được thu mua với giá 280 nghìn đồng/bình. Để lợi nhuận cao nhất, mỗi ngày nên làm bao nhiêu bình?", "q2": "", "table": null, "extra_html": "", "hint": "Lợi nhuận \\(=280x-C(x)\\); giải \\(P'(x)=0\\) trên \\([1;18]\\).", "mistake": "Tìm GTNN của chi phí thay vì GTLN của lợi nhuận.", "steps": ["\\(P(x)=-x^3+3x^2+240x-500\\).", "\\(P'(x)=-3(x-10)(x+8)\\)\\({}=0\\Leftrightarrow x\\)\\({}=10\\).", "\\(P(1)=-258\\), \\(P(10)=1200\\), \\(P(18)=-1040\\)."], "solution": "", "concl": "Đáp số: 10 bình.", "note": "Hàm bậc ba trên đoạn: so sánh giá trị tại nghiệm của \\(f'\\) và hai đầu mút.", "ans": "10", "accept": []}, {"q": "<i>(Bài 7 · THPT Hàm Rồng – Thanh Hóa – tương tự VD1)<\/i><br> Một công ty sản xuất độc quyền và bán hết \\(x\\) sản phẩm mỗi tháng (\\(0&lt;x&lt;200\\)). Chi phí \\(C(x)=5000x+10000\\) (nghìn đồng); giá bán mỗi sản phẩm \\(p(x)=20000-0{,}5x^2\\) (nghìn đồng). Mỗi tháng nên sản xuất bao nhiêu sản phẩm để lợi nhuận nhiều nhất?", "q2": "", "table": null, "extra_html": "", "hint": "Doanh thu \\(=x\\cdot p(x)\\), không phải \\(p(x)\\).", "mistake": "Lấy \\(p(x)-C(x)\\) làm lợi nhuận (quên nhân \\(x\\)).", "steps": ["\\(f(x)=x\\,p(x)-C(x)\\)\\({}=-0{,}5x^3+15000x-10000\\).", "\\(f'(x)=-1{,}5x^2+15000\\)\\({}=0\\Leftrightarrow x\\)\\({}=100\\); \\(f'\\) đổi dấu \\(+\\to-\\)."], "solution": "", "concl": "Đáp số: 100.", "note": "\\(R(x)=x\\cdot p(x)\\); \\(L(x)=R(x)-C(x)\\).", "ans": "100", "accept": []}, {"q": "<i>(Bài 8 · THPT Nguyễn Trãi lần 2 – Hà Nội – tương tự VD1)<\/i><br> Một xưởng cung cấp máy tính bảng theo đơn đặt hàng, tối đa 100 lô/tháng. Nếu đặt \\(x\\) lô thì giá mỗi lô là \\(P(x)=140-0{,}01x^2\\) (triệu đồng). Chi phí sản xuất \\(x\\) lô là \\(C(x)=200+32x\\) (triệu đồng). Lợi nhuận lớn nhất mỗi tháng là bao nhiêu triệu đồng?", "q2": "", "table": null, "extra_html": "", "hint": "Lập \\(L(x)=x\\,P(x)-C(x)\\) trên \\([0;100]\\).", "mistake": "Trả lời số lô (60) thay vì lợi nhuận lớn nhất.", "steps": ["\\(L(x)=-0{,}01x^3+108x-200\\).", "\\(L'(x)=-0{,}03x^2+108\\)\\({}=0\\Leftrightarrow x\\)\\({}=60\\).", "\\(L(0)=-200\\), \\(L(60)=4120\\), \\(L(100)=600\\)."], "solution": "", "concl": "Đáp số: 4120 triệu đồng.", "note": "Đọc kỹ đề hỏi gì: số sản phẩm hay giá trị lợi nhuận.", "ans": "4120", "accept": []}, {"q": "<i>(Bài 9 · Sở GD&amp;ĐT Đà Nẵng – tương tự VD4)<\/i><br> Một tàu chở hàng đi quãng đường 1000 hải lý. Gọi \\(v\\) (hải lý/giờ) là vận tốc tàu. Chi phí nhiên liệu là \\(0{,}02v^3\\) (USD/giờ); các chi phí cố định khác là 625 USD/giờ. Cần duy trì vận tốc bao nhiêu hải lý/giờ để tổng chi phí cả chuyến đi thấp nhất?", "q2": "", "table": null, "extra_html": "", "hint": "Thời gian \\(\\dfrac{1000}v\\); tổng chi phí = (chi phí mỗi giờ) × (số giờ).", "mistake": "Chỉ tối thiểu chi phí mỗi giờ (không nhân với thời gian).", "steps": ["\\(C(v)=(0{,}02v^3+625)\\cdot\\dfrac{1000}v\\)\\({}=20v^2+\\dfrac{625000}v\\).", "\\(C'(v)=40v-\\dfrac{625000}{v^2}\\)\\({}=0\\Leftrightarrow v^3\\)\\({}=15625\\Leftrightarrow v\\)\\({}=25\\) (\\(C'\\) đổi dấu \\(-\\to+\\))."], "solution": "", "concl": "Đáp số: 25.", "note": "Bài toán vận tốc: chi phí cả chuyến = chi phí mỗi giờ × \\(\\dfrac{\\text{quãng đường}}{\\text{vận tốc}}\\).", "ans": "25", "accept": []}, {"q": "<i>(Bài 10 · Sở GD&amp;ĐT Ninh Bình – tương tự VD4)<\/i><br> Chủ đầu tư dự định thi công lớp tường rỗng cách âm, tuổi thọ 10 năm. Chi phí thi công 5 triệu đồng cho mỗi cm độ dày. Chi phí điện năng mỗi năm cho máy hút âm là \\(C(x)=\\dfrac{k}{2x+2}\\) (triệu đồng), với \\(x\\) (cm) là độ dày tường (\\(0\\le x\\le10\\)), \\(k\\) là hằng số. Nếu không thi công lớp tường thì chi phí điện mỗi năm là 18 triệu đồng. Gọi \\(f(x)\\) là tổng chi phí thi công và chi phí điện trong 10 năm. Cần thiết kế tường dày bao nhiêu cm để \\(f(x)\\) nhỏ nhất?", "q2": "", "table": null, "extra_html": "", "hint": "“Không thi công” nghĩa là \\(x=0\\), dùng để tìm \\(k\\). Chi phí điện phải nhân 10 năm.", "mistake": "Quên nhân chi phí điện với 10 năm.", "steps": ["\\(C(0)=\\dfrac k2=18\\Rightarrow k=36\\), \\(C(x)=\\dfrac{18}{x+1}\\).", "\\(f(x)=5x+\\dfrac{180}{x+1}\\); \\(f'(x)=5-\\dfrac{180}{(x+1)^2}\\)\\({}=0\\Leftrightarrow x\\)\\({}=5\\).", "\\(f(0)=180\\), \\(f(5)=55\\), \\(f(10)\\approx66{,}36\\)."], "solution": "", "concl": "Đáp số: 5 cm.", "note": "Hằng số trong mô hình thường được tìm từ một trường hợp đặc biệt đề cho.", "ans": "5", "accept": []}, {"q": "<i>(Bài 11 · THPT Nguyễn Thị Minh Khai lần 2 – Hà Nội – tương tự VD4)<\/i><br> Trong 1 tháng, tổng chi phí sản xuất và kinh doanh \\(x\\) sản phẩm là \\(V(x)=1{,}4x-500+\\dfrac{75000}{x}\\) (triệu đồng), \\(x\\in\\mathbb N^*\\). Giá bán mỗi sản phẩm là 1,1 triệu đồng và bán hết. Lợi nhuận lớn nhất trong tháng là bao nhiêu triệu đồng?", "q2": "", "table": null, "extra_html": "", "hint": "Lợi nhuận \\(=1{,}1x-V(x)=500-\\left(0{,}3x+\\dfrac{75000}x\\right)\\); dùng Cô-si.", "mistake": "Sai dấu khi chuyển \\(-500\\) (ra \\(-500\\) thay vì \\(+500\\)).", "steps": ["\\(0{,}3x+\\dfrac{75000}x\\)\\({}\\ge2\\sqrt{22500}\\)\\({}=300\\), dấu “=” khi \\(x=500\\).", "\\(P_{\\max}=500-300=200\\)."], "solution": "", "concl": "Đáp số: 200 triệu đồng.", "note": "\\(ax+\\dfrac bx\\ge2\\sqrt{ab}\\), dấu “=” khi \\(ax=\\dfrac bx\\).", "ans": "200", "accept": []}, {"q": "<i>(Bài 13 · Sở GD&amp;ĐT Cà Mau – tương tự VD3)<\/i><br> Doanh nghiệp A kinh doanh xe máy, giá nhập 28 triệu đồng/chiếc, bán ra 32 triệu đồng/chiếc, mỗi năm bán được 600 chiếc. Doanh nghiệp ước tính cứ giảm 1 triệu đồng mỗi chiếc thì bán thêm 200 chiếc mỗi năm. Doanh nghiệp nên bán với giá mới bao nhiêu triệu đồng để lợi nhuận lớn nhất?", "q2": "", "table": null, "extra_html": "", "hint": "Gọi \\(x\\) là số tiền giảm. Lợi nhuận = (lãi mỗi chiếc) × (số xe bán được).", "mistake": "Trả lời mức giảm 0,5 thay vì giá bán mới; hoặc dùng giá bán (không trừ giá nhập) làm lãi mỗi chiếc.", "steps": ["Lãi mỗi chiếc \\(4-x\\); số xe \\(600+200x\\).", "\\(P(x)=(4-x)(600+200x)\\)\\({}=-200x^2+200x+2400\\), đỉnh \\(x=0{,}5\\).", "Giá mới \\(32-0{,}5=31{,}5\\) triệu đồng."], "solution": "", "concl": "Đáp số: 31,5 triệu đồng.", "note": "Giảm giá \\(x\\): giá mới \\(p_0-x\\), số lượng \\(q_0+kx\\), lãi mỗi sp = giá mới − giá vốn.", "ans": "31.5", "accept": []}, {"q": "<i>(Bài 14 · THPT Lê Hồng Phong – Thái Nguyên – tương tự VD2)<\/i><br> Một dây chuyền sản xuất có chi phí hao mòn sau khi sản xuất \\(x\\) sản phẩm là \\(C(x)=20\\ln x+50\\) (triệu đồng). Sản phẩm làm ra đều bán hết. Mỗi sản phẩm, sau khi trừ chi phí vật liệu và bán hàng, thu về 5 triệu đồng. Mỗi chu kì cần sản xuất ít nhất bao nhiêu sản phẩm để tổng lợi nhuận không nhỏ hơn 500 triệu đồng?", "q2": "", "table": null, "extra_html": "", "hint": "Xét \\(f(x)=5x-20\\ln x-550\\), chứng minh đồng biến khi \\(x&gt;4\\) rồi dùng TABLE.", "mistake": "Chọn 129 vì \\(f(129)\\approx-2{,}2\\) “gần bằng 0”.", "steps": ["\\(f'(x)=\\dfrac{5(x-4)}x\\); trên \\([1;4]\\) \\(f&lt;0\\), trên \\((4;+\\infty)\\) \\(f\\) đồng biến.", "TABLE: \\(f(129)\\approx-2{,}2&lt;0\\), \\(f(130)\\approx2{,}65&gt;0\\)."], "solution": "", "concl": "Đáp số: 130.", "note": "Bất phương trình có \\(\\ln x\\): chứng minh đơn điệu, dùng TABLE tìm số nguyên nhỏ nhất thỏa mãn.", "ans": "130", "accept": []}, {"q": "<i>(Bài 15 · Cụm 7 trường THPT – Ninh Bình – tương tự VD2)<\/i><br> Công ty A cung cấp phần mềm AI; mỗi doanh nghiệp trả 50 triệu đồng/năm. Chi phí vận hành một năm khi có \\(x\\) doanh nghiệp sử dụng là \\(C(x)=100\\ln x+200\\) (triệu đồng). Để lợi nhuận tối thiểu 5 tỷ đồng/năm, công ty cần ít nhất bao nhiêu doanh nghiệp sử dụng?", "q2": "", "table": null, "extra_html": "", "hint": "Đổi 5 tỷ = 5000 triệu, chia cả hai vế cho 50 cho gọn.", "mistake": "Quên đổi đơn vị tỷ sang triệu.", "steps": ["\\(50x-100\\ln x-200\\)\\({}\\ge5000\\Leftrightarrow f(x)\\)\\({}=x-2\\ln x-104\\)\\({}\\ge0\\).", "\\(f\\) đồng biến trên \\((2;+\\infty)\\); TABLE: \\(f(113)\\approx-0{,}45\\), \\(f(114)\\approx0{,}53\\)."], "solution": "", "concl": "Đáp số: 114.", "note": "Luôn đổi về cùng đơn vị trước khi lập bất phương trình.", "ans": "114", "accept": []}, {"q": "<i>(Bài 16 · Sở GD&amp;ĐT An Giang – tương tự VD2)<\/i><br> Một ứng dụng AI thu phí bản quyền 2 triệu đồng/người dùng/năm. Chi phí duy trì một năm khi có \\(x\\) người dùng là \\(C(x)=10\\ln x+50\\) (triệu đồng). Để lợi nhuận tối thiểu là 200 triệu đồng/năm, cần ít nhất bao nhiêu người dùng?", "q2": "", "table": null, "extra_html": "", "hint": "Đưa về \\(g(x)=x-5\\ln x-125\\ge0\\).", "mistake": "Chọn 150 vì \\(g(150)\\approx-0{,}05\\) rất gần 0 — nhưng vẫn âm.", "steps": ["\\(g'(x)=\\dfrac{x-5}x\\): \\(g\\) đồng biến trên \\((5;+\\infty)\\), \\(g(1)&lt;0\\).", "TABLE: \\(g(150)\\approx-0{,}05&lt;0\\), \\(g(151)\\approx0{,}91&gt;0\\)."], "solution": "", "concl": "Đáp số: 151.", "note": "Kiểm tra dấu thật sự, không “làm tròn” giá trị âm thành 0.", "ans": "151", "accept": []}, {"q": "<i>(Bài 17 · THPT Trần Phú – tương tự VD1)<\/i><br> Nhà máy A cung cấp sản phẩm cho nhà máy B (tối đa 100 tấn/tháng). Nếu đặt \\(x\\) tấn thì giá mỗi tấn là \\(P(x)=45-0{,}001x^2\\) (triệu đồng). Chi phí sản xuất \\(x\\) tấn là \\(C(x)=100+30x\\) (triệu đồng). Để lợi nhuận lớn nhất, nhà máy A cần bán khoảng bao nhiêu tấn? (làm tròn đến hàng đơn vị)", "q2": "", "table": null, "extra_html": "", "hint": "Nghiệm của \\(L'=0\\) lẻ: so sánh \\(L\\) tại hai số nguyên kề.", "mistake": "Làm tròn \\(\\sqrt{5000}\\) mà không so sánh, hoặc chọn 70.", "steps": ["\\(L(x)=-0{,}001x^3+15x-100\\); \\(L'=0\\Leftrightarrow x\\)\\({}=\\sqrt{5000}\\approx70{,}71\\).", "\\(L(70)=607\\), \\(L(71)\\approx607{,}09\\)."], "solution": "", "concl": "Đáp số: 71 tấn.", "note": "Nghiệm lẻ ⇒ so sánh hai số nguyên kề nhau.", "ans": "71", "accept": []}, {"q": "<i>(Bài 18 · Sở GD&amp;ĐT Tuyên Quang lần 2 – tương tự VD5)<\/i><br> Nhà máy A cung cấp sản phẩm cho nhà máy B (tối đa 50 tấn/tháng). Đặt \\(x\\) tấn thì giá mỗi tấn \\(p(x)=63-0{,}02x^2\\) (triệu đồng). Chi phí sản xuất \\(C(x)=50+8{,}1x\\) (triệu đồng); thuế giá trị gia tăng là 10% tổng doanh thu. Mỗi tháng nhà máy A thu được lợi nhuận cao nhất (sau thuế) là bao nhiêu triệu đồng?", "q2": "", "table": null, "extra_html": "", "hint": "Thuế 10% doanh thu ⇒ doanh nghiệp còn \\(0{,}9R(x)\\).", "mistake": "Trừ 10% vào lợi nhuận thay vì doanh thu.", "steps": ["\\(L(x)=0{,}9(63x-0{,}02x^3)-(50+8{,}1x)\\)\\({}=-0{,}018x^3+48{,}6x-50\\).", "\\(L'=0\\Leftrightarrow x=30\\); \\(L(0)=-50\\), \\(L(30)=922\\), \\(L(50)=-430\\)."], "solution": "", "concl": "Đáp số: 922 triệu đồng.", "note": "Thuế 10% doanh thu: \\(L=0{,}9R-C\\).", "ans": "922", "accept": []}, {"q": "<i>(Bài 19 · THPT Triệu Sơn – Thanh Hóa – tương tự VD5)<\/i><br> Nhà máy A cung cấp cho nhà máy B (tối đa 90 tấn/tháng). Đặt \\(x\\) tấn thì giá mỗi tấn \\(p(x)=90-0{,}01x^2\\) (triệu đồng). Chi phí sản xuất \\(C(x)=\\dfrac12(200+27x)\\) (triệu đồng); thuế GTGT là 10% tổng doanh thu. Lợi nhuận cao nhất mỗi tháng (sau thuế) là bao nhiêu triệu đồng?", "q2": "", "table": null, "extra_html": "", "hint": "\\(L=R-C-0{,}1R\\); chú ý \\(C(x)=100+13{,}5x\\).", "mistake": "Quên nhân \\(\\dfrac12\\) vào chi phí.", "steps": ["\\(L(x)=-0{,}009x^3+67{,}5x-100\\), \\(0\\le x\\le90\\).", "\\(L'=0\\Leftrightarrow x=50\\); \\(L(50)=2150\\), \\(L(90)=-586\\)."], "solution": "", "concl": "Đáp số: 2150 triệu đồng.", "note": "Thuế theo doanh thu làm giảm hệ số của \\(R\\) còn 0,9.", "ans": "2150", "accept": []}, {"q": "<i>(Bài 20 · Sở GD&amp;ĐT Sơn La lần 2 – tương tự VD1)<\/i><br> Một xưởng may sản xuất không quá 300 áo thun. Nếu sản xuất \\(x\\) áo (\\(1\\le x\\le300\\)) thì doanh thu khi bán hết là \\(F(x)=-2x^2+1312x\\) (nghìn đồng), chi phí sản xuất bình quân một áo là \\(G(x)=x^2-74x+1012+\\dfrac{40000}{x}\\) (nghìn đồng). Lợi nhuận lớn nhất là bao nhiêu triệu đồng?", "q2": "", "table": null, "extra_html": "", "hint": "Tổng chi phí \\(=x\\,G(x)\\). Đổi kết quả nghìn đồng sang triệu đồng.", "mistake": "Ghi 30 000 (quên đổi sang triệu đồng).", "steps": ["\\(L(x)=-x^3+72x^2+300x-40000\\).", "\\(L'=0\\Leftrightarrow x^2-48x-100\\)\\({}=0\\Leftrightarrow x\\)\\({}=50\\).", "\\(L(50)=30000\\) nghìn đồng = 30 triệu đồng."], "solution": "", "concl": "Đáp số: 30 triệu đồng.", "note": "Chú ý đơn vị đề hỏi.", "ans": "30", "accept": []}, {"q": "<i>(Bài 21 · PTNK – TP Hồ Chí Minh – tương tự VD5)<\/i><br> Một nhà máy sản xuất drone, công suất tối đa 350 chiếc/quý. Giá bán mỗi chiếc khi tiêu thụ hết \\(x\\) chiếc là \\(P(x)=120-0{,}2x\\) (triệu đồng). Chi phí vận hành cố định 1000 triệu đồng. Chi phí linh kiện 50 triệu đồng/chiếc; nếu sản xuất trên 100 chiếc thì giảm còn 40 triệu đồng/chiếc (áp dụng cho cả lô). Lợi nhuận sau thuế lớn nhất là bao nhiêu triệu đồng? (Thuế 10% tính trên lợi nhuận dương.)", "q2": "", "table": null, "extra_html": "", "hint": "Chia hai trường hợp \\(x\\le100\\) và \\(x&gt;100\\); cuối cùng nhân 0,9.", "mistake": "Quên trừ thuế (ra 7000) hoặc chỉ xét một trường hợp giá linh kiện.", "steps": ["\\(x\\le100\\): \\(L_1=-0{,}2x^2+70x-1000\\), lớn nhất tại \\(x=100\\): 4000.", "\\(100&lt;x\\le350\\): \\(L_2=-0{,}2x^2+80x-1000\\), đỉnh \\(x=200\\): 7000.", "Sau thuế: \\(7000\\cdot0{,}9=6300\\)."], "solution": "", "concl": "Đáp số: 6300 triệu đồng.", "note": "Thuế theo lợi nhuận không đổi sản lượng tối ưu, chỉ nhân 0,9 vào kết quả.", "ans": "6300", "accept": []}, {"q": "<i>(Bài 23 · Sở GD&amp;ĐT Quảng Ninh – tương tự VD4)<\/i><br> Một cửa hàng thức ăn cho mèo bán đều \\(d=100\\) hộp/ngày. Chi phí cố định mỗi lần đặt hàng \\(K=1\\,000\\,000\\) đồng; giá nhập \\(c\\) đồng/hộp (không đổi); phí lưu kho \\(h=500\\) đồng/hộp/ngày. Gọi \\(Q\\) là số hộp nhập mỗi lần. Thời gian bán hết là \\(\\dfrac Qd\\) (ngày); tổng chi phí một chu kỳ là \\(f=K+cQ+\\dfrac{hQ^2}{2d}\\). Mỗi lần nên nhập bao nhiêu hộp để chi phí trung bình mỗi ngày nhỏ nhất? (làm tròn đến hàng đơn vị)", "q2": "", "table": null, "extra_html": "", "hint": "Chi phí trung bình mỗi ngày = chi phí một chu kỳ : số ngày của chu kỳ.", "mistake": "Tối thiểu \\(f\\) của cả chu kỳ thay vì chi phí trung bình mỗi ngày.", "steps": ["\\(C(Q)=\\dfrac{Kd}Q+cd+\\dfrac{hQ}2\\).", "\\(C'(Q)=0\\Leftrightarrow Q\\)\\({}=\\sqrt{\\dfrac{2Kd}h}\\)\\({}=\\sqrt{400000}\\)\\({}\\approx632{,}46\\)."], "solution": "", "concl": "Đáp số: 632 hộp.", "note": "Công thức EOQ: \\(Q^*=\\sqrt{\\dfrac{2Kd}{h}}\\).", "ans": "632", "accept": []}, {"q": "<i>(Bài 24 · Sở GD&amp;ĐT Đồng Tháp – tương tự VD1)<\/i><br> Một doanh nghiệp sản xuất không quá 500 sản phẩm. Sản xuất \\(x\\) sản phẩm (\\(x\\in\\mathbb Z\\), \\(1\\le x\\le500\\)) thì doanh thu là \\(R(x)=x^3-396x^2+80000\\ln x+38800x+500\\) (nghìn đồng); chi phí bình quân một sản phẩm \\(G(x)=x+400+\\dfrac{2500}{x}\\) (nghìn đồng). Lợi nhuận lớn nhất khi doanh nghiệp sản xuất bao nhiêu sản phẩm?", "q2": "", "table": null, "extra_html": "", "hint": "Tìm các điểm cực trị bằng TABLE, nhưng nhớ so sánh với cả hai đầu mút \\(x=1\\), \\(x=500\\).", "mistake": "Dừng ở điểm cực đại \\(x\\approx67\\) mà không so sánh với đầu mút \\(x=500\\).", "steps": ["\\(P(x)=x^3-397x^2+80000\\ln x+38400x-2000\\).", "\\(P'(x)=3x^2-794x+38400+\\dfrac{80000}x\\): cực đại tại \\(x\\approx66{,}6\\), cực tiểu tại \\(x=200\\).", "\\(P(1)\\approx36004\\), \\(P(67)\\approx1425805\\), \\(P(500)\\approx45445169\\)."], "solution": "", "concl": "Đáp số: 500 sản phẩm.", "note": "Đáp án gốc của đề ghi 67 (chỉ là điểm cực đại). Với số liệu như đề, \\(P(500)&gt;P(67)\\) nên đáp số là 500.", "ans": "500", "accept": []}, {"q": "<i>(Bài 25 · THPT Phụ Dực – Hưng Yên – tương tự VD5)<\/i><br> Một doanh nghiệp sản xuất độc quyền. Khi sản xuất và bán hết \\(x\\) sản phẩm (\\(0&lt;x&lt;3000\\)), doanh thu là \\(F(x)=3000x-x^2\\) (nghìn đồng), tổng chi phí \\(G(x)=x^2+1440x+50\\) (nghìn đồng). Doanh nghiệp chịu thuế \\(t\\) nghìn đồng trên mỗi sản phẩm (\\(0&lt;t&lt;1000\\)). Hỏi mức thuế \\(t\\) (nghìn đồng) bằng bao nhiêu để nhà nước thu được nhiều thuế nhất, đồng thời doanh nghiệp thu được lợi nhuận nhiều nhất theo mức thuế đó?", "q2": "", "table": null, "extra_html": "", "hint": "Lần 1: tìm \\(x\\) theo \\(t\\) để doanh nghiệp lời nhất. Lần 2: tối đa hoá tiền thuế \\(T=t\\cdot x(t)\\).", "mistake": "Quên trừ \\(tx\\) trong lợi nhuận hoặc tối đa hoá \\(t\\) mà không theo \\(x(t)\\).", "steps": ["\\(L(x)=-2x^2+(1560-t)x-50\\), lớn nhất tại \\(x=390-\\dfrac t4\\).", "\\(T(t)=t\\left(390-\\dfrac t4\\right)\\); \\(T'(t)=0\\Leftrightarrow t=780\\); khi đó \\(x=195\\)."], "solution": "", "concl": "Đáp số: 780.", "note": "Bài toán thuế hai tầng: doanh nghiệp tối ưu theo \\(x\\), nhà nước tối ưu theo \\(t\\).", "ans": "780", "accept": []}, {"q": "<i>(Bài 26 · Sở GD&amp;ĐT Điện Biên – tương tự VD3)<\/i><br> Công ty GigaCloud ra mắt dịch vụ lưu trữ đám mây. Nếu định giá gói cước hàng tháng là \\(x\\) (triệu đồng, \\(x&lt;45\\)) thì số doanh nghiệp đăng ký là \\(S(x)=\\sqrt{45-x}\\) (nghìn doanh nghiệp). Chi phí gồm chi phí cố định 10 tỷ đồng/tháng và chi phí băng thông, bảo trì \\(C_v=3S^2\\) (tỷ đồng). Xác định mức giá \\(x\\) (triệu đồng) để lợi nhuận ròng hằng tháng cao nhất.", "q2": "", "table": null, "extra_html": "", "hint": "x triệu × S nghìn = \\(xS\\) tỷ đồng. Lập \\(L(x)\\), giải \\(L'(x)=0\\) và nhớ điều kiện khi bình phương.", "mistake": "Không đặt điều kiện \\(x\\ge30\\) khi bình phương nên nhận cả nghiệm \\(x=20\\).", "steps": ["\\(L(x)=x\\sqrt{45-x}-145+3x\\).", "\\(L'(x)=0\\Leftrightarrow2\\sqrt{45-x}\\)\\({}=x-30\\Leftrightarrow x\\)\\({}\\ge30,\\ x^2-56x+720\\)\\({}=0\\Leftrightarrow x\\)\\({}=36\\).", "\\(L(36)=71\\) tỷ đồng."], "solution": "", "concl": "Đáp số: 36 triệu đồng.", "note": "Phương trình chứa căn \\(\\sqrt A=B\\Leftrightarrow B\\ge0,\\ A=B^2\\).", "ans": "36", "accept": []}, {"q": "<i>(Bài 27 · Sở GD&amp;ĐT Ninh Bình lần 3 – tương tự VD5)<\/i><br> Một doanh nghiệp độc quyền luôn bán hết sản phẩm. Với \\(x\\) sản phẩm (\\(0&lt;x&lt;3520\\)), giá bán một sản phẩm là \\(P(x)=1760-0{,}5x\\) (USD), tổng chi phí \\(C(x)=\\dfrac13x^3-10x^2+200x+1000\\) (USD). Chính phủ thu thuế \\(t\\) (USD) trên mỗi sản phẩm; doanh nghiệp điều chỉnh \\(x\\) để lợi nhuận tối đa ứng với \\(t\\). Xác định mức thuế \\(t\\) (USD) để tổng tiền thuế thu được là lớn nhất.", "q2": "", "table": null, "extra_html": "", "hint": "Từ \\(L'(x)=0\\) rút \\(t\\) theo \\(x\\), rồi tối đa hoá \\(T=t\\cdot x\\) theo \\(x\\).", "mistake": "Trả lời \\(x=30\\) thay vì mức thuế \\(t\\).", "steps": ["\\(L'(x)=-x^2+19x+1560-t\\)\\({}=0\\Rightarrow t\\)\\({}=-x^2+19x+1560\\).", "\\(T=-x^3+19x^2+1560x\\); \\(T'=0\\Leftrightarrow x=30\\).", "\\(t=-900+570+1560=1230\\)."], "solution": "", "concl": "Đáp số: 1230.", "note": "Khi rút \\(x\\) theo \\(t\\) khó, hãy rút \\(t\\) theo \\(x\\) rồi tối ưu theo \\(x\\).", "ans": "1230", "accept": []}], "p4": []};
+const L = 'ABCDEFGH', K = 'abcdefgh';
+const S = []; // state per question
+const main = document.getElementById('main');
+document.getElementById('ttl').textContent = D.title;
+document.getElementById('sub').textContent = D.sub||''; if(!D.sub) document.getElementById('sub').remove();
+
+function el(tag, cls, html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function stem(q, n){
+  let h = '<span class="qn sans">Câu '+n+':</span> '+q.q;
+  if(q.img) h += '<img class="fig" src="'+q.img+'" alt="Hình vẽ">';
+  if(q.table){ h += '<table class="tb"><tr>'+q.table.header.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+q.table.rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'; }
+  if(q.extra_html) h += q.extra_html;
+  if(q.q2) h += '<div>'+q.q2+'</div>';
+  return el('div','stem',h);
+}
+function solHtml(q, plain){
+  const st = q.steps&&q.steps.length ? (plain ? q.steps.map(s=>'<div class="es">'+s+'</div>').join('') : '<ol>'+q.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>') : '';
+  return st+(q.solution?'<div>'+q.solution+'</div>':'')+(q.sol_img?'<img class="fig" src="'+q.sol_img+'" alt="Hình minh hoạ lời giải">':'')+(q.concl?'<div><b>'+q.concl+'</b></div>':'');
+}
+function boxes(q){
+  const w = el('div');
+  const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+q.hint);
+  const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+  const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải chi tiết</div>'+solHtml(q));
+  const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+  if(!q.mistake) mis.dataset.empty=1; if(!q.note) note.dataset.empty=1;
+  w.append(hint,mis,sol,note);
+  return {w,hint,mis,sol,note};
+}
+function section(title, list, type, start){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans',title));
+  list.forEach((q,i)=>{
+    const card = el('div','q'); const n=i+(start||1);
+    card.appendChild(stem(q,n));
+    const st = {type,q,card,tries:0,locked:false,result:null};
+    if(type==='mc'){
+      const box = el('div','opts'); st.opts=[];
+      q.opts.forEach((o,j)=>{
+        const lab = el('label','opt','<input type="radio" name="mc'+i+'"><span class="lb sans">'+L[j]+'.</span><span>'+o+'</span>');
+        lab.onclick=()=>{ if(st.locked) return; st.sel=j; st.opts.forEach((x,k)=>x.classList.toggle('sel',k===j)); };
+        st.opts.push(lab); box.appendChild(lab);
+      });
+      card.appendChild(box);
+    } else if(type==='tf'){
+      const t = el('table','tf'); st.sel=q.items.map(()=>null); st.btns=[];
+      q.items.forEach((it,j)=>{
+        const tr = el('tr'); tr.appendChild(el('td','k sans',K[j]+')')); tr.appendChild(el('td','st','<div class="sx">'+it+'</div>'));
+        const td = el('td','b sans'); const bs=[];
+        [['Đúng',true],['Sai',false]].forEach(([txt,v])=>{
+          const b = el('button','tfb',txt); b.type='button';
+          b.onclick=()=>{ if(st.locked) return; st.sel[j]=v; bs.forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); };
+          b.val=v; bs.push(b); td.appendChild(b);
+        });
+        st.btns.push(bs); tr.appendChild(td); t.appendChild(tr);
+      });
+      card.appendChild(t);
+    } else {
+      const w = el('div','sa sans','<span>Đáp số:</span>'); const inp = el('input'); inp.placeholder='Nhập kết quả';
+      inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(st); });
+      st.inp=inp; w.appendChild(inp); card.appendChild(w);
+    }
+    const act = el('div','act sans');
+    const bc = el('button','btn','Kiểm tra đáp án'); bc.onclick=()=>check(st);
+    const bv = el('button','btn ghost hidden','Xem lời giải'); bv.onclick=()=>{ const show = st.bx.sol.classList.contains('hidden'); [st.bx.sol,st.bx.note].forEach(x=>x.classList.toggle('hidden',!show || !!x.dataset.empty)); bv.textContent = show?'Ẩn lời giải':'Xem lời giải'; };
+    const msg = el('span','msg');
+    act.append(bc,bv,msg); card.appendChild(act);
+    st.bc=bc; st.bv=bv; st.msg=msg;
+    st.bx = boxes(q); card.appendChild(st.bx.w);
+    S.push(st); main.appendChild(card);
+  });
+}
+function norm(s){ return String(s).trim().replace(/\s+/g,'').replace(',', '.'); }
+function isRight(st){
+  const q=st.q;
+  if(st.type==='mc') return st.sel===q.ans;
+  if(st.type==='tf') return st.sel.every((v,j)=>v===q.ans[j]);
+  const a=norm(st.inp.value); if(a==='') return false;
+  return [q.ans].concat(q.accept||[]).some(t=>{ const b=norm(t); if(a===b) return true;
+    const x=parseFloat(a), y=parseFloat(b); return /^-?\d+(\.\d+)?$/.test(a) && /^-?\d+(\.\d+)?$/.test(b) && Math.abs(x-y)<1e-9; });
+}
+function empty(st){
+  if(st.type==='mc') return st.sel==null;
+  if(st.type==='tf') return st.sel.some(v=>v===null);
+  return norm(st.inp.value)==='';
+}
+function reveal(st){ // mark correct answers
+  const q=st.q;
+  if(st.type==='mc'){ st.opts.forEach((o,k)=>{ o.classList.remove('sel'); if(k===q.ans) o.classList.add('right'); else if(k===st.sel) o.classList.add('wrong'); }); }
+  else if(st.type==='tf'){ st.btns.forEach((bs,j)=>bs.forEach(b=>{ b.classList.remove('sel'); if(b.val===q.ans[j]) b.classList.add('right'); else if(st.sel[j]===b.val) b.classList.add('wrong'); })); }
+  else { st.inp.classList.add(isRight(st)?'right':'wrong'); }
+}
+function lock(st, ok){
+  st.locked=true; st.result=ok; st.bc.disabled=true; st.bc.textContent='Đã chấm';
+  if(st.inp) st.inp.disabled=true;
+  st.card.classList.add(ok?'done-ok':'done-bad'); st.bx.hint.classList.add('hidden');
+  reveal(st);
+  if(ok){ st.msg.className='msg ok'; st.msg.textContent='✔ Chính xác!'; st.bv.classList.remove('hidden'); }
+  else {
+    st.msg.className='msg bad';
+    st.msg.textContent = '✘ Chưa đúng. ' + (st.type==='sa' ? 'Đáp số đúng: '+String(st.q.ans).replace('.',',') : st.type==='mc' ? 'Đáp án đúng: '+L[st.q.ans] : 'Đáp án: '+st.q.ans.map((v,j)=>K[j]+') '+(v?'Đ':'S')).join('  '));
+    [st.bx.mis,st.bx.sol,st.bx.note].forEach(x=>{ if(!x.dataset.empty) x.classList.remove('hidden'); });
+  }
+  update();
+}
+function check(st){
+  if(st.locked) return;
+  if(empty(st)){ st.msg.className='msg hint'; st.msg.textContent = st.type==='tf'?'Hãy chọn Đúng/Sai cho tất cả các ý.':'Hãy chọn/nhập đáp án trước khi kiểm tra.'; return; }
+  const ok=isRight(st);
+  if(ok) return lock(st,true);
+  st.tries++;
+  if(st.tries===1){
+    st.msg.className='msg hint'; st.msg.textContent='Chưa đúng - xem gợi ý rồi thử lại.';
+    st.bx.hint.classList.remove('hidden'); st.bc.textContent='Kiểm tra lại (còn 1 lần)';
+  } else lock(st,false);
+}
+function update(){
+  const ok=S.filter(s=>s.result===true).length, bad=S.filter(s=>s.result===false).length;
+  document.getElementById('cOk').textContent=ok; document.getElementById('cBad').textContent=bad;
+  
+  return {ok,bad};
+}
+section('Phần I. Trắc nghiệm nhiều phương án lựa chọn', D.p1, 'mc', D.start_number);
+section('Phần II. Trắc nghiệm đúng sai', D.p2, 'tf');
+section('Phần III. Trắc nghiệm trả lời ngắn', D.p3, 'sa');
+function essaySection(list){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans','Phần IV. Tự luận <span class="tag">(tự làm rồi đối chiếu hướng dẫn giải - không tính vào số câu đúng/sai)</span>'));
+  list.forEach((q,i)=>{
+    const card = el('div','q essay');
+    const st = stem(q,i+1);
+    (q.parts||[]).forEach((pt,j)=>{ st.appendChild(el('div','ep','<b class="sans">'+K[j]+')</b> '+pt.text+(pt.points?' <span class="pt sans">('+pt.points+' điểm)</span>':''))); });
+    card.appendChild(st);
+    const ta = el('textarea','draft'); ta.placeholder='Nháp bài làm ở đây (không chấm điểm)…'; card.appendChild(ta);
+    const act = el('div','act sans'); card.appendChild(act);
+    const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+(q.hint||''));
+    const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+    const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải</div>'+solHtml(q,true));
+    const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+    if(q.hint){ const bh = el('button','btn ghost','💡 Gợi ý'); bh.onclick=()=>{ const sh=hint.classList.toggle('hidden'); bh.textContent = sh?'💡 Gợi ý':'Ẩn gợi ý'; }; act.appendChild(bh); }
+    const bs2 = el('button','btn','Xem hướng dẫn giải');
+    bs2.onclick=()=>{ const show = sol.classList.contains('hidden'); sol.classList.toggle('hidden',!show); if(q.mistake) mis.classList.toggle('hidden',!show); if(q.note) note.classList.toggle('hidden',!show); bs2.textContent = show?'Ẩn hướng dẫn giải':'Xem hướng dẫn giải'; };
+    act.appendChild(bs2);
+    card.append(hint,mis,sol,note);
+    main.appendChild(card);
+  });
+}
+essaySection(D.p4);
+const sub = el('div','submit sans'); const bs = el('button','btn','Nộp bài'); sub.appendChild(bs); main.appendChild(sub);
+const res = el('div','sans hidden'); res.id='result'; main.appendChild(res);
+bs.onclick=()=>{
+  S.forEach(st=>{ if(!st.locked) lock(st, !empty(st) && isRight(st)); });
+  const r=update(); bs.disabled=true;
+  res.innerHTML='<div style="font-size:18px;font-weight:700;margin-bottom:6px">Kết quả</div>Số câu đúng: <b style="color:var(--ok)">'+r.ok+'</b> / '+S.length+'<br>Số câu sai: <b style="color:var(--bad)">'+r.bad+'</b>'+(D.p4&&D.p4.length?'<div style="margin-top:8px;color:var(--mute);font-size:14px">Phần IV (tự luận): tự đối chiếu với hướng dẫn giải.</div>':'');
+  res.classList.remove('hidden'); res.scrollIntoView({behavior:'smooth',block:'center'});
+};
+update(); layout();
+function fits(box){ return [...box.children].every(o=>o.scrollWidth<=o.clientWidth+1); }
+function layout(){ document.querySelectorAll('.opts').forEach(box=>{ box.classList.remove('c2','c1'); if(fits(box)) return; box.classList.add('c2'); if(fits(box)) return; box.classList.remove('c2'); box.classList.add('c1'); }); }
+window.addEventListener('resize',layout);
+function typeset(){ if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().then(layout); }
+document.getElementById('mj').addEventListener('load',()=>{ MathJax.startup.promise.then(typeset); });
+</script>
+</body>
+</html>
