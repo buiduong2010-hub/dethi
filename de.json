@@ -1,4 +1,170 @@
 {
+ "toan6": [
+  [
+   null,
+   "Chương I: Tập hợp các số tự nhiên",
+   []
+  ],
+  [
+   null,
+   "Chương II: Tính chia hết trong tập hợp số tự nhiên",
+   []
+  ],
+  [
+   null,
+   "Chương III: Số nguyên",
+   []
+  ],
+  [
+   null,
+   "Chương IV: Một số hình phẳng trong thực tiễn",
+   []
+  ],
+  [
+   null,
+   "Chương V: Tính đối xứng của hình phẳng",
+   []
+  ],
+  [
+   null,
+   "Chương VI: Phân số",
+   []
+  ],
+  [
+   null,
+   "Chương VII: Số thập phân",
+   []
+  ],
+  [
+   null,
+   "Chương VIII: Những hình hình học cơ bản",
+   []
+  ],
+  [
+   null,
+   "Chương IX: Dữ liệu và xác suất thực nghiệm",
+   []
+  ],
+  [
+   null,
+   "⭐ Đề kiểm tra – Ôn tập",
+   []
+  ]
+ ],
+ "toan7": [
+  [
+   null,
+   "Chương I: Số hữu tỉ",
+   []
+  ],
+  [
+   null,
+   "Chương II: Số thực",
+   []
+  ],
+  [
+   null,
+   "Chương III: Góc và đường thẳng song song",
+   []
+  ],
+  [
+   null,
+   "Chương IV: Tam giác bằng nhau",
+   []
+  ],
+  [
+   null,
+   "Chương V: Thu thập và biểu diễn dữ liệu",
+   []
+  ],
+  [
+   null,
+   "Chương VI: Tỉ lệ thức và đại lượng tỉ lệ",
+   []
+  ],
+  [
+   null,
+   "Chương VII: Biểu thức đại số và đa thức một biến",
+   []
+  ],
+  [
+   null,
+   "Chương VIII: Làm quen với biến cố và xác suất",
+   []
+  ],
+  [
+   null,
+   "Chương IX: Quan hệ giữa các yếu tố trong tam giác",
+   []
+  ],
+  [
+   null,
+   "Chương X: Một số hình khối trong thực tiễn",
+   []
+  ],
+  [
+   null,
+   "⭐ Đề kiểm tra – Ôn tập",
+   []
+  ]
+ ],
+ "toan8": [
+  [
+   null,
+   "Chương I: Đa thức",
+   []
+  ],
+  [
+   null,
+   "Chương II: Hằng đẳng thức đáng nhớ và ứng dụng",
+   []
+  ],
+  [
+   null,
+   "Chương III: Tứ giác",
+   []
+  ],
+  [
+   null,
+   "Chương IV: Định lí Thalès",
+   []
+  ],
+  [
+   null,
+   "Chương V: Dữ liệu và biểu đồ",
+   []
+  ],
+  [
+   null,
+   "Chương VI: Phân thức đại số",
+   []
+  ],
+  [
+   null,
+   "Chương VII: Phương trình bậc nhất và hàm số bậc nhất",
+   []
+  ],
+  [
+   null,
+   "Chương VIII: Mở đầu về tính xác suất của biến cố",
+   []
+  ],
+  [
+   null,
+   "Chương IX: Tam giác đồng dạng",
+   []
+  ],
+  [
+   null,
+   "Chương X: Một số hình khối trong thực tiễn",
+   []
+  ],
+  [
+   null,
+   "⭐ Đề kiểm tra – Ôn tập",
+   []
+  ]
+ ],
  "toan9": [
   [
    "toan9/9-hk1-de-kiem-tra-thu-so-03.html",
@@ -638,10 +804,6 @@
   ]
  ],
  "dgnl": [
-  [
-   "dgnl/cap-nhat-giao-dien.html",
-   "📑 cap-nhat-giao-dien"
-  ],
   [
    null,
    "📑 Đề mẫu ĐHQG Hà Nội"
