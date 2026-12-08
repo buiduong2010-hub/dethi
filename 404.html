@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đang chuyển trang… – Thư viện Toán</title>
+<script>
+/* Trang tự chuyển hướng: các đề đã đổi chỗ khi sắp xếp lại thư viện (12/2026).
+   Link cũ học sinh đã lưu vẫn mở được đề ở chỗ mới. */
+var MAP = {
+"toan9/De-luyen-tap-Toan-9-De-so-03.html": "toan9/9-hk1-de-kiem-tra-thu-so-03.html",
+"toan9/9-Phu-tho-De-4-luyen-tap-Toan-9.html": "toan9/9-hk1-de-on-thi-so-04-phu-tho.html",
+"toan10/Bai7_Cac_khai_niem_mo_dau_vecto.html": "toan10/10-c4-b7-cac-khai-niem-mo-dau-vecto.html",
+"toan10/Bai8_Tong_va_hieu_hai_vecto.html": "toan10/10-c4-b8-tong-va-hieu-hai-vecto.html",
+"toan10/Bai9_Tich_vecto_voi_mot_so.html": "toan10/10-c4-b9-tich-vecto-voi-mot-so.html",
+"toan10/Bai10_Vecto_trong_mat_phang_toa_do.html": "toan10/10-c4-b10-vecto-trong-mat-phang-toa-do.html",
+"tnthpt/Bai8_thi_online.html": "toan10/10-c4-b8-kiem-tra-online.html",
+"tnthpt/Bai9_thi_online-1-.html": "toan10/10-c4-b9-kiem-tra-online.html",
+"11.On-tap-phep-dem.html": "toan10/10-c8-hoan-vi-chinh-hop-to-hop.html",
+"tnthpt/De-cuong-on-tap-cuoi-ki-1-Toan-10.html": "toan10/10-hk1-de-cuong-on-tap.html",
+"tnthpt/de-luyen-tap-de-1-1-.html": "toan10/10-hk1-de-luyen-tap-so-01.html",
+"tnthpt/de-luyen-tap-de-2.html": "toan10/10-hk1-de-luyen-tap-so-02.html",
+"tnthpt/De-luyen-tap-so-3-Toan-10.html": "toan10/10-hk1-de-luyen-tap-so-03.html",
+"tnthpt/De-luyen-tap-so-4-Toan-10.html": "toan10/10-hk1-de-luyen-tap-so-04.html",
+"tnthpt/De-luyen-tap-so-5-Toan-10.html": "toan10/10-hk1-de-luyen-tap-so-05.html",
+"bien-co-hop.html": "toan11/11-c8-bien-co-hop-giao-doc-lap.html",
+"quy-tac-cong-xac-suat.html": "toan11/11-c8-quy-tac-cong-xac-suat.html",
+"11 de cuong giua ki 2.html": "toan11/11-gk2-de-cuong-on-tap.html",
+"11-de-on-tap-cuoi-ki-2-de-so-1.html": "toan11/11-ck2-de-on-tap-so-01.html",
+"11-de-on-tap-cuoi-ki-2-de-so-2.html": "toan11/11-ck2-de-on-tap-so-02.html",
+"11-de-on-tap-cuoi-ki-2-de-so-3.html": "toan11/11-ck2-de-on-tap-so-03-tran-phu.html",
+"1-chuyen-lao-cai.html": "toan11/11-de-kiem-tra-chuyen-hoang-van-thu.html",
+"doanh-thu-va-loi-nhuan.html": "toan12/12-c1-toi-uu-doanh-thu-loi-nhuan.html",
+"tnthpt/Luyen-tap-Bai-toan-kinh-te.html": "toan12/12-c1-luyen-tap-bai-toan-kinh-te.html",
+"toan12/BAI-6.-VECTO-TRONG-KHONG-GIAN-DE-1.html": "toan12/12-c2-b6-vecto-trong-khong-gian-de1.html",
+"toan12/BAI-6.-VECTO-TRONG-KHONG-GIAN-DE-2.html": "toan12/12-c2-b6-vecto-trong-khong-gian-de2.html",
+"toan12/BAI-7-HE-TOA-DO-TRONG-KHONG-GIAN-DE-1.html": "toan12/12-c2-b7-he-toa-do-trong-khong-gian-de1.html",
+"toan12/BAI-7-HE-TOA-DO-TRONG-KHONG-GIAN-DE-2.html": "toan12/12-c2-b7-he-toa-do-trong-khong-gian-de2.html",
+"toan12/DE-1-BAI-8-BIEU-THUC-TOA-DO-CAC-PHEP-TOAN-VECTO-GV-29-30-31-32.html": "toan12/12-c2-b8-bieu-thuc-toa-do-vecto-de1.html",
+"toan12/DE-2-BAI-8-BIEU-THUC-TOA-DO-CAC-PHEP-TOAN-VECTO-GV-29-30-31-32.html": "toan12/12-c2-b8-bieu-thuc-toa-do-vecto-de2.html",
+"toan12/DE-1-on-tap-chuong.html": "toan12/12-c2-b9-on-tap-chuong-ii-de1.html",
+"toan12/DE-2-12-on-tap-chuong.html": "toan12/12-c2-b9-on-tap-chuong-ii-de2.html",
+"tnthpt/Toan12_ChuDe04_TracNghiem.html": "toan12/12-cd04-vecto-he-toa-do-khong-gian.html",
+"toan12/BAI-10-KHOANG-BIEN-THIEN-VA-KHOANG-TU-PHAN-VI-DE-1.html": "toan12/12-c3-b10-khoang-bien-thien-tu-phan-vi-de1.html",
+"toan12/BAI-10-KHOANG-BIEN-THIEN-VA-KHOANG-TU-PHAN-VI-DE-2.html": "toan12/12-c3-b10-khoang-bien-thien-tu-phan-vi-de2.html",
+"toan12/Phieu1_Bai11_Phuong_sai_do_lech_chuan.html": "toan12/12-c3-b11-phuong-sai-do-lech-chuan-phieu1.html",
+"toan12/Phieu2_Bai11_Phuong_sai_do_lech_chuan.html": "toan12/12-c3-b11-phuong-sai-do-lech-chuan-phieu2.html",
+"toan12/De1_Bai12_On_tap_chuong_III.html": "toan12/12-c3-b12-on-tap-chuong-iii-de1.html",
+"toan12/De2_Bai12_On_tap_chuong_III.html": "toan12/12-c3-b12-on-tap-chuong-iii-de2.html",
+"toan12/De-HK1-Toan-12-Can-Tho-2025-2026-Ma-de-2101.html": "toan12/12-hk1-can-tho-2025-2026-ma-2101.html",
+"tnthpt/de-luyen-tap-toan12-chuyen-vinh-485.html": "toan12/12-hk1-chuyen-dh-vinh-ma-485.html",
+"toan12/de-cuoi-ki-1-toan-12-chuyen-dh-vinh-2025-2026.html": "toan12/12-hk1-chuyen-dh-vinh-2025-2026.html",
+"tnthpt/de-luyen-tap-toan12-hung-yen-0119.html": "toan12/12-hk1-so-hung-yen-ma-0119.html",
+"toan12/de-cuoi-ki-1-toan-12-so-hung-yen-2025-2026.html": "toan12/12-hk1-so-hung-yen-2025-2026.html",
+"tnthpt/de-cuoi-ki-1-toan-12-chuyen-ha-long-2024-2025_1.html": "toan12/12-hk1-chuyen-ha-long-2024-2025.html",
+"tnthpt/de-cuoi-ki-1-toan-12-chuyen-le-khiet-2024-2025_1.html": "toan12/12-hk1-chuyen-le-khiet-2024-2025.html",
+"toan12/De_cuoi_HK1_Toan12_ThanhMien_MaDe1201.html": "toan12/12-hk1-thanh-mien-2025-2026-ma-1201.html",
+"toan12/De_cuoi_HK1_Toan12_TrieuSon4_MaDe126.html": "toan12/12-hk1-trieu-son-4-2024-2025-ma-126.html",
+"toan12/De_CK1_Toan12_LeLoi_QuangTri_ma210.html": "toan12/12-hk1-le-loi-quang-tri-ma-210.html",
+"toan12/De_HK1_Toan12_VietDuc_HaNoi_ma9653.html": "toan12/12-hk1-viet-duc-ha-noi-ma-9653.html",
+"toan12/de-luyen-tap-ma-de-101.html": "toan12/12-hk1-kscl-nam-dinh-ma-101.html",
+"toan12/de-luyen-tap-toan12-cau1-51.html": "toan12/12-hk1-de-cuong-cau-01-51.html",
+"toan12/de-luyen-tap-toan12-cau52-93.html": "toan12/12-hk1-de-cuong-cau-52-93.html",
+"toan12/BAI-11-NGUYEN-HAM-De-1.html": "toan12/12-c4-b11-nguyen-ham-de1.html",
+"toan12/BAI-11-NGUYEN-HAM-De-2.html": "toan12/12-c4-b11-nguyen-ham-de2.html",
+"toan12/BAI-12-TICH-PHAN-De-1.html": "toan12/12-c4-b12-tich-phan-de1.html",
+"toan12/BAI-12-TICH-PHAN-De-2.html": "toan12/12-c4-b12-tich-phan-de2.html",
+"toan12/BAI-13-UNG-DUNG-HINH-HOC-CUA-TICH-PHAN-de-1.html": "toan12/12-c4-b13-ung-dung-hinh-hoc-tich-phan-de1.html",
+"toan12/BAI-13-UNG-DUNG-HINH-HOC-CUA-TICH-PHAN-de-2.html": "toan12/12-c4-b13-ung-dung-hinh-hoc-tich-phan-de2.html",
+"toan12/BAI-ON-TAP-CUOI-CHUONG-IV-De-1.html": "toan12/12-c4-on-tap-chuong-iv-de1.html",
+"toan12/BAI-ON-TAP-CUOI-CHUONG-IV-De-2.html": "toan12/12-c4-on-tap-chuong-iv-de2.html",
+"toan12/Toan12_ChuDe08_TracNghiem.html": "toan12/12-cd08-nguyen-ham.html",
+"toan12/Chu-de-09.-Tich-phan.html": "toan12/12-cd09-tich-phan.html",
+"tnthpt/Toan12_ChuDe09_TracNghiem.html": "toan12/12-cd09-tich-phan-co-ban.html",
+"tnthpt/Toan12_ChuDe10_TracNghiem.html": "toan12/12-cd10-ung-dung-tich-phan.html",
+"toan12/pt_mat_phang.html": "toan12/12-c5-b14-pt-mat-phang-level1.html",
+"toan12/Bai14_PT_mat_phang_luyen_tap.html": "toan12/12-c5-b14-pt-mat-phang-level2.html",
+"toan12/Bai-14-PT-Mat-phang-De-1.html": "toan12/12-c5-b14-pt-mat-phang-phieu1.html",
+"toan12/Bai-14-PT-Mat-phang-De-2.html": "toan12/12-c5-b14-pt-mat-phang-phieu2.html",
+"toan12/Bai-15-Phuong-trinh-duong-thang-trong-khong-gian-De-1.html": "toan12/12-c5-b15-pt-duong-thang-phieu1.html",
+"toan12/Bai-15-Phuong-trinh-duong-thang-trong-khong-gian-De-2.html": "toan12/12-c5-b15-pt-duong-thang-phieu2.html",
+"toan12/Bai-16-Cong-thuc-tinh-goc-De-1.html": "toan12/12-c5-b16-cong-thuc-tinh-goc-phieu1.html",
+"toan12/Bai-16-Cong-thuc-tinh-goc-De-2.html": "toan12/12-c5-b16-cong-thuc-tinh-goc-phieu2.html",
+"toan12/Bai-17-Phuong-trinh-mat-cau-De-1.html": "toan12/12-c5-b17-pt-mat-cau-phieu1.html",
+"toan12/Bai-17-Phuong-trinh-mat-cau-De-2.html": "toan12/12-c5-b17-pt-mat-cau-phieu2.html",
+"toan12/BAI-ON-TAP-CHUONG-V-De-1.html": "toan12/12-c5-on-tap-chuong-v-de1.html",
+"toan12/BAI-ON-TAP-CHUONG-V-De-2.html": "toan12/12-c5-on-tap-chuong-v-de2.html",
+"tnthpt/Toan12_ChuDe11_TracNghiem.html": "toan12/12-cd11-mat-phang-duong-thang-mat-cau.html",
+"toan12/20-cau-xac-suat-co-dieu-kien-bayes-1-.html": "toan12/12-c6-20-cau-xac-suat-co-dieu-kien-bayes.html",
+"toan12/BAI-18-XAC-SUAT-CO-DIEU-KIEN-DE-1.html": "toan12/12-c6-b18-xac-suat-co-dieu-kien-de1.html",
+"toan12/BAI-18-XAC-SUAT-CO-DIEU-KIEN-DE-2.html": "toan12/12-c6-b18-xac-suat-co-dieu-kien-de2.html",
+"toan12/BAI-19.-CONG-THUC-XAC-SUAT-TOAN-PHAN-VA-CONG-THUC-BAYES-DE-1.html": "toan12/12-c6-b19-xac-suat-toan-phan-bayes-de1.html",
+"toan12/BAI-19.-CONG-THUC-XAC-SUAT-TOAN-PHAN-VA-CONG-THUC-BAYES-DE-2-CT.html": "toan12/12-c6-b19-xac-suat-toan-phan-bayes-de2.html",
+"toan12/BAI-TAP-ON-CHUONG-VI-1.html": "toan12/12-c6-on-tap-chuong-vi-de1.html",
+"toan12/de2_xac_suat_bayes-1-.html": "toan12/12-c6-xac-suat-bayes-de2.html",
+"tnthpt/Toan12_ChuDe15_TracNghiem.html": "toan12/12-cd15-xac-suat-dk-thong-ke-ghep-nhom.html",
+"tnthpt/Toan12_ChuDe21_TracNghiem.html": "toan12/12-cd21-xac-suat-dieu-kien.html",
+"tnthpt/de-kscl-toan12-cum04-phutho-0101.html": "tnthpt/tn-cum04-phu-tho-2026-2027-ma-0101.html",
+"tnthpt/de-thi-thu-toan12-do-luong-2-0305.html": "tnthpt/tn-do-luong-2-nghe-an-2026-2027-ma-0305.html",
+"tnthpt/de-yen-lac.html": "tnthpt/tn-yen-lac-lan1.html",
+"8.so-gddt-hue.html": "tnthpt/tn-so-hue-2026.html",
+"7-so-ha-tinh.html": "tnthpt/tn-so-ha-tinh-2026.html",
+"6-cum-hai-phong.html": "tnthpt/tn-cum-hai-phong-2026.html",
+"de-khao-sat-toan-12-phu-tho-ma-0101.html": "tnthpt/tn-cum-chuyen-phu-tho-2025-2026-ma-0101.html",
+"5-so-hung-yen.html": "tnthpt/tn-so-hung-yen-lan1.html",
+"4-tran-phu-phu-tho.html": "tnthpt/tn-tran-phu-phu-tho-so3-2025.html",
+"3-so-nghe-an.html": "tnthpt/tn-so-nghe-an.html",
+"2-le-thanh-tong.html": "tnthpt/tn-le-thanh-tong.html",
+"tnthpt/VatLi_KHTNHN_ThiThu2026_thi_online.html": "mon-khac/vat-li-tn-2026-chuyen-khtn-ha-noi.html",
+"tnthpt/VatLi_ThamKhao2027_thi_online.html": "mon-khac/vat-li-tn-2027-de-tham-khao.html",
+"tnthpt/Tieng-Anh-6-Unit-1-Tu-moi-va-Bai-tap.html": "mon-khac/tieng-anh-6-unit1-tu-moi-va-bai-tap.html",
+"tnthpt/Tieng_Anh_6___Unit_1__My_New_School-1-.html": "mon-khac/tieng-anh-6-unit1-my-new-school.html",
+"tnthpt/BAI-6.-VECTO-TRONG-KHONG-GIAN-DE-1.html": "toan12/12-c2-b6-vecto-trong-khong-gian-de1.html",
+"tnthpt/BAI-6.-VECTO-TRONG-KHONG-GIAN-DE-2.html": "toan12/12-c2-b6-vecto-trong-khong-gian-de2.html",
+"tnthpt/BAI-7-HE-TOA-DO-TRONG-KHONG-GIAN-DE-1.html": "toan12/12-c2-b7-he-toa-do-trong-khong-gian-de1.html",
+"tnthpt/BAI-7-HE-TOA-DO-TRONG-KHONG-GIAN-DE-2.html": "toan12/12-c2-b7-he-toa-do-trong-khong-gian-de2.html",
+"tnthpt/DE-1-BAI-8-BIEU-THUC-TOA-DO-CAC-PHEP-TOAN-VECTO-GV-29-30-31-32.html": "toan12/12-c2-b8-bieu-thuc-toa-do-vecto-de1.html",
+"tnthpt/DE-2-BAI-8-BIEU-THUC-TOA-DO-CAC-PHEP-TOAN-VECTO-GV-29-30-31-32.html": "toan12/12-c2-b8-bieu-thuc-toa-do-vecto-de2.html",
+"tnthpt/DE-1-on-tap-chuong.html": "toan12/12-c2-b9-on-tap-chuong-ii-de1.html",
+"tnthpt/DE-2-12-on-tap-chuong.html": "toan12/12-c2-b9-on-tap-chuong-ii-de2.html",
+"tnthpt/Bai14_PT_mat_phang_luyen_tap.html": "toan12/12-c5-b14-pt-mat-phang-level2.html",
+"tnthpt/Toan12_ChuDe08_TracNghiem.html": "toan12/12-cd08-nguyen-ham.html",
+"tnthpt/xac-suat-co-dieu-kien-bayes.html": "toan12/12-c6-20-cau-xac-suat-co-dieu-kien-bayes.html",
+"tnthpt/de-cuoi-ki-1-toan-12-chuyen-ha-long-2024-2025.html": "toan12/12-hk1-chuyen-ha-long-2024-2025.html",
+"tnthpt/de-cuoi-ki-1-toan-12-chuyen-le-khiet-2024-2025.html": "toan12/12-hk1-chuyen-le-khiet-2024-2025.html",
+"tnthpt/de-luyen-tap-de-1.html": "toan10/10-hk1-de-luyen-tap-so-01.html",
+"toan12/de2_xac_suat_bayes.html": "toan12/12-c6-xac-suat-bayes-de2.html",
+"tnthpt/Bai8_thi_online-2-.html": "toan10/10-c4-b8-kiem-tra-online.html"
+};
+(function(){
+  var p = location.pathname, base = '/', i = p.indexOf('/dethi/');
+  if (i >= 0) { base = p.slice(0, i + 7); p = p.slice(i + 7); } else p = p.replace(/^\//, '');
+  try { p = decodeURIComponent(p); } catch (e) {}
+  var to = MAP[p];
+  if (!to) { var lo = p.toLowerCase(); for (var k in MAP) if (k.toLowerCase() === lo) { to = MAP[k]; break; } }
+  window.__home = base;
+  if (to) location.replace(base + to + location.search + location.hash);
+  else window.__notfound = true;
+})();
+</script>
+<style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f4f7f6;color:#2c3e50;text-align:center;padding:60px 20px}
+.box{max-width:520px;margin:auto;background:#fff;border-radius:14px;padding:30px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+a.btn{display:inline-block;margin-top:16px;background:#27ae60;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700}</style>
+</head><body><div class="box"><h2 id="t">Đang chuyển tới đề…</h2>
+<p id="m">Thư viện vừa được sắp xếp lại, trang sẽ tự mở đề ở vị trí mới.</p>
+<a class="btn" id="h" href="./">📚 Về Thư viện Toán</a></div>
+<script>document.getElementById('h').href = window.__home || '/';
+if (window.__notfound) { document.title = 'Không tìm thấy – Thư viện Toán'; document.getElementById('t').textContent = 'Không tìm thấy trang này';
+document.getElementById('m').textContent = 'Đề có thể đã được đổi tên hoặc chuyển chỗ. Thầy/em vào Thư viện và tìm trong menu nhé.'; }</script>
+</body></html>

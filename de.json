@@ -1,543 +1,643 @@
 {
  "toan9": [
   [
-   "toan9/De-luyen-tap-Toan-9-De-so-03.html",
-   "📝 9-De luyen tap Toan 9 - De so 03"
-  ],
-  [
-   "toan9/9-Phu-tho-De-4-luyen-tap-Toan-9.html",
-   "📝 9-Phu-tho-De 4 luyen tap Toan 9"
+   "toan9/9-hk1-de-kiem-tra-thu-so-03.html",
+   "📍 Ôn tập học kì I",
+   [
+    [
+     "toan9/9-hk1-de-kiem-tra-thu-so-03.html",
+     "📝 Đề kiểm tra thử cuối kì I – Đề số 03"
+    ],
+    [
+     "toan9/9-hk1-de-on-thi-so-04-phu-tho.html",
+     "📝 Đề ôn thi học kì I – Đề số 04 (Phú Thọ)"
+    ]
+   ]
   ],
   [
    null,
-   "📄 Tài liệu ôn thi vào 10"
+   "📍 Tài liệu ôn thi vào 10",
+   []
   ]
  ],
  "toan10": [
   [
    null,
-   "Chương 1: Mệnh đề và tập hợp"
+   "Chương 1: Mệnh đề và tập hợp",
+   []
   ],
   [
    null,
-   "Chương 2: BPT bậc nhất hai ẩn"
+   "Chương 2: BPT bậc nhất hai ẩn",
+   []
   ],
   [
    null,
-   "Chương 3: Hệ thức lượng trong tam giác"
+   "Chương 3: Hệ thức lượng trong tam giác",
+   []
   ],
   [
-   "toan10/Bai7_Cac_khai_niem_mo_dau_vecto.html",
+   "toan10/10-c4-b7-cac-khai-niem-mo-dau-vecto.html",
    "Chương 4: Vectơ",
    [
     [
-     "toan10/Bai7_Cac_khai_niem_mo_dau_vecto.html",
-     "📄 Bai7_Cac_khai_niem_mo_dau_vecto"
+     "toan10/10-c4-b7-cac-khai-niem-mo-dau-vecto.html",
+     "📄 Bài 7: Các khái niệm mở đầu"
     ],
     [
-     "toan10/Bai8_Tong_va_hieu_hai_vecto.html",
-     "📄 Bai8_Tong_va_hieu_hai_vecto"
+     "toan10/10-c4-b8-tong-va-hieu-hai-vecto.html",
+     "📄 Bài 8: Tổng và hiệu hai vectơ"
     ],
     [
-     "toan10/Bai9_Tich_vecto_voi_mot_so.html",
-     "📄 Bai9_Tich_vecto_voi_mot_so"
+     "toan10/10-c4-b8-kiem-tra-online.html",
+     "📝 Bài 8: Kiểm tra online (gửi điểm)"
     ],
     [
-     "toan10/Bai10_Vecto_trong_mat_phang_toa_do.html",
-     "📄 Bai10_Vecto_trong_mat_phang_toa_do"
+     "toan10/10-c4-b9-tich-vecto-voi-mot-so.html",
+     "📄 Bài 9: Tích của vectơ với một số"
+    ],
+    [
+     "toan10/10-c4-b9-kiem-tra-online.html",
+     "📝 Bài 9: Kiểm tra online (gửi điểm)"
+    ],
+    [
+     "toan10/10-c4-b10-vecto-trong-mat-phang-toa-do.html",
+     "📄 Bài 10: Vectơ trong mặt phẳng tọa độ"
     ]
    ]
   ],
   [
    null,
-   "Chương 5: Các số đặc trưng mẫu số liệu"
+   "Chương 5: Các số đặc trưng mẫu số liệu",
+   []
+  ],
+  [
+   "toan10/10-hk1-de-cuong-on-tap.html",
+   "⭐ Ôn tập cuối kì I",
+   [
+    [
+     "toan10/10-hk1-de-cuong-on-tap.html",
+     "📄 Đề cương ôn tập cuối kì I"
+    ],
+    [
+     "toan10/10-hk1-de-luyen-tap-so-01.html",
+     "📝 Đề luyện tập số 1"
+    ],
+    [
+     "toan10/10-hk1-de-luyen-tap-so-02.html",
+     "📝 Đề luyện tập số 2"
+    ],
+    [
+     "toan10/10-hk1-de-luyen-tap-so-03.html",
+     "📝 Đề luyện tập số 3"
+    ],
+    [
+     "toan10/10-hk1-de-luyen-tap-so-04.html",
+     "📝 Đề luyện tập số 4"
+    ],
+    [
+     "toan10/10-hk1-de-luyen-tap-so-05.html",
+     "📝 Đề luyện tập số 5"
+    ]
+   ]
   ],
   [
    null,
-   "Chương 6: Hàm số, đồ thị và vận dụng"
+   "Chương 6: Hàm số, đồ thị và vận dụng",
+   []
   ],
   [
    null,
-   "Chương 7: Phương trình đường thẳng"
+   "Chương 7: Phương trình đường thẳng",
+   []
+  ],
+  [
+   "toan10/10-c8-hoan-vi-chinh-hop-to-hop.html",
+   "Chương 8: Đại số tổ hợp",
+   [
+    [
+     "toan10/10-c8-hoan-vi-chinh-hop-to-hop.html",
+     "📄 Chuyên đề: Hoán vị – Chỉnh hợp – Tổ hợp"
+    ]
+   ]
   ],
   [
    null,
-   "Chương 8: Đại số tổ hợp"
-  ],
-  [
-   null,
-   "Chương 9: Tính xác suất cổ điển"
+   "Chương 9: Tính xác suất cổ điển",
+   []
   ]
  ],
  "toan11": [
   [
    null,
-   "Chương I: Hàm số lượng giác & PT lượng giác"
+   "Chương I: Hàm số lượng giác & PT lượng giác",
+   []
   ],
   [
    null,
-   "Chương II: Dãy số. Cấp số cộng và nhân"
+   "Chương II: Dãy số. Cấp số cộng và nhân",
+   []
   ],
   [
    null,
-   "Chương III: Số đặc trưng mẫu số liệu ghép nhóm"
+   "Chương III: Số đặc trưng mẫu số liệu ghép nhóm",
+   []
   ],
   [
    null,
-   "Chương IV: Quan hệ song song"
+   "Chương IV: Quan hệ song song",
+   []
   ],
   [
    null,
-   "Chương V: Giới hạn. Hàm số liên tục"
+   "Chương V: Giới hạn. Hàm số liên tục",
+   []
   ],
   [
    null,
-   "Chương VI: Hàm số mũ và lôgarit"
+   "Chương VI: Hàm số mũ và lôgarit",
+   []
   ],
   [
    null,
-   "Chương VII: Quan hệ vuông góc"
+   "Chương VII: Quan hệ vuông góc",
+   []
+  ],
+  [
+   "toan11/11-c8-bien-co-hop-giao-doc-lap.html",
+   "Chương VIII: Quy tắc tính xác suất",
+   [
+    [
+     "toan11/11-c8-bien-co-hop-giao-doc-lap.html",
+     "📄 Chuyên đề: Biến cố hợp, giao, độc lập"
+    ],
+    [
+     "toan11/11-c8-quy-tac-cong-xac-suat.html",
+     "📄 Chuyên đề: Quy tắc cộng xác suất"
+    ],
+    [
+     "toan10/10-c8-hoan-vi-chinh-hop-to-hop.html",
+     "📄 Ôn lại: Hoán vị – Chỉnh hợp – Tổ hợp"
+    ]
+   ]
   ],
   [
    null,
-   "Chương VIII: Quy tắc tính xác suất"
+   "Chương IX: Đạo hàm",
+   []
   ],
   [
-   null,
-   "Chương IX: Đạo hàm"
+   "toan11/11-gk2-de-cuong-on-tap.html",
+   "⭐ Ôn tập – Kiểm tra học kì II",
+   [
+    [
+     "toan11/11-gk2-de-cuong-on-tap.html",
+     "📄 Đề cương ôn tập giữa kì II"
+    ],
+    [
+     "toan11/11-ck2-de-on-tap-so-01.html",
+     "📝 Đề ôn tập cuối kì II – Số 1"
+    ],
+    [
+     "toan11/11-ck2-de-on-tap-so-02.html",
+     "📝 Đề ôn tập cuối kì II – Số 2"
+    ],
+    [
+     "toan11/11-ck2-de-on-tap-so-03-tran-phu.html",
+     "📝 Đề ôn tập cuối kì II – Số 3 (THPT Trần Phú)"
+    ],
+    [
+     "toan11/11-de-kiem-tra-chuyen-hoang-van-thu.html",
+     "📝 Đề kiểm tra Toán 11 – Chuyên Hoàng Văn Thụ"
+    ]
+   ]
   ]
  ],
  "toan12": [
   [
-   "toan12/De-HK1-Toan-12-Can-Tho-2025-2026-Ma-de-2101.html",
+   "toan12/12-c1-toi-uu-doanh-thu-loi-nhuan.html",
    "Chương I: Ứng dụng đạo hàm khảo sát hàm số",
    [
     [
-     "toan12/De-HK1-Toan-12-Can-Tho-2025-2026-Ma-de-2101.html",
-     "📄 Đề HK1 Toán 12 Cần Thơ 2025-2026 - Mã đề 2101"
+     "toan12/12-c1-toi-uu-doanh-thu-loi-nhuan.html",
+     "📄 Chuyên đề: Tối ưu doanh thu và lợi nhuận"
+    ],
+    [
+     "toan12/12-c1-luyen-tap-bai-toan-kinh-te.html",
+     "📄 Luyện tập: Bài toán kinh tế"
     ]
    ]
   ],
   [
-   "tnthpt/BAI-6.-VECTO-TRONG-KHONG-GIAN-DE-1.html",
-   "Chương II: Vector và tọa độ trong không gian",
+   "toan12/12-c2-b6-vecto-trong-khong-gian-de1.html",
+   "Chương II: Vectơ và tọa độ trong không gian",
    [
     [
-     "tnthpt/BAI-6.-VECTO-TRONG-KHONG-GIAN-DE-1.html",
-     "📝 BÀI 6. VECTO TRONG KHÔNG GIAN - ĐỀ 1"
+     "toan12/12-c2-b6-vecto-trong-khong-gian-de1.html",
+     "📄 Bài 6: Vectơ trong không gian – Đề 1"
     ],
     [
-     "toan12/BAI-6.-VECTO-TRONG-KHONG-GIAN-DE-1.html",
-     "📄 BÀI 6. VECTO TRONG KHÔNG GIAN - ĐỀ 1"
+     "toan12/12-c2-b6-vecto-trong-khong-gian-de2.html",
+     "📄 Bài 6: Vectơ trong không gian – Đề 2"
     ],
     [
-     "toan12/BAI-6.-VECTO-TRONG-KHONG-GIAN-DE-2.html",
-     "📄 BÀI 6. VECTO TRONG KHÔNG GIAN - ĐỀ 2"
+     "toan12/12-c2-b7-he-toa-do-trong-khong-gian-de1.html",
+     "📄 Bài 7: Hệ tọa độ trong không gian – Đề 1"
     ],
     [
-     "toan12/BAI-7-HE-TOA-DO-TRONG-KHONG-GIAN-DE-1.html",
-     "📄 BÀI 7 HỆ TOẠ ĐỘ TRONG KHÔNG GIAN - ĐỀ 1"
+     "toan12/12-c2-b7-he-toa-do-trong-khong-gian-de2.html",
+     "📄 Bài 7: Hệ tọa độ trong không gian – Đề 2"
     ],
     [
-     "toan12/BAI-7-HE-TOA-DO-TRONG-KHONG-GIAN-DE-2.html",
-     "📄 BÀI 7 HỆ TOẠ ĐỘ TRONG KHÔNG GIAN - ĐỀ 2"
+     "toan12/12-c2-b8-bieu-thuc-toa-do-vecto-de1.html",
+     "📄 Bài 8: Biểu thức tọa độ các phép toán vectơ – Đề 1"
     ],
     [
-     "toan12/DE-1-BAI-8-BIEU-THUC-TOA-DO-CAC-PHEP-TOAN-VECTO-GV-29-30-31-32.html",
-     "📄 ĐỀ 1-BÀI 8 BIỂU THỨC TỌA ĐỘ CÁC PHÉP TOÁN VECTƠ GV 29-30-31-32"
+     "toan12/12-c2-b8-bieu-thuc-toa-do-vecto-de2.html",
+     "📄 Bài 8: Biểu thức tọa độ các phép toán vectơ – Đề 2"
     ],
     [
-     "toan12/DE-1-on-tap-chuong.html",
-     "📄 ĐỀ 1-on tap chuong"
+     "toan12/12-c2-b9-on-tap-chuong-ii-de1.html",
+     "📄 Bài 9: Ôn tập chương II – Đề 1"
     ],
     [
-     "toan12/DE-2-12-on-tap-chuong.html",
-     "📄 ĐỀ 2-12-on-tap-chuong"
+     "toan12/12-c2-b9-on-tap-chuong-ii-de2.html",
+     "📄 Bài 9: Ôn tập chương II – Đề 2"
     ],
     [
-     "toan12/DE-2-BAI-8-BIEU-THUC-TOA-DO-CAC-PHEP-TOAN-VECTO-GV-29-30-31-32.html",
-     "📄 ĐỀ 2-BÀI 8 BIỂU THỨC TỌA ĐỘ CÁC PHÉP TOÁN VECTƠ GV 29-30-31-32"
-    ],
-    [
-     "tnthpt/DE-1-BAI-8-BIEU-THUC-TOA-DO-CAC-PHEP-TOAN-VECTO-GV-29-30-31-32.html",
-     "📝 ĐỀ 1-BÀI 8 BIỂU THỨC TỌA ĐỘ CÁC PHÉP TOÁN VECTƠ GV 29-30-31-32"
-    ],
-    [
-     "tnthpt/DE-2-BAI-8-BIEU-THUC-TOA-DO-CAC-PHEP-TOAN-VECTO-GV-29-30-31-32.html",
-     "📝 ĐỀ 2-BÀI 8 BIỂU THỨC TỌA ĐỘ CÁC PHÉP TOÁN VECTƠ GV 29-30-31-32"
-    ],
-    [
-     "tnthpt/Toan12_ChuDe04_TracNghiem.html",
-     "📝 Vec tơ-Hệ tọa độ trong không gian"
+     "toan12/12-cd04-vecto-he-toa-do-khong-gian.html",
+     "🎯 Chủ đề 04: Vectơ – Hệ tọa độ trong không gian"
     ]
    ]
   ],
   [
-   "toan12/BAI-10-KHOANG-BIEN-THIEN-VA-KHOANG-TU-PHAN-VI-DE-1.html",
+   "toan12/12-c3-b10-khoang-bien-thien-tu-phan-vi-de1.html",
    "Chương III: Đặc trưng đo mức độ phân tán số liệu",
    [
     [
-     "toan12/BAI-10-KHOANG-BIEN-THIEN-VA-KHOANG-TU-PHAN-VI-DE-1.html",
-     "📄 BÀI 10 KHOẢNG BIẾN THIÊN VÀ KHOẢNG TỨ PHÂN VỊ - ĐỀ 1"
+     "toan12/12-c3-b10-khoang-bien-thien-tu-phan-vi-de1.html",
+     "📄 Bài 10: Khoảng biến thiên, khoảng tứ phân vị – Đề 1"
     ],
     [
-     "toan12/BAI-10-KHOANG-BIEN-THIEN-VA-KHOANG-TU-PHAN-VI-DE-2.html",
-     "📄 BÀI 10 KHOẢNG BIẾN THIÊN VÀ KHOẢNG TỨ PHÂN VỊ - ĐỀ 2"
+     "toan12/12-c3-b10-khoang-bien-thien-tu-phan-vi-de2.html",
+     "📄 Bài 10: Khoảng biến thiên, khoảng tứ phân vị – Đề 2"
     ],
     [
-     "toan12/De1_Bai12_On_tap_chuong_III.html",
-     "📄 De1_Bai12_On_tap_chuong_III"
+     "toan12/12-c3-b11-phuong-sai-do-lech-chuan-phieu1.html",
+     "📄 Bài 11: Phương sai và độ lệch chuẩn – Phiếu 1"
     ],
     [
-     "toan12/De2_Bai12_On_tap_chuong_III.html",
-     "📄 De2_Bai12_On_tap_chuong_III"
+     "toan12/12-c3-b11-phuong-sai-do-lech-chuan-phieu2.html",
+     "📄 Bài 11: Phương sai và độ lệch chuẩn – Phiếu 2"
     ],
     [
-     "toan12/Phieu1_Bai11_Phuong_sai_do_lech_chuan.html",
-     "📄 Phieu1_Bai11_Phuong_sai_do_lech_chuan"
+     "toan12/12-c3-b12-on-tap-chuong-iii-de1.html",
+     "📄 Bài 12: Ôn tập chương III – Đề 1"
     ],
     [
-     "toan12/Phieu2_Bai11_Phuong_sai_do_lech_chuan.html",
-     "📄 Phieu2_Bai11_Phuong_sai_do_lech_chuan"
+     "toan12/12-c3-b12-on-tap-chuong-iii-de2.html",
+     "📄 Bài 12: Ôn tập chương III – Đề 2"
     ]
    ]
   ],
   [
-   "toan12/De-HK1-Toan-12-Can-Tho-2025-2026-Ma-de-2101.html",
-   "Ôn tập cuối kì I",
+   "toan12/12-hk1-de-cuong-cau-01-51.html",
+   "⭐ Ôn tập cuối kì I",
    [
     [
-     "toan12/De-HK1-Toan-12-Can-Tho-2025-2026-Ma-de-2101.html",
-     "📄 Đề HK1 Toán 12 Cần Thơ 2025-2026 - Mã đề 2101"
+     "toan12/12-hk1-de-cuong-cau-01-51.html",
+     "📄 Đề cương ôn tập – Câu 1–51 (hàm số)"
     ],
     [
-     "tnthpt/de-luyen-tap-toan12-chuyen-vinh-485.html",
-     "📝 de-luyen-tap-toan12-chuyen-vinh-485"
+     "toan12/12-hk1-de-cuong-cau-52-93.html",
+     "📄 Đề cương ôn tập – Câu 52–93"
     ],
     [
-     "tnthpt/de-luyen-tap-toan12-hung-yen-0119.html",
-     "📝 de-luyen-tap-toan12-hung-yen-0119"
+     "toan12/12-hk1-can-tho-2025-2026-ma-2101.html",
+     "📝 Sở Cần Thơ 2025–2026 – Mã 2101"
     ],
     [
-     "tnthpt/de-cuoi-ki-1-toan-12-chuyen-ha-long-2024-2025_1.html",
-     "📝 de-cuoi-ki-1-toan-12-chuyen-ha-long-2024-2025_1"
+     "toan12/12-hk1-chuyen-dh-vinh-2025-2026.html",
+     "📝 Chuyên ĐH Vinh 2025–2026"
     ],
     [
-     "toan12/de-cuoi-ki-1-toan-12-chuyen-dh-vinh-2025-2026.html",
-     "📄 de-cuoi-ki-1-toan-12-chuyen-dh-vinh-2025-2026"
+     "toan12/12-hk1-chuyen-dh-vinh-ma-485.html",
+     "📝 Chuyên ĐH Vinh – Mã 485"
     ],
     [
-     "toan12/de-cuoi-ki-1-toan-12-so-hung-yen-2025-2026.html",
-     "📄 de-cuoi-ki-1-toan-12-so-hung-yen-2025-2026"
+     "toan12/12-hk1-so-hung-yen-2025-2026.html",
+     "📝 Sở Hưng Yên 2025–2026"
     ],
     [
-     "tnthpt/de-cuoi-ki-1-toan-12-chuyen-le-khiet-2024-2025_1.html",
-     "📝 de-cuoi-ki-1-toan-12-chuyen-le-khiet-2024-2025_1"
+     "toan12/12-hk1-so-hung-yen-ma-0119.html",
+     "📝 Sở Hưng Yên – Mã 0119"
     ],
     [
-     "tnthpt/de-cuoi-ki-1-toan-12-chuyen-ha-long-2024-2025.html",
-     "📝 de-cuoi-ki-1-toan-12-chuyen-ha-long-2024-2025"
+     "toan12/12-hk1-thanh-mien-2025-2026-ma-1201.html",
+     "📝 THPT Thanh Miện 2025–2026 – Mã 1201"
     ],
     [
-     "toan12/De_cuoi_HK1_Toan12_ThanhMien_MaDe1201.html",
-     "📄 De_cuoi_HK1_Toan12_ThanhMien_MaDe1201"
+     "toan12/12-hk1-le-loi-quang-tri-ma-210.html",
+     "📝 THPT Lê Lợi (Quảng Trị) – Mã 210"
     ],
     [
-     "toan12/De_cuoi_HK1_Toan12_TrieuSon4_MaDe126.html",
-     "📄 De_cuoi_HK1_Toan12_TrieuSon4_MaDe126"
+     "toan12/12-hk1-viet-duc-ha-noi-ma-9653.html",
+     "📝 THPT Việt Đức (Hà Nội) – Mã 9653"
     ],
     [
-     "toan12/De_CK1_Toan12_LeLoi_QuangTri_ma210.html",
-     "📄 De_CK1_Toan12_LeLoi_QuangTri_ma210"
+     "toan12/12-hk1-kscl-nam-dinh-ma-101.html",
+     "📝 KSCL Nam Định – Mã 101"
     ],
     [
-     "toan12/De_HK1_Toan12_VietDuc_HaNoi_ma9653.html",
-     "📄 De_HK1_Toan12_VietDuc_HaNoi_ma9653"
+     "toan12/12-hk1-chuyen-ha-long-2024-2025.html",
+     "📝 Chuyên Hạ Long 2024–2025"
     ],
     [
-     "toan12/de-luyen-tap-ma-de-101.html",
-     "📄 khao sat chat luong Nam-Dinh"
+     "toan12/12-hk1-chuyen-le-khiet-2024-2025.html",
+     "📝 Chuyên Lê Khiết 2024–2025"
     ],
     [
-     "toan12/de-luyen-tap-toan12-cau1-51.html",
-     "📄 Đề cương 1-toan12-cau1-51-hàm số"
-    ],
-    [
-     "toan12/de-luyen-tap-toan12-cau52-93.html",
-     "📄 Đề cương 1-toan12-cau52-93"
+     "toan12/12-hk1-trieu-son-4-2024-2025-ma-126.html",
+     "📝 THPT Triệu Sơn 4 2024–2025 – Mã 126"
     ]
    ]
   ],
   [
-   "toan12/Toan12_ChuDe08_TracNghiem.html",
+   "toan12/12-c4-b11-nguyen-ham-de1.html",
    "Chương IV: Nguyên hàm và Tích phân",
    [
     [
-     "toan12/Toan12_ChuDe08_TracNghiem.html",
-     "nguyên-hàm-1"
+     "toan12/12-c4-b11-nguyen-ham-de1.html",
+     "📄 Bài 11: Nguyên hàm – Đề 1"
     ],
     [
-     "toan12/Chu-de-09.-Tich-phan.html",
-     "📄 Tích phân"
+     "toan12/12-c4-b11-nguyen-ham-de2.html",
+     "📄 Bài 11: Nguyên hàm – Đề 2"
     ],
     [
-     "toan12/BAI-11-NGUYEN-HAM-De-1.html",
-     "📄 BÀI 11 - NGUYÊN HÀM - Đề 1"
+     "toan12/12-c4-b12-tich-phan-de1.html",
+     "📄 Bài 12: Tích phân – Đề 1"
     ],
     [
-     "toan12/BAI-11-NGUYEN-HAM-De-2.html",
-     "📄 BÀI 11 - NGUYÊN HÀM - Đề 2"
+     "toan12/12-c4-b12-tich-phan-de2.html",
+     "📄 Bài 12: Tích phân – Đề 2"
     ],
     [
-     "toan12/BAI-12-TICH-PHAN-De-1.html",
-     "📄 BAI 12-TICH PHAN - De 1"
+     "toan12/12-c4-b13-ung-dung-hinh-hoc-tich-phan-de1.html",
+     "📄 Bài 13: Ứng dụng hình học của tích phân – Đề 1"
     ],
     [
-     "toan12/BAI-12-TICH-PHAN-De-2.html",
-     "📄 BAI 12-TICH PHAN - De 2"
+     "toan12/12-c4-b13-ung-dung-hinh-hoc-tich-phan-de2.html",
+     "📄 Bài 13: Ứng dụng hình học của tích phân – Đề 2"
     ],
     [
-     "toan12/BAI-13-UNG-DUNG-HINH-HOC-CUA-TICH-PHAN-de-1.html",
-     "📄 BAI 13 - UNG DUNG HINH HOC CUA TICH PHAN - de 1"
+     "toan12/12-c4-on-tap-chuong-iv-de1.html",
+     "📄 Ôn tập cuối chương IV – Đề 1"
     ],
     [
-     "toan12/BAI-13-UNG-DUNG-HINH-HOC-CUA-TICH-PHAN-de-2.html",
-     "📄 BAI 13 - UNG DUNG HINH HOC CUA TICH PHAN - de 2"
+     "toan12/12-c4-on-tap-chuong-iv-de2.html",
+     "📄 Ôn tập cuối chương IV – Đề 2"
     ],
     [
-     "toan12/BAI-ON-TAP-CUOI-CHUONG-IV-De-1.html",
-     "📄 BÀI ÔN TẬP CUỐI CHƯƠNG IV- Đề 1"
+     "toan12/12-cd08-nguyen-ham.html",
+     "🎯 Chủ đề 08: Nguyên hàm"
     ],
     [
-     "toan12/BAI-ON-TAP-CUOI-CHUONG-IV-De-2.html",
-     "📄 BÀI ÔN TẬP CUỐI CHƯƠNG IV- Đề 2"
+     "toan12/12-cd09-tich-phan.html",
+     "🎯 Chủ đề 09: Tích phân"
+    ],
+    [
+     "toan12/12-cd09-tich-phan-co-ban.html",
+     "🎯 Chủ đề 09: Tích phân cơ bản"
+    ],
+    [
+     "toan12/12-cd10-ung-dung-tich-phan.html",
+     "🎯 Chủ đề 10: Ứng dụng tích phân"
     ]
    ]
   ],
   [
-   "toan12/pt_mat_phang.html",
+   "toan12/12-c5-b14-pt-mat-phang-level1.html",
    "Chương V: PT mặt phẳng, đường thẳng, mặt cầu",
    [
     [
-     "toan12/pt_mat_phang.html",
-     "Phương trình mặt phẳng level 1"
+     "toan12/12-c5-b14-pt-mat-phang-level1.html",
+     "📄 Bài 14: Phương trình mặt phẳng – Level 1"
     ],
     [
-     "toan12/Bai14_PT_mat_phang_luyen_tap.html",
-     "📄 Phương trinh mặt phẳng level 2"
+     "toan12/12-c5-b14-pt-mat-phang-level2.html",
+     "📄 Bài 14: Phương trình mặt phẳng – Level 2"
     ],
     [
-     "toan12/Bai-14-PT-Mat-phang-De-1.html",
-     "📄 Bài 14-PT Mặt phẳng - Đề 1"
+     "toan12/12-c5-b14-pt-mat-phang-phieu1.html",
+     "📄 Bài 14: Phương trình mặt phẳng – Phiếu 1"
     ],
     [
-     "toan12/Bai-14-PT-Mat-phang-De-2.html",
-     "📄 Bài 14-PT Mặt phẳng - Đề 2"
+     "toan12/12-c5-b14-pt-mat-phang-phieu2.html",
+     "📄 Bài 14: Phương trình mặt phẳng – Phiếu 2"
     ],
     [
-     "toan12/Bai-15-Phuong-trinh-duong-thang-trong-khong-gian-De-1.html",
-     "📄 Bài 15- Phương trình đường thẳng trong không gian- Đề 1"
+     "toan12/12-c5-b15-pt-duong-thang-phieu1.html",
+     "📄 Bài 15: Phương trình đường thẳng – Phiếu 1"
     ],
     [
-     "toan12/Bai-15-Phuong-trinh-duong-thang-trong-khong-gian-De-2.html",
-     "📄 Bài 15- Phương trình đường thẳng trong không gian- Đề 2"
+     "toan12/12-c5-b15-pt-duong-thang-phieu2.html",
+     "📄 Bài 15: Phương trình đường thẳng – Phiếu 2"
     ],
     [
-     "toan12/Bai-16-Cong-thuc-tinh-goc-De-1.html",
-     "📄 Bài 16 - Công thức tính góc - Đề 1"
+     "toan12/12-c5-b16-cong-thuc-tinh-goc-phieu1.html",
+     "📄 Bài 16: Công thức tính góc – Phiếu 1"
     ],
     [
-     "toan12/Bai-16-Cong-thuc-tinh-goc-De-2.html",
-     "📄 Bài 16 - Công thức tính góc - Đề 2"
+     "toan12/12-c5-b16-cong-thuc-tinh-goc-phieu2.html",
+     "📄 Bài 16: Công thức tính góc – Phiếu 2"
     ],
     [
-     "toan12/Bai-17-Phuong-trinh-mat-cau-De-1.html",
-     "📄 Bài 17 Phương trình mặt cầu-Đề 1"
+     "toan12/12-c5-b17-pt-mat-cau-phieu1.html",
+     "📄 Bài 17: Phương trình mặt cầu – Phiếu 1"
     ],
     [
-     "toan12/Bai-17-Phuong-trinh-mat-cau-De-2.html",
-     "📄 Bài 17 Phương trình mặt cầu-Đề 2"
+     "toan12/12-c5-b17-pt-mat-cau-phieu2.html",
+     "📄 Bài 17: Phương trình mặt cầu – Phiếu 2"
     ],
     [
-     "toan12/BAI-ON-TAP-CHUONG-V-De-1.html",
-     "📄 BÀI ÔN TẬP CHƯƠNG V Đề 1"
+     "toan12/12-c5-on-tap-chuong-v-de1.html",
+     "📄 Ôn tập chương V – Đề 1"
     ],
     [
-     "toan12/BAI-ON-TAP-CHUONG-V-De-2.html",
-     "📄 BÀI ÔN TẬP CHƯƠNG V Đề 2"
+     "toan12/12-c5-on-tap-chuong-v-de2.html",
+     "📄 Ôn tập chương V – Đề 2"
+    ],
+    [
+     "toan12/12-cd11-mat-phang-duong-thang-mat-cau.html",
+     "🎯 Chủ đề 11: Mặt phẳng – Đường thẳng – Mặt cầu"
     ]
    ]
   ],
   [
-   "toan12/20-cau-xac-suat-co-dieu-kien-bayes-1-.html",
+   "toan12/12-c6-b18-xac-suat-co-dieu-kien-de1.html",
    "Chương VI: Xác suất có điều kiện",
    [
     [
-     "toan12/20-cau-xac-suat-co-dieu-kien-bayes-1-.html",
-     "Xác suất có điều kiện"
+     "toan12/12-c6-b18-xac-suat-co-dieu-kien-de1.html",
+     "📄 Bài 18: Xác suất có điều kiện – Đề 1"
     ],
     [
-     "toan12/BAI-18-XAC-SUAT-CO-DIEU-KIEN-DE-1.html",
-     "📄 BÀI 18 XÁC SUẤT CÓ ĐIỀU KIỆN ĐỀ 1"
+     "toan12/12-c6-b18-xac-suat-co-dieu-kien-de2.html",
+     "📄 Bài 18: Xác suất có điều kiện – Đề 2"
     ],
     [
-     "toan12/BAI-18-XAC-SUAT-CO-DIEU-KIEN-DE-2.html",
-     "📄 BÀI 18 XÁC SUẤT CÓ ĐIỀU KIỆN ĐỀ 2"
+     "toan12/12-c6-b19-xac-suat-toan-phan-bayes-de1.html",
+     "📄 Bài 19: Xác suất toàn phần, công thức Bayes – Đề 1"
     ],
     [
-     "toan12/BAI-19.-CONG-THUC-XAC-SUAT-TOAN-PHAN-VA-CONG-THUC-BAYES-DE-1.html",
-     "📄 BÀI 19. CÔNG THỨC XÁC SUẤT TOÀN PHẦN VÀ CÔNG THỨC BAYES-ĐỀ 1"
+     "toan12/12-c6-b19-xac-suat-toan-phan-bayes-de2.html",
+     "📄 Bài 19: Xác suất toàn phần, công thức Bayes – Đề 2"
     ],
     [
-     "toan12/BAI-19.-CONG-THUC-XAC-SUAT-TOAN-PHAN-VA-CONG-THUC-BAYES-DE-2-CT.html",
-     "📄 BÀI 19. CÔNG THỨC XÁC SUẤT TOÀN PHẦN VÀ CÔNG THỨC BAYES-ĐỀ 2-CT"
+     "toan12/12-c6-on-tap-chuong-vi-de1.html",
+     "📄 Ôn tập chương VI – Đề 1"
     ],
     [
-     "toan12/BAI-TAP-ON-CHUONG-VI-1.html",
-     "📄 BÀI TẬP ÔN CHƯƠNG VI - 1"
+     "toan12/12-c6-xac-suat-bayes-de2.html",
+     "📄 Xác suất có điều kiện – Toàn phần – Bayes – Đề 2"
+    ],
+    [
+     "toan12/12-c6-20-cau-xac-suat-co-dieu-kien-bayes.html",
+     "🎯 20 câu xác suất có điều kiện – Bayes (Level 3)"
+    ],
+    [
+     "toan12/12-cd15-xac-suat-dk-thong-ke-ghep-nhom.html",
+     "🎯 Chủ đề 15: Xác suất có điều kiện, thống kê ghép nhóm"
+    ],
+    [
+     "toan12/12-cd21-xac-suat-dieu-kien.html",
+     "🎯 Chủ đề 21: Xác suất có điều kiện (nâng cao)"
     ]
    ]
   ]
  ],
  "tnthpt": [
   [
-   "tnthpt/Luyen-tap-Bai-toan-kinh-te.html",
-   "📝 Luyen tap Bai toan kinh te"
+   "tnthpt/tn-cum04-phu-tho-2026-2027-ma-0101.html",
+   "📜 Đề thi thử TN THPT (mới nhất ở trên)",
+   [
+    [
+     "tnthpt/tn-cum04-phu-tho-2026-2027-ma-0101.html",
+     "📝 Cụm 04 trường Phú Thọ – Lần 1 (2026–2027)"
+    ],
+    [
+     "tnthpt/tn-do-luong-2-nghe-an-2026-2027-ma-0305.html",
+     "📝 THPT Đô Lương 2, Nghệ An – Lần 1 (2026–2027)"
+    ],
+    [
+     "tnthpt/tn-yen-lac-lan1.html",
+     "📝 THPT Yên Lạc – Khảo sát lần 1"
+    ],
+    [
+     "tnthpt/tn-so-hue-2026.html",
+     "📝 Sở GD&ĐT TP Huế 2026"
+    ],
+    [
+     "tnthpt/tn-so-ha-tinh-2026.html",
+     "📝 Sở GD&ĐT Hà Tĩnh 2026"
+    ],
+    [
+     "tnthpt/tn-cum-hai-phong-2026.html",
+     "📝 Cụm TP Hải Phòng 2026"
+    ],
+    [
+     "tnthpt/tn-cum-chuyen-phu-tho-2025-2026-ma-0101.html",
+     "📝 Cụm trường chuyên Phú Thọ (2025–2026)"
+    ],
+    [
+     "tnthpt/tn-so-hung-yen-lan1.html",
+     "📝 Sở GD&ĐT Hưng Yên – Lần 1"
+    ],
+    [
+     "tnthpt/tn-tran-phu-phu-tho-so3-2025.html",
+     "📝 THPT Trần Phú, Phú Thọ – Thi thử số 3"
+    ],
+    [
+     "tnthpt/tn-so-nghe-an.html",
+     "📝 Sở GD&ĐT Nghệ An"
+    ],
+    [
+     "tnthpt/tn-le-thanh-tong.html",
+     "📝 THPT Lê Thánh Tông"
+    ]
+   ]
   ],
   [
-   "tnthpt/De-luyen-tap-so-3-Toan-10.html",
-   "📝 10-De-luyen-tap-so-3-Toan-10"
+   "toan12/12-c1-luyen-tap-bai-toan-kinh-te.html",
+   "🎯 Luyện theo chủ đề (Toán 12)",
+   [
+    [
+     "toan12/12-c1-luyen-tap-bai-toan-kinh-te.html",
+     "🎯 Bài toán kinh tế (ứng dụng đạo hàm)"
+    ],
+    [
+     "toan12/12-cd04-vecto-he-toa-do-khong-gian.html",
+     "🎯 Chủ đề 04: Vectơ – Hệ tọa độ Oxyz"
+    ],
+    [
+     "toan12/12-cd08-nguyen-ham.html",
+     "🎯 Chủ đề 08: Nguyên hàm"
+    ],
+    [
+     "toan12/12-cd09-tich-phan-co-ban.html",
+     "🎯 Chủ đề 09: Tích phân cơ bản"
+    ],
+    [
+     "toan12/12-cd10-ung-dung-tich-phan.html",
+     "🎯 Chủ đề 10: Ứng dụng tích phân"
+    ],
+    [
+     "toan12/12-cd11-mat-phang-duong-thang-mat-cau.html",
+     "🎯 Chủ đề 11: Mặt phẳng – Đường thẳng – Mặt cầu"
+    ],
+    [
+     "toan12/12-c5-b14-pt-mat-phang-level2.html",
+     "🎯 Phương trình mặt phẳng – Level 2"
+    ],
+    [
+     "toan12/12-cd15-xac-suat-dk-thong-ke-ghep-nhom.html",
+     "🎯 Chủ đề 15: Xác suất, thống kê (đúng/sai)"
+    ],
+    [
+     "toan12/12-c6-20-cau-xac-suat-co-dieu-kien-bayes.html",
+     "🎯 Xác suất có điều kiện – Bayes (Level 3)"
+    ],
+    [
+     "toan12/12-cd21-xac-suat-dieu-kien.html",
+     "🎯 Chủ đề 21: Xác suất có điều kiện (nâng cao)"
+    ]
+   ]
   ],
   [
-   "tnthpt/De-luyen-tap-so-4-Toan-10.html",
-   "📝 10-De-luyen-tap-so-4-Toan-10"
-  ],
-  [
-   "tnthpt/De-luyen-tap-so-5-Toan-10.html",
-   "📝 10-De-luyen-tap-so-5-Toan-10"
-  ],
-  [
-   "tnthpt/De-cuong-on-tap-cuoi-ki-1-Toan-10.html",
-   "📝 10-De-cuong-on-tap-cuoi-ki-1-Toan-10"
-  ],
-  [
-   "tnthpt/Tieng-Anh-6-Unit-1-Tu-moi-va-Bai-tap.html",
-   "📝 Tieng Anh 6 - Unit 1 - Tu moi va Bai tap"
-  ],
-  [
-   "tnthpt/de-luyen-tap-de-1-1-.html",
-   "📝 10-de on-tap-ki-1-1"
-  ],
-  [
-   "tnthpt/de-luyen-tap-de-2.html",
-   "📝 10-de-luyen-tap-cuoi ki 1-2"
-  ],
-  [
-   "tnthpt/de-cuoi-ki-1-toan-12-chuyen-le-khiet-2024-2025.html",
-   "📝 de-cuoi-ki-1-toan-12-chuyen-le-khiet-2024-2025"
-  ],
-  [
-   "tnthpt/VatLi_KHTNHN_ThiThu2026_thi_online.html",
-   "📝 VatLi_KHTNHN_ThiThu2026_thi_online"
-  ],
-  [
-   "tnthpt/Bai9_thi_online-1-.html",
-   "📝 Bai9_thi_online (1)"
-  ],
-  [
-   "tnthpt/Bai8_thi_online.html",
-   "📝 Test-Bai8_thi_online"
-  ],
-  [
-   "tnthpt/Bai8_thi_online-2-.html",
-   "📝 KIỂM TRA GIUA KI"
-  ],
-  [
-   "tnthpt/DE-1-on-tap-chuong.html",
-   "📝 ĐỀ 1-on tap chuong"
-  ],
-  [
-   "tnthpt/DE-2-12-on-tap-chuong.html",
-   "📝 ĐỀ 2-12-on-tap-chuong"
-  ],
-  [
-   "tnthpt/de-kscl-toan12-cum04-phutho-0101.html",
-   "📝 Đê thi cụm Phú Thọ"
-  ],
-  [
-   "tnthpt/de-thi-thu-toan12-do-luong-2-0305.html",
-   "📝 Đê thi Đô Luong"
-  ],
-  [
-   "tnthpt/Bai14_PT_mat_phang_luyen_tap.html",
-   "📝 Phương trinh mặt phẳng Level 2"
-  ],
-  [
-   "tnthpt/xac-suat-co-dieu-kien-bayes.html",
-   "📝 llevel 3 Xác suất có điêu kiện -Bayes"
-  ],
-  [
-   "tnthpt/Toan12_ChuDe21_TracNghiem.html",
-   "📝 Xác suất-NC"
-  ],
-  [
-   "tnthpt/Toan12_ChuDe10_TracNghiem.html",
-   "📝 Ứng dụng hinh học của tich phân"
-  ],
-  [
-   "tnthpt/Toan12_ChuDe08_TracNghiem.html",
-   "📝 nguyen-ham"
-  ],
-  [
-   "tnthpt/Toan12_ChuDe09_TracNghiem.html",
-   "📝 Tích -Phân"
-  ],
-  [
-   "tnthpt/Toan12_ChuDe15_TracNghiem.html",
-   "📝 Bai-toán-xác suất thống kê-Đúng sai"
-  ],
-  [
-   "tnthpt/Toan12_ChuDe11_TracNghiem.html",
-   "📝 HInh-hoc-Oxyz"
-  ],
-  [
-   "tnthpt/de-yen-lac.html",
-   "📝 ĐÊ YÊN LẠC -PT"
-  ],
-  [
-   "de-khao-sat-toan-12-phu-tho-ma-0101.html",
-   "📝 Đề thi cụm Phú Thọ"
-  ],
-  [
-   "6-cum-hai-phong.html",
-   "📝 Đề thi Cụm Hải Phòng"
-  ],
-  [
-   "5-so-hung-yen.html",
-   "📝 Đề thi Sở Hưng Yên"
-  ],
-  [
-   "4-tran-phu-phu-tho.html",
-   "📝 Đề thi Trần Phú - Phú Thọ"
-  ],
-  [
-   "3-so-nghe-an.html",
-   "📝 Đề thi Sở Nghệ An"
-  ],
-  [
-   "2-le-thanh-tong.html",
-   "📝 Đề thi Lê Thánh Tông"
-  ],
-  [
-   "1-chuyen-lao-cai.html",
-   "📝 Đề thi Chuyên Lào Cai"
+   "mon-khac/vat-li-tn-2026-chuyen-khtn-ha-noi.html",
+   "🔬 Môn khác",
+   [
+    [
+     "mon-khac/vat-li-tn-2026-chuyen-khtn-ha-noi.html",
+     "📝 Vật lí – Khảo sát TN 2026, Chuyên KHTN Hà Nội"
+    ],
+    [
+     "mon-khac/vat-li-tn-2027-de-tham-khao.html",
+     "📝 Vật lí – Đề tham khảo TN THPT 2027"
+    ],
+    [
+     "mon-khac/tieng-anh-6-unit1-tu-moi-va-bai-tap.html",
+     "📄 Tiếng Anh 6 – Unit 1: Từ mới và bài tập"
+    ],
+    [
+     "mon-khac/tieng-anh-6-unit1-my-new-school.html",
+     "📄 Tiếng Anh 6 – Unit 1: My New School"
+    ]
+   ]
   ]
  ],
  "dgnl": [
-  [
-   "dgnl/sap-xep-lai-thu-vien.html",
-   "📑 sap-xep-lai-thu-vien"
-  ],
   [
    null,
    "📑 Đề mẫu ĐHQG Hà Nội"
