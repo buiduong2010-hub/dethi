@@ -24,7 +24,7 @@
         .nav-link { display: block; padding: 18px 5px; color: white; text-decoration: none; font-weight: 700; font-size: 16px; transition: 0.3s; cursor: pointer; user-select: none; white-space: nowrap; }
         .nav-link:hover, .nav-item.active > .nav-link { background: var(--accent); }
 
-        .dropdown { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: white; width: 280px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); display: none; text-align: left; border-radius: 0 0 12px 12px; padding: 10px 0; max-height: 80vh; overflow-y: auto; }
+        .dropdown { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: white; width: 360px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); display: none; text-align: left; border-radius: 0 0 12px 12px; padding: 10px 0; max-height: 80vh; overflow-y: auto; }
         .nav-item.active .dropdown { display: block; }
         .sub-header { background: #fdf2e9; font-size: 11px; font-weight: bold; padding: 10px 15px; color: #e67e22; text-transform: uppercase; margin-top: 5px; }
         .menu-link { display: block; padding: 12px 20px; color: var(--primary); text-decoration: none; border-bottom: 1px solid #f8f9fa; font-size: 14px; transition: 0.2s; }
@@ -67,6 +67,11 @@
         #adm_list .adm_row span { flex:1; }
         #adm_list .adm_x { background:#e74c3c; color:white; border:none; border-radius:6px; cursor:pointer; padding:4px 10px; }
         .menu-link.sub { padding-left:38px; font-size:13px; background:#fafcff; }
+        .file-row { display:flex; align-items:stretch; background:#fafcff; border-bottom:1px solid #f0f3f7; }
+        .file-row .menu-link { flex:1; min-width:0; border-bottom:0; }
+        .copy-link { flex:none; align-self:center; margin:0 8px 0 2px; border:1px solid #d6e4f0; background:#fff; color:#2980b9; border-radius:6px; padding:4px 8px; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; font-family:inherit; }
+        .copy-link:hover { background:#3498db; border-color:#3498db; color:#fff; }
+        .copy-link.ok { background:#27ae60; border-color:#27ae60; color:#fff; }
         .chap-files { border-bottom:1px solid #eef; }
         .menu-link.empty { color:#aab; cursor:default; font-style:italic; }
         .menu-link.empty:hover { background:none; color:#aab; padding-left:20px; }
@@ -368,6 +373,20 @@
         });
     }
     function chapFiles(it) { return (it[2] && it[2].length) ? it[2] : (it[0] ? [[it[0], '📄 Tài liệu']] : []); }
+    /* Nút "Copy link" cạnh mỗi đề: chép đường link đầy đủ để gửi học sinh qua Zalo/Messenger */
+    function fileRow(a, href) {
+        const row = document.createElement('div'); row.className = 'file-row';
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copy-link';
+        btn.textContent = '🔗 Copy link'; btn.title = 'Chép link đề này để gửi học sinh';
+        btn.onclick = e => {
+            e.preventDefault(); e.stopPropagation();
+            const url = new URL(href, location.href).href;
+            const ok = () => { btn.textContent = '✓ Đã copy'; btn.classList.add('ok'); setTimeout(() => { btn.textContent = '🔗 Copy link'; btn.classList.remove('ok'); }, 1800); };
+            const fallback = () => { const t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (x) { window.prompt('Copy link:', url); } t.remove(); };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(ok, fallback); else fallback();
+        };
+        row.appendChild(a); row.appendChild(btn); return row;
+    }
     function renderMenu(data) {
         currentData = data;
         dropdowns().forEach((dd, i) => {
@@ -384,7 +403,7 @@
                         h.textContent = it[1] + '  ▾ (' + files.length + ')';
                         const sub = document.createElement('div');
                         sub.className = 'chap-files'; sub.style.display = 'none';
-                        files.forEach(f => { const b = document.createElement('a'); b.className = 'menu-link sub'; b.href = f[0]; b.textContent = f[1]; sub.appendChild(b); });
+                        files.forEach(f => { const b = document.createElement('a'); b.className = 'menu-link sub'; b.href = f[0]; b.textContent = f[1]; sub.appendChild(fileRow(b, f[0])); });
                         h.onclick = e => { e.preventDefault(); sub.style.display = sub.style.display === 'none' ? 'block' : 'none'; };
                         dd.appendChild(h); dd.appendChild(sub);
                         return;
@@ -400,7 +419,7 @@
                 a.className = 'menu-link';
                 a.href = it[0] || '#';
                 a.textContent = it[1];
-                dd.appendChild(a);
+                dd.appendChild(it[0] ? fileRow(a, it[0]) : a);
             });
         });
         if (typeof admRenderList === 'function') admRenderList();
