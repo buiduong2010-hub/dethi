@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><script src="../luu-bai.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHUYÊN ĐỀ 4: GIẢI BÀI TOÁN BẰNG CÁCH LẬP HỆ PHƯƠNG TRÌNH</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' }, startup: { typeset: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async id="mj"></script>
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#dfe3ea;--bg:#f5f6f8;--card:#fff;--acc:#1f5fbf;--ok:#1d8a4e;--okbg:#e8f6ee;--bad:#c0392b;--badbg:#fdecea;--hint:#a86b00;--hintbg:#fff6e0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.55}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:22px 16px 16px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:18px;justify-content:center;font-size:14px}
+.bar b.ok{color:var(--ok)} .bar b.bad{color:var(--bad)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 80px}
+h2{font-size:16px;margin:28px 0 10px;color:var(--acc);text-transform:uppercase;letter-spacing:.4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q.done-ok{border-left:4px solid var(--ok)} .q.done-bad{border-left:4px solid var(--bad)}
+.qn{font-weight:700;color:var(--acc);margin-right:4px}
+.fig{display:block;max-width:300px;width:100%;margin:10px auto}
+table.tb{border-collapse:collapse;margin:10px auto}
+table.tb td,table.tb th{border:1px solid #999;padding:4px 14px;text-align:center}
+table.tb th{background:#f0f2f6;font-weight:normal}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px;margin-top:10px}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.c1{grid-template-columns:minmax(0,1fr)}
+.opt>span:last-child{min-width:0}
+.opts:not(.c1) .opt>span:last-child{white-space:nowrap}
+.opts.c1 .opt>span:last-child{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.stem,.box{overflow-x:auto}
+.opt{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{background:#f3f6fb}
+.opt input{display:none}
+.opt .lb{font-weight:700;min-width:20px}
+.opt.sel{border-color:var(--acc);background:#eaf1fc}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.tf{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+.tf .sx{overflow-x:auto;overflow-y:hidden}
+@media (max-width:520px){.tf td.b{width:104px}.tfb{padding:3px 8px}table.tb td,table.tb th{padding:3px 5px;font-size:15px}}
+.tf td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:baseline}
+.tf td.k{width:30px;font-weight:700}
+.tf td.b{width:118px;white-space:nowrap;text-align:right}
+.tfb{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 11px;margin-left:4px;cursor:pointer;font-size:14px}
+.tfb.sel{border-color:var(--acc);background:#eaf1fc;color:var(--acc);font-weight:700}
+.tfb.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.tfb.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.sa{margin-top:10px;display:flex;gap:8px;align-items:center}
+.sa input{font-size:17px;padding:6px 10px;border:1px solid #bbb;border-radius:6px;width:160px}
+.sa input.right{border-color:var(--ok);background:var(--okbg)} .sa input.wrong{border-color:var(--bad);background:var(--badbg)}
+.act{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:none;background:var(--acc);color:#fff;border-radius:7px;padding:7px 14px;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{background:#aab3c2;cursor:default}
+.msg{font-size:14px;font-weight:600}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)} .msg.hint{color:var(--hint)}
+.box{margin-top:12px;border-radius:8px;padding:10px 14px}
+.box .t{font-weight:700;font-size:14px;margin-bottom:4px}
+.box.hint{background:var(--hintbg);border:1px solid #f0d58c}
+.box.mis{background:var(--badbg);border:1px solid #f2b8b1}
+.box.sol{background:#f4f7fc;border:1px solid #cfdcf1}
+.box.note{background:#eef8f1;border:1px solid #b9e2c8}
+.box ol{margin:4px 0;padding-left:22px}
+.hidden{display:none}
+.submit{text-align:center;margin:30px 0 10px}
+.submit .btn{font-size:16px;padding:11px 28px}
+h2 .tag{font-weight:400;text-transform:none;color:var(--mute);font-size:13px;margin-left:6px}
+.ep{margin:6px 0 0 4px}
+.ep .pt{color:var(--mute);font-size:14px;white-space:nowrap}
+.q.essay{border-left:4px solid #8a9bb8}
+textarea.draft{width:100%;min-height:70px;margin-top:12px;padding:8px 10px;border:1px dashed #aab3c2;border-radius:8px;font:16px/1.5 "Times New Roman",Times,serif;resize:vertical;background:#fcfcfd}
+.box.sol li{margin-bottom:6px}
+.box.sol .es{margin:4px 0 10px}
+#result{max-width:420px;margin:14px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:16px}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><p id="sub" class="sans"></p></header>
+<div class="bar sans">Đúng: <b class="ok" id="cOk">0</b> · Sai: <b class="bad" id="cBad">0</b></div>
+<main id="main"></main>
+<script>
+const D = {"title": "CHUYÊN ĐỀ 4: GIẢI BÀI TOÁN BẰNG CÁCH LẬP HỆ PHƯƠNG TRÌNH", "sub": "Đề luyện tập trắc nghiệm - ôn thi vào lớp 10 - 25 câu", "start_number": 1, "p1": [{"q": "Cho một số có hai chữ số. Nếu đổi chỗ hai chữ số của nó thì được một số lớn hơn số đã cho là \\(63\\). Tổng của số đã cho và số mới tạo thành \\(99\\). Tổng các chữ số của số đó là:", "q2": "", "table": null, "extra_html": "", "hint": "Gọi số đó là \\(\\overline{ab}=10a+b\\). Viết số mới, rồi lập hai phương trình từ hiệu và tổng của hai số.", "mistake": "Viết số \\(\\overline{ab}\\) thành \\(a+b\\) thay vì \\(10a+b\\).", "steps": ["Gọi số cần tìm là \\(\\overline{ab}=10a+b\\) (\\(a,b\\) là chữ số, \\(a\\ne0\\)). Số mới là \\(10b+a\\).", "Hiệu: \\((10b+a)-(10a+b)\\)\\({}=63\\Leftrightarrow 9(b-a)\\)\\({}=63\\Leftrightarrow b-a\\)\\({}=7\\).", "Tổng: \\((10a+b)+(10b+a)\\)\\({}=99\\Leftrightarrow 11(a+b)\\)\\({}=99\\Leftrightarrow a+b\\)\\({}=9\\).", "Giải ra \\(a=1,\\ b=8\\): số đó là \\(18\\) và tổng các chữ số bằng \\(9\\)."], "solution": "", "concl": "Chọn A.", "note": "Số có hai chữ số \\(\\overline{ab}=10a+b\\); đổi chỗ được \\(10b+a\\). Hiệu hai số là \\(9(b-a)\\), tổng là \\(11(a+b)\\).", "opts": ["\\(9\\).", "\\(8\\).", "\\(7\\).", "\\(6\\)."], "ans": 0}, {"q": "Cho một số có hai chữ số. Nếu đổi chỗ hai chữ số của nó thì được một số lớn hơn số đã cho là \\(18\\). Tổng của số đã cho và số mới tạo thành \\(66\\). Tổng các chữ số của số đó là:", "q2": "", "table": null, "extra_html": "", "hint": "Làm như bài “đổi chỗ hai chữ số”: số \\(\\overline{ab}=10a+b\\), số mới \\(10b+a\\). Tổng hai số là bội của \\(11\\).", "mistake": "Lấy luôn \\(66\\) hoặc \\(18\\) làm tổng các chữ số mà quên chia cho \\(11\\) (hoặc \\(9\\)).", "steps": ["Gọi số cần tìm là \\(10a+b\\); số mới là \\(10b+a\\).", "\\(9(b-a)=18\\Rightarrow b-a=2\\).", "\\(11(a+b)=66\\Rightarrow a+b=6\\).", "Suy ra \\(a=2,\\ b=4\\): số đó là \\(24\\), tổng các chữ số bằng \\(6\\)."], "solution": "", "concl": "Chọn D.", "note": "Số có hai chữ số \\(\\overline{ab}=10a+b\\); đổi chỗ được \\(10b+a\\). Hiệu hai số là \\(9(b-a)\\), tổng là \\(11(a+b)\\).", "opts": ["\\(9\\).", "\\(8\\).", "\\(7\\).", "\\(6\\)."], "ans": 3}, {"q": "Cho một số có hai chữ số. Chữ số hàng chục lớn hơn chữ số hàng đơn vị là \\(5\\). Nếu đổi chỗ hai chữ số cho nhau ta được một số bằng \\(\\dfrac38\\) số ban đầu. Tìm tích các chữ số của số ban đầu.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi chữ số hàng chục là \\(a\\), hàng đơn vị là \\(b\\). Một phương trình là \\(a-b=5\\); phương trình còn lại là \\(10b+a=\\dfrac38(10a+b)\\).", "mistake": "Đặt nhầm \\(\\dfrac38\\) vào số mới (viết \\(10a+b=\\dfrac38(10b+a)\\)), hoặc trả lời tổng thay vì tích.", "steps": ["Gọi số ban đầu là \\(10a+b\\) (\\(a,b\\) là chữ số, \\(a\\ne0\\)). Ta có \\(a-b=5\\).", "\\(10b+a=\\dfrac38(10a+b)\\)\\({}\\Leftrightarrow 80b+8a\\)\\({}=30a+3b\\Leftrightarrow 77b\\)\\({}=22a\\Leftrightarrow 2a\\)\\({}=7b\\).", "Thay \\(a=b+5\\): \\(2b+10=7b\\Rightarrow b=2,\\ a=7\\). Số ban đầu là \\(72\\) (thử lại: \\(27=\\dfrac38\\cdot72\\)).", "Tích các chữ số: \\(7\\cdot2=14\\)."], "solution": "", "concl": "Chọn C.", "note": "Gặp “bằng \\(\\dfrac mn\\) số kia”, nhân chéo cho mất mẫu rồi rút gọn để được quan hệ đơn giản giữa \\(a\\) và \\(b\\).", "opts": ["\\(12\\).", "\\(16\\).", "\\(14\\).", "\\(6\\)."], "ans": 2}, {"q": "Một ô tô đi quãng đường \\(AB\\) với vận tốc \\(50\\) km/h, rồi đi tiếp quãng đường \\(BC\\) với vận tốc \\(45\\) km/h. Biết quãng đường tổng cộng độ dài \\(165\\) km và thời gian ô tô đi trên quãng đường \\(AB\\) ít hơn thời gian đi trên quãng đường \\(BC\\) là \\(30\\) phút. Tính thời gian ô tô đi trên đoạn đường \\(AB\\).", "q2": "", "table": null, "extra_html": "", "hint": "Gọi thời gian đi trên \\(AB\\), \\(BC\\) lần lượt là \\(x\\), \\(y\\) (giờ). Nhớ đổi \\(30\\) phút ra giờ.", "mistake": "Để nguyên \\(30\\) thay vì \\(0,5\\) giờ, hoặc viết \\(x-y=0,5\\) (ngược chiều).", "steps": ["Gọi \\(x,\\ y\\) (giờ, \\(x,y&gt;0\\)) là thời gian đi trên \\(AB\\) và \\(BC\\).", "Tổng quãng đường: \\(50x+45y=165\\). Thời gian: \\(y-x=0,5\\).", "Thay \\(y=x+0,5\\): \\(50x+45x+22,5=165\\)\\({}\\Leftrightarrow 95x\\)\\({}=142,5\\Leftrightarrow x\\)\\({}=1,5\\).", "Vậy ô tô đi đoạn \\(AB\\) hết \\(1,5\\) giờ."], "solution": "", "concl": "Chọn B.", "note": "Quãng đường = vận tốc × thời gian; đơn vị thời gian phải thống nhất (\\(30\\) phút \\(=0,5\\) giờ).", "opts": ["2 giờ.", "\\(1,5\\) giờ.", "1 giờ.", "3 giờ."], "ans": 1}, {"q": "Trên một cánh đồng cấy \\(60\\) ha lúa giống mới và \\(40\\) ha lúa giống cũ, thu hoạch được tất cả \\(460\\) tấn thóc. Hỏi năng suất lúa mới trên \\(1\\) ha là bao nhiêu, biết rằng \\(3\\) ha trồng lúa mới thu hoạch được ít hơn \\(4\\) ha trồng lúa cũ là \\(1\\) tấn.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi năng suất lúa mới, lúa cũ (tấn/ha) là \\(x\\), \\(y\\). Sản lượng = năng suất × diện tích.", "mistake": "Viết \\(3x-4y=1\\) (hiểu ngược “ít hơn”), dẫn tới năng suất lúa cũ lớn hơn thực tế.", "steps": ["Gọi \\(x,\\ y\\) (tấn/ha) là năng suất lúa mới và lúa cũ.", "Tổng sản lượng: \\(60x+40y=460\\Leftrightarrow 3x+2y=23\\).", "\\(3\\) ha lúa mới ít hơn \\(4\\) ha lúa cũ \\(1\\) tấn: \\(4y-3x=1\\).", "Cộng hai phương trình: \\(6y=24\\Rightarrow y=4\\), suy ra \\(x=5\\)."], "solution": "", "concl": "Chọn A.", "note": "“\\(A\\) ít hơn \\(B\\) là \\(k\\)” nghĩa là \\(B-A=k\\).", "opts": ["5 tấn.", "4 tấn.", "6 tấn.", "3 tấn."], "ans": 0}, {"q": "Một ô tô dự định đi từ \\(A\\) đến \\(B\\) trong một thời gian nhất định. Nếu xe chạy mỗi giờ nhanh hơn \\(10\\) km thì đến nơi sớm hơn dự định \\(3\\) giờ, còn nếu xe chạy chậm lại mỗi giờ \\(10\\) km thì đến nơi chậm mất \\(5\\) giờ. Tính vận tốc của xe lúc ban đầu.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi vận tốc dự định \\(v\\), thời gian dự định \\(t\\). Quãng đường \\(AB\\) không đổi nên mỗi trường hợp cho một phương trình dạng \\((v\\pm10)(t\\mp\\ldots)=vt\\).", "mistake": "Ghép nhầm: nhanh hơn thì thời gian phải giảm \\((t-3)\\), chậm hơn thì thời gian tăng \\((t+5)\\).", "steps": ["Gọi \\(v\\) (km/h, \\(v&gt;10\\)) và \\(t\\) (giờ, \\(t&gt;3\\)) là vận tốc và thời gian dự định; \\(AB=vt\\).", "\\((v+10)(t-3)=vt\\)\\({}\\Leftrightarrow -3v+10t\\)\\({}=30\\).", "\\((v-10)(t+5)=vt\\)\\({}\\Leftrightarrow 5v-10t\\)\\({}=50\\).", "Cộng lại: \\(2v=80\\Rightarrow v=40\\) (khi đó \\(t=15\\))."], "solution": "", "concl": "Chọn A.", "note": "Bài toán chuyển động có “quãng đường không đổi”: khai triển \\((v+a)(t+b)=vt\\), số hạng \\(vt\\) triệt tiêu, còn lại phương trình bậc nhất.", "opts": ["\\(40\\) km/h.", "\\(35\\) km/h.", "\\(50\\) km/h.", "\\(60\\) km/h."], "ans": 0}, {"q": "Một xe đạp dự định đi từ \\(A\\) đến \\(B\\) trong một thời gian nhất định. Nếu xe chạy mỗi giờ nhanh hơn \\(10\\) km thì đến nơi sớm hơn dự định \\(1\\) giờ, còn nếu xe chạy chậm lại mỗi giờ \\(5\\) km thì đến nơi chậm mất \\(2\\) giờ. Tính vận tốc của xe lúc ban đầu.", "q2": "", "table": null, "extra_html": "", "hint": "Quãng đường \\(AB=vt\\) không đổi. Lập \\((v+10)(t-1)=vt\\) và \\((v-5)(t+2)=vt\\).", "mistake": "Khai triển sai dấu, ví dụ \\((v-5)(t+2)=vt+2v-5t+10\\) (dấu của \\(-10\\) bị sai).", "steps": ["Gọi \\(v\\) (km/h, \\(v&gt;5\\)) và \\(t\\) (giờ, \\(t&gt;1\\)) là vận tốc và thời gian dự định.", "\\((v+10)(t-1)=vt\\)\\({}\\Leftrightarrow -v+10t\\)\\({}=10\\).", "\\((v-5)(t+2)=vt\\Leftrightarrow 2v-5t=10\\).", "Từ phương trình đầu \\(v=10t-10\\); thay vào: \\(20t-20-5t=10\\Rightarrow t=2,\\ v=10\\)."], "solution": "", "concl": "Chọn C.", "note": "Khai triển \\((v-5)(t+2)=vt+2v-5t-10\\); cẩn thận dấu của tích hai số hạng tự do.", "opts": ["\\(8\\) km/h.", "\\(12\\) km/h.", "\\(10\\) km/h.", "\\(20\\) km/h."], "ans": 2}, {"q": "Một cano chạy trên sông trong \\(7\\) giờ, xuôi dòng \\(108\\) km và ngược dòng \\(63\\) km. Một lần khác cũng trong \\(7\\) giờ cano xuôi dòng \\(81\\) km và ngược dòng \\(84\\) km. Tính vận tốc nước chảy.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi vận tốc xuôi dòng \\(x\\), ngược dòng \\(y\\). Thời gian = quãng đường : vận tốc. Đặt ẩn phụ \\(u=\\dfrac1x,\\ w=\\dfrac1y\\).", "mistake": "Tìm được vận tốc xuôi, ngược rồi trả lời luôn một trong hai, hoặc lấy hiệu mà quên chia \\(2\\).", "steps": ["Gọi \\(x,\\ y\\) (km/h, \\(x&gt;y&gt;0\\)) là vận tốc xuôi dòng và ngược dòng.", "\\(\\dfrac{108}x+\\dfrac{63}y=7\\) và \\(\\dfrac{81}x+\\dfrac{84}y=7\\).", "Trừ vế: \\(\\dfrac{27}x=\\dfrac{21}y\\)\\({}\\Rightarrow \\dfrac1y\\)\\({}=\\dfrac97\\cdot\\dfrac1x\\). Thay vào: \\(\\dfrac{108}x+\\dfrac{81}x\\)\\({}=7\\Rightarrow x\\)\\({}=27\\), \\(y=21\\).", "Vận tốc nước \\(=\\dfrac{x-y}2=\\dfrac{27-21}2=3\\) km/h."], "solution": "", "concl": "Chọn B.", "note": "\\(v_{xuôi}=v_{cano}+v_{nước}\\), \\(v_{ngược}=v_{cano}-v_{nước}\\) nên \\(v_{nước}=\\dfrac{v_{xuôi}-v_{ngược}}2\\).", "opts": ["\\(4\\) km/h.", "\\(3\\) km/h.", "\\(2\\) km/h.", "\\(2,5\\) km/h."], "ans": 1}, {"q": "Một chiếc cano đi xuôi dòng theo một khúc sông trong \\(3\\) giờ và đi ngược dòng trong \\(4\\) giờ, được \\(380\\) km. Một lần khác cano này xuôi dòng trong \\(1\\) giờ và ngược dòng trong vòng \\(30\\) phút được \\(85\\) km. Hãy tính vận tốc của dòng nước (vận tốc thật của cano và vận tốc dòng nước ở hai lần là như nhau).", "q2": "", "table": null, "extra_html": "", "hint": "Gọi vận tốc xuôi dòng \\(x\\), ngược dòng \\(y\\). Mỗi lần đi cho một phương trình quãng đường; nhớ \\(30\\) phút \\(=0,5\\) giờ.", "mistake": "Trả lời vận tốc thật của cano (\\(65\\) km/h) thay vì vận tốc dòng nước.", "steps": ["Gọi \\(x,\\ y\\) (km/h, \\(x&gt;y&gt;0\\)) là vận tốc xuôi dòng và ngược dòng.", "\\(3x+4y=380\\) và \\(x+0,5y=85\\Leftrightarrow 3x+1,5y=255\\).", "Trừ vế: \\(2,5y=125\\Rightarrow y=50\\), suy ra \\(x=80\\).", "Vận tốc dòng nước \\(=\\dfrac{80-50}2=15\\) km/h (vận tốc thật của cano \\(65\\) km/h)."], "solution": "", "concl": "Chọn D.", "note": "Lưu ý: đề gốc in phương án D là \\(2,5\\) km/h và không có phương án nào đúng; đáp số đúng là \\(15\\) km/h nên phương án D đã được sửa thành \\(15\\) km/h.", "opts": ["\\(5\\) km/h.", "\\(3\\) km/h.", "\\(2\\) km/h.", "\\(15\\) km/h."], "ans": 3}, {"q": "Hai người đi xe máy xuất phát đồng thời từ hai thành phố cách nhau \\(225\\) km. Họ đi ngược chiều và gặp nhau sau \\(3\\) giờ. Hỏi vận tốc của người thứ nhất, biết rằng vận tốc người thứ nhất lớn hơn người thứ hai \\(5\\) km/h?", "q2": "", "table": null, "extra_html": "", "hint": "Đi ngược chiều gặp nhau: tổng quãng đường hai người đi bằng khoảng cách hai thành phố.", "mistake": "Chọn vận tốc người thứ hai (\\(35\\) km/h) thay vì người thứ nhất.", "steps": ["Gọi \\(x,\\ y\\) (km/h) là vận tốc người thứ nhất và thứ hai.", "\\(3x+3y=225\\Leftrightarrow x+y=75\\); \\(x-y=5\\).", "Suy ra \\(x=40,\\ y=35\\)."], "solution": "", "concl": "Chọn A.", "note": "Hai vật chuyển động ngược chiều, cùng lúc: \\(s=(v_1+v_2)\\cdot t\\).", "opts": ["\\(40\\) km/h.", "\\(35\\) km/h.", "\\(45\\) km/h.", "\\(50\\) km/h."], "ans": 0}, {"q": "Một khách du lịch đi trên ô tô \\(4\\) giờ, sau đó đi tiếp bằng tàu hỏa trong \\(7\\) giờ được quãng đường dài \\(640\\) km. Hỏi vận tốc của tàu hỏa, biết rằng mỗi giờ tàu hỏa đi nhanh hơn ô tô \\(5\\) km?", "q2": "", "table": null, "extra_html": "", "hint": "Gọi vận tốc ô tô \\(x\\), tàu hỏa \\(y\\). Tổng quãng đường đi bằng hai phương tiện là \\(640\\) km.", "mistake": "Ghép nhầm thời gian: nhân vận tốc tàu hỏa với \\(4\\) giờ và ô tô với \\(7\\) giờ.", "steps": ["Gọi \\(x,\\ y\\) (km/h) là vận tốc ô tô và tàu hỏa.", "\\(4x+7y=640\\); \\(y=x+5\\).", "\\(4x+7x+35=640\\Leftrightarrow 11x\\)\\({}=605\\Rightarrow x\\)\\({}=55\\), \\(y=60\\)."], "solution": "", "concl": "Chọn C.", "note": "Quãng đường mỗi chặng = vận tốc chặng đó × thời gian chặng đó.", "opts": ["\\(40\\) km/h.", "\\(50\\) km/h.", "\\(60\\) km/h.", "\\(65\\) km/h."], "ans": 2}, {"q": "Hai vòi nước cùng chảy vào một bể thì sau \\(4\\) giờ \\(48\\) phút bể đầy. Nếu vòi I chảy riêng trong \\(4\\) giờ, vòi II chảy riêng trong \\(3\\) giờ thì cả hai vòi chảy được \\(\\dfrac34\\) bể. Tính thời gian vòi I một mình đầy bể.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi thời gian mỗi vòi chảy một mình đầy bể là \\(x\\), \\(y\\) giờ; mỗi giờ chúng chảy được \\(\\dfrac1x\\), \\(\\dfrac1y\\) bể. Đổi \\(4\\) giờ \\(48\\) phút \\(=\\dfrac{24}5\\) giờ.", "mistake": "Đổi \\(4\\) giờ \\(48\\) phút thành \\(4,48\\) giờ.", "steps": ["Gọi \\(x,\\ y\\) (giờ, \\(x,y&gt;\\dfrac{24}5\\)) là thời gian vòi I, vòi II chảy riêng đầy bể.", "\\(\\dfrac1x+\\dfrac1y=\\dfrac5{24}\\) và \\(\\dfrac4x+\\dfrac3y=\\dfrac34\\).", "Nhân phương trình đầu với \\(3\\) rồi trừ: \\(\\dfrac1x=\\dfrac34-\\dfrac58\\)\\({}=\\dfrac18\\Rightarrow x\\)\\({}=8\\); khi đó \\(\\dfrac1y=\\dfrac1{12}\\Rightarrow y=12\\)."], "solution": "", "concl": "Chọn B.", "note": "Bài toán năng suất: làm xong trong \\(x\\) giờ thì mỗi giờ làm được \\(\\dfrac1x\\) công việc. \\(48\\) phút \\(=0,8\\) giờ.", "opts": ["6 giờ.", "8 giờ.", "10 giờ.", "12 giờ."], "ans": 1}, {"q": "Hai bạn A và B cùng làm chung một công việc thì hoàn thành sau \\(6\\) ngày. Hỏi nếu A làm một nửa công việc rồi nghỉ thì B hoàn thành nốt công việc trong thời gian bao lâu? Biết rằng nếu làm một mình xong công việc thì B làm lâu hơn A là \\(9\\) ngày.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi thời gian A làm một mình xong việc là \\(x\\) ngày thì B cần \\(x+9\\) ngày. Lập phương trình năng suất chung, rồi tính thời gian B làm \\(\\dfrac12\\) công việc.", "mistake": "Trả lời luôn thời gian B làm cả công việc (\\(18\\) ngày), quên rằng B chỉ làm nốt một nửa.", "steps": ["Gọi \\(x\\) (ngày, \\(x&gt;6\\)) là thời gian A làm một mình xong việc; B cần \\(x+9\\) ngày.", "\\(\\dfrac1x+\\dfrac1{x+9}\\)\\({}=\\dfrac16\\Leftrightarrow x^2-3x-54\\)\\({}=0\\Leftrightarrow x\\)\\({}=9\\) (loại \\(x=-6\\)).", "B làm một mình mất \\(18\\) ngày, nên làm nốt nửa công việc mất \\(\\dfrac{18}2=9\\) ngày."], "solution": "", "concl": "Chọn A.", "note": "Đề gốc in thiếu số ngày làm chung (“hoàn thành sau ngày”); đã bổ sung \\(6\\) ngày, là số liệu duy nhất khớp với các phương án.", "opts": ["9 ngày.", "18 ngày.", "10 ngày.", "12 ngày."], "ans": 0}, {"q": "Hai xí nghiệp theo kế hoạch phải làm tổng cộng \\(360\\) dụng cụ. Trên thực tế, xí nghiệp 1 vượt mức \\(12\\%\\), xí nghiệp 2 vượt mức \\(10\\%\\), do đó hai xí nghiệp làm tổng cộng \\(400\\) dụng cụ. Tính số dụng cụ xí nghiệp 2 phải làm theo kế hoạch.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi số dụng cụ theo kế hoạch của hai xí nghiệp là \\(x\\), \\(y\\). Phần vượt mức của cả hai bằng \\(400-360=40\\).", "mistake": "Trả lời số dụng cụ của xí nghiệp 1 (\\(200\\)) thay vì xí nghiệp 2.", "steps": ["Gọi \\(x,\\ y\\) (dụng cụ, nguyên dương) là số dụng cụ theo kế hoạch của xí nghiệp 1 và 2.", "\\(x+y=360\\) và \\(0,12x+0,1y=40\\).", "Thay \\(y=360-x\\): \\(0,02x+36=40\\Rightarrow x=200\\), \\(y=160\\)."], "solution": "", "concl": "Chọn A.", "note": "Đề gốc in thiếu tỉ lệ vượt mức; đã bổ sung \\(12\\%\\) và \\(10\\%\\) theo bài gốc quen thuộc. Phần vượt mức \\(= p\\%\\times\\) kế hoạch.", "opts": ["160 dụng cụ.", "200 dụng cụ.", "120 dụng cụ.", "240 dụng cụ."], "ans": 0}, {"q": "Năm ngoái, cả 2 cánh đồng thu hoạch được \\(500\\) tấn thóc. Năm nay, do áp dụng khoa học kĩ thuật nên lượng lúa thu được trên cánh đồng thứ nhất tăng lên \\(30\\%\\) so với năm ngoái, trên cánh đồng thứ hai tăng \\(20\\%\\). Do đó tổng cộng cả 2 cánh đồng thu được \\(630\\) tấn thóc. Hỏi trên mỗi cánh đồng năm nay thu được bao nhiêu tấn thóc", "q2": "", "table": null, "extra_html": "", "hint": "Gọi sản lượng năm ngoái của hai cánh đồng là \\(x\\), \\(y\\). Năm nay là \\(1,3x\\) và \\(1,2y\\).", "mistake": "Dừng lại ở sản lượng năm ngoái (\\(300\\) và \\(200\\) tấn) rồi chọn “Tất cả đều sai”.", "steps": ["Gọi \\(x,\\ y\\) (tấn) là sản lượng năm ngoái của cánh đồng 1 và 2.", "\\(x+y=500\\) và \\(1,3x+1,2y=630\\).", "Thay \\(y=500-x\\): \\(0,1x+600=630\\Rightarrow x=300,\\ y=200\\).", "Năm nay: \\(1,3\\cdot300=390\\) tấn và \\(1,2\\cdot200=240\\) tấn."], "solution": "", "concl": "Chọn B.", "note": "Tăng \\(p\\%\\) nghĩa là nhân với \\((1+p\\%)\\). Đọc kĩ câu hỏi hỏi năm nào.", "opts": ["400 tấn và 230 tấn.", "390 tấn và 240 tấn.", "380 tấn và 250 tấn.", "Tất cả đều sai."], "ans": 1}, {"q": "Trong tháng đầu hai tổ sản xuất được \\(800\\) sản phẩm. Sang tháng thứ \\(2\\), tổ 1 sản xuất vượt mức \\(12\\%\\), tổ 2 giảm \\(10\\%\\) so với tháng đầu nên cả hai tổ làm được \\(786\\) sản phẩm. Tính số sản phẩm tổ 1 làm được trong tháng đầu.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi số sản phẩm tháng đầu của hai tổ là \\(x\\), \\(y\\). Tháng thứ hai: tổ 1 làm \\(1,12x\\), tổ 2 làm \\(0,9y\\).", "mistake": "Viết tổ 2 là \\(1,1y\\) (coi “giảm” như “tăng”).", "steps": ["Gọi \\(x,\\ y\\) (sản phẩm) là số sản phẩm tháng đầu của tổ 1 và tổ 2.", "\\(x+y=800\\) và \\(1,12x+0,9y=786\\).", "Thay \\(y=800-x\\): \\(0,22x+720=786\\Rightarrow x=300\\) (\\(y=500\\))."], "solution": "", "concl": "Chọn B.", "note": "Tăng \\(p\\%\\): nhân \\((1+p\\%)\\); giảm \\(p\\%\\): nhân \\((1-p\\%)\\).", "opts": ["500 sản phẩm.", "300 sản phẩm.", "200 sản phẩm.", "400 sản phẩm."], "ans": 1}, {"q": "Một tam giác có chiều cao bằng \\(\\dfrac34\\) cạnh đáy. Nếu chiều cao tăng thêm \\(3\\) dm và cạnh đáy giảm đi \\(3\\) dm thì diện tích của nó tăng thêm \\(12\\ \\text{dm}^2\\). Tính diện tích của tam giác đầu.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi cạnh đáy \\(a\\), chiều cao \\(h\\) với \\(h=\\dfrac34a\\). Diện tích tam giác \\(=\\dfrac12\\cdot\\) đáy \\(\\cdot\\) cao.", "mistake": "Quên hệ số \\(\\dfrac12\\) trong công thức diện tích, hoặc dừng ở \\(a=44,\\ h=33\\) mà chưa tính diện tích.", "steps": ["Gọi \\(a,\\ h\\) (dm, \\(a&gt;3\\)) là cạnh đáy và chiều cao; \\(h=\\dfrac34a\\).", "\\(\\dfrac12(h+3)(a-3)\\)\\({}=\\dfrac12ah+12\\)\\({}\\Leftrightarrow 3a-3h-9\\)\\({}=24\\Leftrightarrow a-h\\)\\({}=11\\).", "\\(a-\\dfrac34a=11\\Rightarrow a=44,\\ h=33\\).", "Diện tích ban đầu: \\(\\dfrac12\\cdot44\\cdot33\\)\\({}=726\\ \\text{dm}^2\\)."], "solution": "", "concl": "Chọn D.", "note": "Khai triển \\((h+3)(a-3)=ah-3h+3a-9\\); số hạng \\(ah\\) triệt tiêu hai vế.", "opts": ["\\(700\\ \\text{dm}^2\\).", "\\(678\\ \\text{dm}^2\\).", "\\(627\\ \\text{dm}^2\\).", "\\(726\\ \\text{dm}^2\\)."], "ans": 3}, {"q": "Một tấm bìa hình tam giác có chiều cao bằng \\(\\dfrac14\\) cạnh đáy tương ứng. Nếu tăng chiều cao \\(2\\) dm và giảm cạnh đáy \\(2\\) dm thì diện tích tam giác tăng thêm \\(2,5\\ \\text{dm}^2\\). Tính chiều cao và cạnh đáy của tấm bìa lúc ban đầu.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi cạnh đáy \\(a\\), chiều cao \\(h=\\dfrac a4\\). Lập phương trình diện tích sau khi thay đổi.", "mistake": "Quên nhân \\(2\\) khi bỏ hệ số \\(\\dfrac12\\): viết \\((h+2)(a-2)=ah+2,5\\).", "steps": ["Gọi \\(a,\\ h\\) (dm, \\(a&gt;2\\)) là cạnh đáy và chiều cao; \\(h=\\dfrac a4\\).", "\\(\\dfrac12(h+2)(a-2)\\)\\({}=\\dfrac12ah+2,5\\)\\({}\\Leftrightarrow 2a-2h-4\\)\\({}=5\\Leftrightarrow a-h\\)\\({}=4,5\\).", "\\(\\dfrac34a=4,5\\Rightarrow a=6,\\ h=1,5\\)."], "solution": "", "concl": "Chọn A.", "note": "Nhân cả hai vế với \\(2\\) để bỏ hệ số \\(\\dfrac12\\): phần tăng thêm \\(2,5\\) cũng phải nhân \\(2\\).", "opts": ["\\(1,5\\) dm và \\(6\\) dm.", "\\(2\\) dm và \\(8\\) dm.", "\\(1\\) dm và \\(4\\) dm.", "\\(3\\) dm và \\(12\\) dm."], "ans": 0}, {"q": "Một khu vườn hình chữ nhật có chu vi bằng \\(48\\ \\text{m}\\). Nếu tăng chiều rộng lên bốn lần và tăng chiều dài lên ba lần thì chu vi của khu vườn sẽ là \\(162\\ \\text{m}\\). Tìm diện tích của khu vườn ban đầu.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi chiều rộng \\(x\\), chiều dài \\(y\\). Chu vi \\(=2(x+y)\\); chu vi mới \\(=2(4x+3y)\\).", "mistake": "Quên nhân \\(2\\) khi lập phương trình chu vi (viết \\(x+y=48\\)).", "steps": ["Gọi \\(x,\\ y\\) (m, \\(0&lt;x&lt;y\\)) là chiều rộng và chiều dài.", "\\(2(x+y)=48\\Leftrightarrow x+y=24\\); \\(2(4x+3y)=162\\Leftrightarrow 4x+3y=81\\).", "\\(4x+3(24-x)=81\\Rightarrow x=9,\\ y=15\\).", "Diện tích: \\(9\\cdot15=135\\ \\text{m}^2\\)."], "solution": "", "concl": "Chọn C.", "note": "Hình chữ nhật: chu vi \\(2(a+b)\\), diện tích \\(ab\\).", "opts": ["\\(24\\ \\text{m}^2\\).", "\\(153\\ \\text{m}^2\\).", "\\(135\\ \\text{m}^2\\).", "\\(14\\ \\text{m}^2\\)."], "ans": 2}, {"q": "Một hình chữ nhật có chu vi \\(300\\) cm. Nếu tăng chiều rộng thêm \\(5\\) cm và giảm chiều dài \\(5\\) cm thì diện tích tăng \\(275\\ \\text{cm}^2\\). Tính chiều dài và chiều rộng của hình chữ nhật.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi chiều dài \\(x\\), chiều rộng \\(y\\): \\(x+y=150\\). Diện tích mới là \\((x-5)(y+5)\\).", "mistake": "Dùng \\(x+y=300\\) (nhầm chu vi với nửa chu vi).", "steps": ["Gọi \\(x,\\ y\\) (cm, \\(x&gt;y&gt;0\\)) là chiều dài và chiều rộng; \\(x+y=150\\).", "\\((x-5)(y+5)=xy+275\\)\\({}\\Leftrightarrow 5x-5y-25\\)\\({}=275\\Leftrightarrow x-y\\)\\({}=60\\).", "Suy ra \\(x=105,\\ y=45\\)."], "solution": "", "concl": "Chọn B.", "note": "Nửa chu vi \\(=\\) dài \\(+\\) rộng.", "opts": ["\\(120\\) cm và \\(30\\) cm.", "\\(105\\) cm và \\(45\\) cm.", "\\(70\\) cm và \\(80\\) cm.", "\\(90\\) cm và \\(60\\) cm."], "ans": 1}, {"q": "Hai giá sách có \\(450\\) cuốn. Nếu chuyển \\(50\\) cuốn từ giá thứ nhất sang giá thứ hai thì số sách trên giá thứ hai bằng \\(\\dfrac45\\) số sách giá thứ nhất. Tính số sách trên giá thứ hai.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi số sách hai giá là \\(x\\), \\(y\\). Sau khi chuyển: giá 1 còn \\(x-50\\), giá 2 có \\(y+50\\).", "mistake": "Trả lời số sách giá thứ hai sau khi chuyển (\\(200\\) cuốn) thay vì lúc đầu.", "steps": ["Gọi \\(x,\\ y\\) (cuốn) là số sách giá thứ nhất và giá thứ hai; \\(x+y=450\\).", "\\(y+50=\\dfrac45(x-50)\\)\\({}\\Leftrightarrow 4x-5y\\)\\({}=450\\).", "\\(4x-5(450-x)=450\\)\\({}\\Rightarrow 9x\\)\\({}=2700\\Rightarrow x\\)\\({}=300,\\ y=150\\)."], "solution": "", "concl": "Chọn A.", "note": "Đề gốc in hai phương án A và D cùng là “150 cuốn”; đề này lấy A làm đáp án.", "opts": ["150 cuốn.", "300 cuốn.", "200 cuốn.", "150 cuốn."], "ans": 0}, {"q": "Nam có \\(360\\) viên bi trong hai hộp. Nếu Nam chuyển \\(30\\) viên từ hộp thứ hai sang hộp thứ nhất thì số viên bi ở hộp thứ nhất bằng \\(\\dfrac57\\) số viên bi ở hộp thứ hai. Hỏi hộp thứ hai có bao nhiêu viên bi?", "q2": "", "table": null, "extra_html": "", "hint": "Gọi số bi hai hộp là \\(x\\), \\(y\\). Sau khi chuyển: hộp 1 có \\(x+30\\), hộp 2 còn \\(y-30\\).", "mistake": "Chọn số bi hộp thứ nhất (\\(120\\) viên) hoặc nhầm chiều chuyển bi.", "steps": ["Gọi \\(x,\\ y\\) (viên) là số bi hộp thứ nhất và hộp thứ hai; \\(x+y=360\\).", "\\(x+30=\\dfrac57(y-30)\\)\\({}\\Leftrightarrow 7x-5y\\)\\({}=-360\\).", "\\(7(360-y)-5y=-360\\)\\({}\\Rightarrow 12y\\)\\({}=2880\\Rightarrow y\\)\\({}=240\\) (\\(x=120\\))."], "solution": "", "concl": "Chọn D.", "note": "Chuyển \\(k\\) đồ vật từ A sang B: A giảm \\(k\\), B tăng \\(k\\); tổng không đổi.", "opts": ["250 viên.", "180 viên.", "120 viên.", "240 viên."], "ans": 3}, {"q": "Trong một kì thi, hai trường \\(A,\\ B\\) có tổng cộng \\(350\\) học sinh dự thi. Kết quả hai trường đó có \\(338\\) học sinh trúng tuyển. Tính ra thì trường \\(A\\) có \\(97\\%\\) và trường \\(B\\) có \\(96\\%\\) số học sinh trúng tuyển. Hỏi trường \\(B\\) có bao nhiêu học sinh.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi số học sinh dự thi của hai trường là \\(x\\), \\(y\\). Số trúng tuyển là \\(0,97x\\) và \\(0,96y\\).", "mistake": "Chọn số học sinh của trường \\(A\\) (\\(200\\)).", "steps": ["Gọi \\(x,\\ y\\) (học sinh) là số học sinh dự thi của trường \\(A\\), \\(B\\); \\(x+y=350\\).", "\\(0,97x+0,96y=338\\).", "Thay \\(y=350-x\\): \\(0,01x+336=338\\)\\({}\\Rightarrow x\\)\\({}=200,\\ y=150\\)."], "solution": "", "concl": "Chọn B.", "note": "Bài toán phần trăm: lấy \\(p\\%\\) của \\(x\\) là \\(\\dfrac{p}{100}x\\).", "opts": ["200 học sinh.", "150 học sinh.", "250 học sinh.", "225 học sinh."], "ans": 1}, {"q": "Một mảnh đất hình chữ nhật có chu vi bằng \\(42\\) m. Đường chéo hình chữ nhật dài \\(15\\) m. Tính độ dài chiều rộng mảnh đất hình chữ nhật.", "q2": "", "table": null, "extra_html": "", "hint": "Gọi chiều dài \\(x\\), chiều rộng \\(y\\): \\(x+y=21\\). Đường chéo cho \\(x^2+y^2=15^2\\) (định lí Pythagore).", "mistake": "Chọn chiều dài (\\(12\\) m) thay vì chiều rộng.", "steps": ["Gọi \\(x,\\ y\\) (m, \\(x&gt;y&gt;0\\)) là chiều dài và chiều rộng: \\(x+y=21\\), \\(x^2+y^2=225\\).", "\\(xy=\\dfrac{(x+y)^2-(x^2+y^2)}2\\)\\({}=\\dfrac{441-225}2\\)\\({}=108\\).", "\\(x,\\ y\\) là nghiệm của \\(t^2-21t+108=0\\Rightarrow t=12\\) hoặc \\(t=9\\). Chiều rộng là \\(9\\) m."], "solution": "", "concl": "Chọn C.", "note": "Biết tổng \\(S\\) và tích \\(P\\) thì hai số là nghiệm của \\(t^2-St+P=0\\); \\(xy=\\dfrac{S^2-(x^2+y^2)}2\\).", "opts": ["\\(10\\) m.", "\\(12\\) m.", "\\(9\\) m.", "\\(8\\) m."], "ans": 2}, {"q": "Một mảnh đất hình chữ nhật có nửa chu vi bằng \\(34\\) m. Đường chéo hình chữ nhật dài \\(26\\) m. Tính chiều dài mảnh đất hình chữ nhật.", "q2": "", "table": null, "extra_html": "", "hint": "Nửa chu vi là tổng chiều dài và chiều rộng. Kết hợp với định lí Pythagore cho đường chéo.", "mistake": "Lấy \\(x+y=17\\) (chia đôi nửa chu vi thêm lần nữa).", "steps": ["Gọi \\(x,\\ y\\) (m, \\(x&gt;y&gt;0\\)) là chiều dài và chiều rộng: \\(x+y=34\\), \\(x^2+y^2=676\\).", "\\(xy=\\dfrac{1156-676}2=240\\).", "\\(t^2-34t+240=0\\Rightarrow t=24\\) hoặc \\(t=10\\). Chiều dài là \\(24\\) m."], "solution": "", "concl": "Chọn A.", "note": "Đường chéo hình chữ nhật: \\(d^2=a^2+b^2\\).", "opts": ["\\(24\\) m.", "\\(12\\) m.", "\\(18\\) m.", "\\(20\\) m."], "ans": 0}], "p2": [], "p3": [], "p4": []};
+const L = 'ABCDEFGH', K = 'abcdefgh';
+const S = []; // state per question
+const main = document.getElementById('main');
+document.getElementById('ttl').textContent = D.title;
+document.getElementById('sub').textContent = D.sub||''; if(!D.sub) document.getElementById('sub').remove();
+
+function el(tag, cls, html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function stem(q, n){
+  let h = '<span class="qn sans">Câu '+n+':</span> '+q.q;
+  if(q.img) h += '<img class="fig" src="'+q.img+'" alt="Hình vẽ">';
+  if(q.table){ h += '<table class="tb"><tr>'+q.table.header.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+q.table.rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'; }
+  if(q.extra_html) h += q.extra_html;
+  if(q.q2) h += '<div>'+q.q2+'</div>';
+  return el('div','stem',h);
+}
+function solHtml(q, plain){
+  const st = q.steps&&q.steps.length ? (plain ? q.steps.map(s=>'<div class="es">'+s+'</div>').join('') : '<ol>'+q.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>') : '';
+  return st+(q.solution?'<div>'+q.solution+'</div>':'')+(q.sol_img?'<img class="fig" src="'+q.sol_img+'" alt="Hình minh hoạ lời giải">':'')+(q.concl?'<div><b>'+q.concl+'</b></div>':'');
+}
+function boxes(q){
+  const w = el('div');
+  const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+q.hint);
+  const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+  const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải chi tiết</div>'+solHtml(q));
+  const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+  if(!q.mistake) mis.dataset.empty=1; if(!q.note) note.dataset.empty=1;
+  w.append(hint,mis,sol,note);
+  return {w,hint,mis,sol,note};
+}
+function section(title, list, type, start){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans',title));
+  list.forEach((q,i)=>{
+    const card = el('div','q'); const n=i+(start||1);
+    card.appendChild(stem(q,n));
+    const st = {type,q,card,tries:0,locked:false,result:null};
+    if(type==='mc'){
+      const box = el('div','opts'); st.opts=[];
+      q.opts.forEach((o,j)=>{
+        const lab = el('label','opt','<input type="radio" name="mc'+i+'"><span class="lb sans">'+L[j]+'.</span><span>'+o+'</span>');
+        lab.onclick=()=>{ if(st.locked) return; st.sel=j; st.opts.forEach((x,k)=>x.classList.toggle('sel',k===j)); };
+        st.opts.push(lab); box.appendChild(lab);
+      });
+      card.appendChild(box);
+    } else if(type==='tf'){
+      const t = el('table','tf'); st.sel=q.items.map(()=>null); st.btns=[];
+      q.items.forEach((it,j)=>{
+        const tr = el('tr'); tr.appendChild(el('td','k sans',K[j]+')')); tr.appendChild(el('td','st','<div class="sx">'+it+'</div>'));
+        const td = el('td','b sans'); const bs=[];
+        [['Đúng',true],['Sai',false]].forEach(([txt,v])=>{
+          const b = el('button','tfb',txt); b.type='button';
+          b.onclick=()=>{ if(st.locked) return; st.sel[j]=v; bs.forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); };
+          b.val=v; bs.push(b); td.appendChild(b);
+        });
+        st.btns.push(bs); tr.appendChild(td); t.appendChild(tr);
+      });
+      card.appendChild(t);
+    } else {
+      const w = el('div','sa sans','<span>Đáp số:</span>'); const inp = el('input'); inp.placeholder='Nhập kết quả';
+      inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(st); });
+      st.inp=inp; w.appendChild(inp); card.appendChild(w);
+    }
+    const act = el('div','act sans');
+    const bc = el('button','btn','Kiểm tra đáp án'); bc.onclick=()=>check(st);
+    const bv = el('button','btn ghost hidden','Xem lời giải'); bv.onclick=()=>{ const show = st.bx.sol.classList.contains('hidden'); [st.bx.sol,st.bx.note].forEach(x=>x.classList.toggle('hidden',!show || !!x.dataset.empty)); bv.textContent = show?'Ẩn lời giải':'Xem lời giải'; };
+    const msg = el('span','msg');
+    act.append(bc,bv,msg); card.appendChild(act);
+    st.bc=bc; st.bv=bv; st.msg=msg;
+    st.bx = boxes(q); card.appendChild(st.bx.w);
+    S.push(st); main.appendChild(card);
+  });
+}
+function norm(s){ return String(s).trim().replace(/\s+/g,'').replace(',', '.'); }
+function isRight(st){
+  const q=st.q;
+  if(st.type==='mc') return st.sel===q.ans;
+  if(st.type==='tf') return st.sel.every((v,j)=>v===q.ans[j]);
+  const a=norm(st.inp.value); if(a==='') return false;
+  return [q.ans].concat(q.accept||[]).some(t=>{ const b=norm(t); if(a===b) return true;
+    const x=parseFloat(a), y=parseFloat(b); return /^-?\d+(\.\d+)?$/.test(a) && /^-?\d+(\.\d+)?$/.test(b) && Math.abs(x-y)<1e-9; });
+}
+function empty(st){
+  if(st.type==='mc') return st.sel==null;
+  if(st.type==='tf') return st.sel.some(v=>v===null);
+  return norm(st.inp.value)==='';
+}
+function reveal(st){ // mark correct answers
+  const q=st.q;
+  if(st.type==='mc'){ st.opts.forEach((o,k)=>{ o.classList.remove('sel'); if(k===q.ans) o.classList.add('right'); else if(k===st.sel) o.classList.add('wrong'); }); }
+  else if(st.type==='tf'){ st.btns.forEach((bs,j)=>bs.forEach(b=>{ b.classList.remove('sel'); if(b.val===q.ans[j]) b.classList.add('right'); else if(st.sel[j]===b.val) b.classList.add('wrong'); })); }
+  else { st.inp.classList.add(isRight(st)?'right':'wrong'); }
+}
+function lock(st, ok){
+  st.locked=true; st.result=ok; st.bc.disabled=true; st.bc.textContent='Đã chấm';
+  if(st.inp) st.inp.disabled=true;
+  st.card.classList.add(ok?'done-ok':'done-bad'); st.bx.hint.classList.add('hidden');
+  reveal(st);
+  if(ok){ st.msg.className='msg ok'; st.msg.textContent='✔ Chính xác!'; st.bv.classList.remove('hidden'); }
+  else {
+    st.msg.className='msg bad';
+    st.msg.textContent = '✘ Chưa đúng. ' + (st.type==='sa' ? 'Đáp số đúng: '+String(st.q.ans).replace('.',',') : st.type==='mc' ? 'Đáp án đúng: '+L[st.q.ans] : 'Đáp án: '+st.q.ans.map((v,j)=>K[j]+') '+(v?'Đ':'S')).join('  '));
+    [st.bx.mis,st.bx.sol,st.bx.note].forEach(x=>{ if(!x.dataset.empty) x.classList.remove('hidden'); });
+  }
+  update();
+}
+function check(st){
+  if(st.locked) return;
+  if(empty(st)){ st.msg.className='msg hint'; st.msg.textContent = st.type==='tf'?'Hãy chọn Đúng/Sai cho tất cả các ý.':'Hãy chọn/nhập đáp án trước khi kiểm tra.'; return; }
+  const ok=isRight(st);
+  if(ok) return lock(st,true);
+  st.tries++;
+  if(st.tries===1){
+    st.msg.className='msg hint'; st.msg.textContent='Chưa đúng - xem gợi ý rồi thử lại.';
+    st.bx.hint.classList.remove('hidden'); st.bc.textContent='Kiểm tra lại (còn 1 lần)';
+  } else lock(st,false);
+}
+function update(){
+  const ok=S.filter(s=>s.result===true).length, bad=S.filter(s=>s.result===false).length;
+  document.getElementById('cOk').textContent=ok; document.getElementById('cBad').textContent=bad;
+  
+  return {ok,bad};
+}
+section('Phần I. Trắc nghiệm nhiều phương án lựa chọn', D.p1, 'mc', D.start_number);
+section('Phần II. Trắc nghiệm đúng sai', D.p2, 'tf');
+section('Phần III. Trắc nghiệm trả lời ngắn', D.p3, 'sa');
+function essaySection(list){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans','Phần IV. Tự luận <span class="tag">(tự làm rồi đối chiếu hướng dẫn giải - không tính vào số câu đúng/sai)</span>'));
+  list.forEach((q,i)=>{
+    const card = el('div','q essay');
+    const st = stem(q,i+1);
+    (q.parts||[]).forEach((pt,j)=>{ st.appendChild(el('div','ep','<b class="sans">'+K[j]+')</b> '+pt.text+(pt.points?' <span class="pt sans">('+pt.points+' điểm)</span>':''))); });
+    card.appendChild(st);
+    const ta = el('textarea','draft'); ta.placeholder='Nháp bài làm ở đây (không chấm điểm)…'; card.appendChild(ta);
+    const act = el('div','act sans'); card.appendChild(act);
+    const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+(q.hint||''));
+    const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+    const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải</div>'+solHtml(q,true));
+    const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+    if(q.hint){ const bh = el('button','btn ghost','💡 Gợi ý'); bh.onclick=()=>{ const sh=hint.classList.toggle('hidden'); bh.textContent = sh?'💡 Gợi ý':'Ẩn gợi ý'; }; act.appendChild(bh); }
+    const bs2 = el('button','btn','Xem hướng dẫn giải');
+    bs2.onclick=()=>{ const show = sol.classList.contains('hidden'); sol.classList.toggle('hidden',!show); if(q.mistake) mis.classList.toggle('hidden',!show); if(q.note) note.classList.toggle('hidden',!show); bs2.textContent = show?'Ẩn hướng dẫn giải':'Xem hướng dẫn giải'; };
+    act.appendChild(bs2);
+    card.append(hint,mis,sol,note);
+    main.appendChild(card);
+  });
+}
+essaySection(D.p4);
+const sub = el('div','submit sans'); const bs = el('button','btn','Nộp bài'); sub.appendChild(bs); main.appendChild(sub);
+const res = el('div','sans hidden'); res.id='result'; main.appendChild(res);
+bs.onclick=()=>{
+  S.forEach(st=>{ if(!st.locked) lock(st, !empty(st) && isRight(st)); });
+  const r=update(); bs.disabled=true;
+  res.innerHTML='<div style="font-size:18px;font-weight:700;margin-bottom:6px">Kết quả</div>Số câu đúng: <b style="color:var(--ok)">'+r.ok+'</b> / '+S.length+'<br>Số câu sai: <b style="color:var(--bad)">'+r.bad+'</b>'+(D.p4&&D.p4.length?'<div style="margin-top:8px;color:var(--mute);font-size:14px">Phần IV (tự luận): tự đối chiếu với hướng dẫn giải.</div>':'');
+  res.classList.remove('hidden'); res.scrollIntoView({behavior:'smooth',block:'center'});
+};
+update(); layout();
+function fits(box){ return [...box.children].every(o=>o.scrollWidth<=o.clientWidth+1); }
+function layout(){ document.querySelectorAll('.opts').forEach(box=>{ box.classList.remove('c2','c1'); if(fits(box)) return; box.classList.add('c2'); if(fits(box)) return; box.classList.remove('c2'); box.classList.add('c1'); }); }
+window.addEventListener('resize',layout);
+function typeset(){ if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().then(layout); }
+document.getElementById('mj').addEventListener('load',()=>{ MathJax.startup.promise.then(typeset); });
+</script>
+</body>
+</html>
