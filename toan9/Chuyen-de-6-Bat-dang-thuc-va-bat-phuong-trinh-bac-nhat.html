@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><script src="../luu-bai.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHUYÊN ĐỀ 6: BẤT ĐẲNG THỨC VÀ BẤT PHƯƠNG TRÌNH BẬC NHẤT</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' }, startup: { typeset: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async id="mj"></script>
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#dfe3ea;--bg:#f5f6f8;--card:#fff;--acc:#1f5fbf;--ok:#1d8a4e;--okbg:#e8f6ee;--bad:#c0392b;--badbg:#fdecea;--hint:#a86b00;--hintbg:#fff6e0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.55}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:22px 16px 16px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:18px;justify-content:center;font-size:14px}
+.bar b.ok{color:var(--ok)} .bar b.bad{color:var(--bad)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 80px}
+h2{font-size:16px;margin:28px 0 10px;color:var(--acc);text-transform:uppercase;letter-spacing:.4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q.done-ok{border-left:4px solid var(--ok)} .q.done-bad{border-left:4px solid var(--bad)}
+.qn{font-weight:700;color:var(--acc);margin-right:4px}
+.fig{display:block;max-width:300px;width:100%;margin:10px auto}
+table.tb{border-collapse:collapse;margin:10px auto}
+table.tb td,table.tb th{border:1px solid #999;padding:4px 14px;text-align:center}
+table.tb th{background:#f0f2f6;font-weight:normal}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px;margin-top:10px}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.c1{grid-template-columns:minmax(0,1fr)}
+.opt>span:last-child{min-width:0}
+.opts:not(.c1) .opt>span:last-child{white-space:nowrap}
+.opts.c1 .opt>span:last-child{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.stem,.box{overflow-x:auto}
+.opt{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{background:#f3f6fb}
+.opt input{display:none}
+.opt .lb{font-weight:700;min-width:20px}
+.opt.sel{border-color:var(--acc);background:#eaf1fc}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.tf{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+.tf .sx{overflow-x:auto;overflow-y:hidden}
+@media (max-width:520px){.tf td.b{width:104px}.tfb{padding:3px 8px}table.tb td,table.tb th{padding:3px 5px;font-size:15px}}
+.tf td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:baseline}
+.tf td.k{width:30px;font-weight:700}
+.tf td.b{width:118px;white-space:nowrap;text-align:right}
+.tfb{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 11px;margin-left:4px;cursor:pointer;font-size:14px}
+.tfb.sel{border-color:var(--acc);background:#eaf1fc;color:var(--acc);font-weight:700}
+.tfb.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.tfb.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.sa{margin-top:10px;display:flex;gap:8px;align-items:center}
+.sa input{font-size:17px;padding:6px 10px;border:1px solid #bbb;border-radius:6px;width:160px}
+.sa input.right{border-color:var(--ok);background:var(--okbg)} .sa input.wrong{border-color:var(--bad);background:var(--badbg)}
+.act{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:none;background:var(--acc);color:#fff;border-radius:7px;padding:7px 14px;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{background:#aab3c2;cursor:default}
+.msg{font-size:14px;font-weight:600}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)} .msg.hint{color:var(--hint)}
+.box{margin-top:12px;border-radius:8px;padding:10px 14px}
+.box .t{font-weight:700;font-size:14px;margin-bottom:4px}
+.box.hint{background:var(--hintbg);border:1px solid #f0d58c}
+.box.mis{background:var(--badbg);border:1px solid #f2b8b1}
+.box.sol{background:#f4f7fc;border:1px solid #cfdcf1}
+.box.note{background:#eef8f1;border:1px solid #b9e2c8}
+.box ol{margin:4px 0;padding-left:22px}
+.hidden{display:none}
+.submit{text-align:center;margin:30px 0 10px}
+.submit .btn{font-size:16px;padding:11px 28px}
+h2 .tag{font-weight:400;text-transform:none;color:var(--mute);font-size:13px;margin-left:6px}
+.ep{margin:6px 0 0 4px}
+.ep .pt{color:var(--mute);font-size:14px;white-space:nowrap}
+.q.essay{border-left:4px solid #8a9bb8}
+textarea.draft{width:100%;min-height:70px;margin-top:12px;padding:8px 10px;border:1px dashed #aab3c2;border-radius:8px;font:16px/1.5 "Times New Roman",Times,serif;resize:vertical;background:#fcfcfd}
+.box.sol li{margin-bottom:6px}
+.box.sol .es{margin:4px 0 10px}
+#result{max-width:420px;margin:14px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:16px}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><p id="sub" class="sans"></p></header>
+<div class="bar sans">Đúng: <b class="ok" id="cOk">0</b> · Sai: <b class="bad" id="cBad">0</b></div>
+<main id="main"></main>
+<script>
+const D = {"title": "CHUYÊN ĐỀ 6: BẤT ĐẲNG THỨC VÀ BẤT PHƯƠNG TRÌNH BẬC NHẤT", "sub": "Đề luyện tập trắc nghiệm - ôn thi vào lớp 10 - 33 câu", "start_number": 1, "p1": [{"q": "Biết rằng \\(m&gt;n\\) với \\(m,\\ n\\) bất kỳ, chọn câu đúng.", "q2": "", "table": null, "extra_html": "", "hint": "Cộng hoặc trừ cùng một số vào hai vế thì chiều bất đẳng thức thay đổi thế nào?", "mistake": "Tưởng trừ đi một số thì phải đổi chiều bất đẳng thức.", "steps": ["Từ \\(m&gt;n\\), trừ \\(3\\) vào hai vế: \\(m-3&gt;n-3\\).", "B, C sai chiều; D tương đương \\(n&gt;m\\), trái giả thiết."], "solution": "", "concl": "Chọn A.", "note": "Cộng (trừ) cùng một số vào hai vế: bất đẳng thức giữ nguyên chiều.", "opts": ["\\(m-3&gt;n-3\\).", "\\(m+3&lt;n+3\\).", "\\(m-2&lt;n-2\\).", "\\(n+2&gt;m+2\\)."], "ans": 0}, {"q": "Cho biết \\(a&gt;b\\). Có bao nhiêu khẳng định đúng trong các khẳng định sau?<br>\\((I):\\ a-1&gt;b-1\\qquad (II):\\ a-1&gt;b\\qquad (III):\\ a+2&gt;b+1\\)", "q2": "", "table": null, "extra_html": "", "hint": "Xét từng khẳng định; với khẳng định nào không chắc, thử một cặp số cụ thể thoả \\(a&gt;b\\).", "mistake": "Cho rằng \\((II)\\) luôn đúng; thử \\(a=1{,}5,\\ b=1\\) thì \\(a-1=0{,}5&lt;b\\).", "steps": ["\\((I)\\): trừ \\(1\\) hai vế của \\(a&gt;b\\), đúng.", "\\((II)\\): sai, ví dụ \\(a=1{,}5;\\ b=1\\) cho \\(a-1=0{,}5&lt;1=b\\).", "\\((III)\\): \\(a+2&gt;b+2&gt;b+1\\), đúng.", "Có \\(2\\) khẳng định đúng."], "solution": "", "concl": "Chọn B.", "note": "Để bác bỏ một khẳng định “luôn đúng”, chỉ cần một phản ví dụ. Tính chất bắc cầu: \\(a&gt;b,\\ b&gt;c\\Rightarrow a&gt;c\\).", "opts": ["\\(1\\).", "\\(2\\).", "\\(3\\).", "\\(0\\)."], "ans": 1}, {"q": "Cho \\(x+5\\ge y+5\\), so sánh \\(x\\) và \\(y\\). Chọn đáp án <b>sai<\/b>", "q2": "", "table": null, "extra_html": "", "hint": "Trừ \\(5\\) vào hai vế để so sánh trực tiếp \\(x\\) và \\(y\\).", "mistake": "Chọn A hoặc C vì nghĩ chúng không chắc chắn, trong khi chỉ có D mâu thuẫn hẳn với giả thiết.", "steps": ["\\(x+5\\ge y+5\\Leftrightarrow x\\ge y\\): có thể \\(x=y\\) hoặc \\(x&gt;y\\).", "Khẳng định \\(x&lt;y\\) mâu thuẫn với \\(x\\ge y\\) nên là đáp án sai."], "solution": "", "concl": "Chọn D.", "note": "Cộng (trừ) cùng một số vào hai vế: bất đẳng thức giữ nguyên chiều.", "opts": ["\\(x=y\\).", "\\(x\\ge y\\).", "\\(x&gt;y\\).", "\\(x&lt;y\\)."], "ans": 3}, {"q": "Cho \\(a&gt;1&gt;b\\), chọn khẳng định <b>không<\/b> đúng.", "q2": "", "table": null, "extra_html": "", "hint": "Từ \\(a&gt;1&gt;b\\) suy ra \\(a&gt;b\\). Kiểm tra dấu của từng hiệu.", "mistake": "Nhầm dấu giữa \\(a-b\\) và \\(b-a\\).", "steps": ["\\(a&gt;1\\Rightarrow a-1&gt;0\\) (A đúng); \\(1&gt;b\\Rightarrow 1-b&gt;0\\) (C đúng).", "\\(a&gt;b\\Rightarrow a-b&gt;0\\) và \\(b-a&lt;0\\): D đúng, B sai."], "solution": "", "concl": "Chọn B.", "note": "\\(a&gt;b\\Leftrightarrow a-b&gt;0\\).", "opts": ["\\(a-1&gt;0\\).", "\\(a-b&lt;0\\).", "\\(1-b&gt;0\\).", "\\(b-a&lt;0\\)."], "ans": 1}, {"q": "Cho \\(a&gt;b\\) và \\(c&gt;0\\), chọn kết luận đúng", "q2": "", "table": null, "extra_html": "", "hint": "Nhân hai vế của \\(a&gt;b\\) với số dương \\(c\\).", "mistake": "Đổi chiều bất đẳng thức dù \\(c\\) dương.", "steps": ["Vì \\(c&gt;0\\) nên nhân hai vế của \\(a&gt;b\\) với \\(c\\) giữ nguyên chiều: \\(ac&gt;bc\\)."], "solution": "", "concl": "Chọn A.", "note": "Nhân hai vế với số dương: giữ chiều; nhân với số âm: đổi chiều.", "opts": ["\\(ac&gt;bc\\).", "\\(bc\\ge ac\\).", "\\(ac\\le bc\\).", "\\(bc&gt;ac\\)."], "ans": 0}, {"q": "Hãy chọn câu đúng. Nếu \\(a&gt;b\\) thì", "q2": "", "table": null, "extra_html": "", "hint": "Nhân hai vế với một số dương thì chiều bất đẳng thức không đổi. Đọc kĩ vế trái, vế phải của từng phương án.", "mistake": "Thấy \\(3b\\) đứng trước nên nghĩ B ngược chiều; thực ra \\(3b&lt;3a\\) chính là \\(3a&gt;3b\\).", "steps": ["\\(a&gt;b\\Rightarrow 3a&gt;3b\\)\\({}\\Leftrightarrow 3b&lt;3a\\).", "A, C, D đều ngược chiều."], "solution": "", "concl": "Chọn B.", "note": "Nhân hai vế với số dương: giữ chiều; nhân với số âm: đổi chiều.", "opts": ["\\(2a\\le 2b\\).", "\\(3b&lt;3a\\).", "\\(4b&gt;4a\\).", "\\(3(a-1)\\le 3(b-1)\\)."], "ans": 1}, {"q": "Cho \\(a+1\\le b+2\\). So sánh \\(2\\) số \\(2a+2\\) và \\(2b+4\\). Khẳng định nào dưới đây là đúng", "q2": "", "table": null, "extra_html": "", "hint": "Để ý \\(2a+2=2(a+1)\\) và \\(2b+4=2(b+2)\\).", "mistake": "Chọn B (dấu “\\(&lt;\\)” nghiêm ngặt) trong khi giả thiết chỉ là “\\(\\le\\)”.", "steps": ["Nhân hai vế của \\(a+1\\le b+2\\) với \\(2&gt;0\\): \\(2a+2\\le 2b+4\\)."], "solution": "", "concl": "Chọn D.", "note": "Nhân hai vế với số dương: giữ chiều; nhân với số âm: đổi chiều.", "opts": ["\\(2a+2&gt;2b+4\\).", "\\(2a+2&lt;2b+4\\).", "\\(2a+2\\ge 2b+4\\).", "\\(2a+2\\le 2b+4\\)."], "ans": 3}, {"q": "Cho \\(-3x-1&lt;-3y-1\\). So sánh \\(x\\) và \\(y\\). Đáp án nào sau đây là đúng", "q2": "", "table": null, "extra_html": "", "hint": "Cộng \\(1\\) vào hai vế, rồi chia hai vế cho \\(-3\\) (chú ý dấu).", "mistake": "Chia cho \\(-3\\) mà quên đổi chiều, ra \\(x&lt;y\\).", "steps": ["\\(-3x-1&lt;-3y-1\\)\\({}\\Leftrightarrow -3x&lt;-3y\\).", "Chia hai vế cho \\(-3&lt;0\\), đổi chiều: \\(x&gt;y\\)."], "solution": "", "concl": "Chọn B.", "note": "Nhân hai vế với số dương: giữ chiều; nhân với số âm: đổi chiều.", "opts": ["\\(x&lt;y\\).", "\\(x&gt;y\\).", "\\(x=y\\).", "\\(x\\le y\\)."], "ans": 1}, {"q": "So sánh \\(m\\) và \\(n\\) biết \\(m+\\dfrac12=n\\).", "q2": "", "table": null, "extra_html": "", "hint": "Xét hiệu \\(n-m\\).", "mistake": "Nghĩ \\(m\\) đứng trước, cộng thêm thì lớn hơn.", "steps": ["\\(n-m=\\dfrac12&gt;0\\Rightarrow m&lt;n\\)."], "solution": "", "concl": "Chọn A.", "note": "So sánh hai số bằng cách xét dấu của hiệu.", "opts": ["\\(m&lt;n\\).", "\\(n\\le m\\).", "\\(m&gt;n\\).", "\\(m\\ge n\\)."], "ans": 0}, {"q": "Cho \\(a-3&lt;b\\). So sánh \\(a+10\\) và \\(b+13\\).", "q2": "", "table": null, "extra_html": "", "hint": "Cộng cùng một số vào hai vế của \\(a-3&lt;b\\) sao cho vế trái thành \\(a+10\\).", "mistake": "Cộng hai số khác nhau vào hai vế.", "steps": ["Cộng \\(13\\) vào hai vế: \\(a-3+13&lt;b+13\\)\\({}\\Leftrightarrow a+10&lt;b+13\\)."], "solution": "", "concl": "Chọn A.", "note": "Cộng (trừ) cùng một số vào hai vế: bất đẳng thức giữ nguyên chiều.", "opts": ["\\(a+10&lt;b+13\\).", "\\(a+10&gt;b+13\\).", "\\(a+10=b+13\\).", "\\(a+10\\ge b+13\\)."], "ans": 0}, {"q": "Hãy chọn câu <b>sai<\/b>. Nếu \\(a&lt;b\\) thì", "q2": "", "table": null, "extra_html": "", "hint": "Phương án nào có nhân với số âm thì phải đổi chiều.", "mistake": "Quên đổi chiều khi nhân với \\(-3\\) nên tưởng D đúng.", "steps": ["A: \\(4a&lt;4b\\Rightarrow 4a+1&lt;4b+1&lt;4b+5\\), đúng. C: \\(4a-2&lt;4b-2\\), đúng.", "B: \\(-2a&gt;-2b\\Rightarrow 7-2a&gt;7-2b&gt;4-2b\\), đúng.", "D: \\(-3a&gt;-3b\\Rightarrow 6-3a&gt;6-3b\\), nên \\(6-3a&lt;6-3b\\) là sai."], "solution": "", "concl": "Chọn D.", "note": "Nhân hai vế với số dương: giữ chiều; nhân với số âm: đổi chiều.", "opts": ["\\(4a+1&lt;4b+5\\).", "\\(7-2a&gt;4-2b\\).", "\\(4a-2&lt;4b-2\\).", "\\(6-3a&lt;6-3b\\)."], "ans": 3}, {"q": "Cho \\(a&gt;b&gt;0\\). So sánh \\(a^2\\) và \\(ab\\); \\(a^3\\) và \\(b^3\\).", "q2": "", "table": null, "extra_html": "", "hint": "Nhân hai vế của \\(a&gt;b\\) với số dương \\(a\\). Với lập phương, dùng \\(a^2&gt;ab&gt;b^2\\) hoặc nhân liên tiếp.", "mistake": "Nhầm rằng \\(a^2=a\\cdot a\\) và \\(ab\\) không so sánh được.", "steps": ["\\(a&gt;b\\) và \\(a&gt;0\\Rightarrow a^2&gt;ab\\).", "Tương tự \\(ab&gt;b^2\\) nên \\(a^2&gt;b^2\\); nhân với \\(a&gt;b&gt;0\\): \\(a^3&gt;ab^2&gt;b^3\\)."], "solution": "", "concl": "Chọn B.", "note": "Với hai số dương: \\(a&gt;b\\Leftrightarrow a^2&gt;b^2\\Leftrightarrow a^3&gt;b^3\\).", "opts": ["\\(a^2&lt;ab\\) và \\(a^3&gt;b^3\\).", "\\(a^2&gt;ab\\) và \\(a^3&gt;b^3\\).", "\\(a^2&lt;ab\\) và \\(a^3&lt;b^3\\).", "\\(a^2&gt;ab\\) và \\(a^3&lt;b^3\\)."], "ans": 1}, {"q": "Với mọi \\(a,\\ b,\\ c\\). Khẳng định nào sau đây là đúng", "q2": "", "table": null, "extra_html": "", "hint": "Chuyển vế, thử viết hiệu thành một bình phương của tổng/hiệu ba số.", "mistake": "Chọn C (dấu \\(&gt;\\)): khi \\(a-b+c=0\\) (vd \\(a=b=1,\\ c=0\\)) thì xảy ra dấu bằng.", "steps": ["\\(a^2+b^2+c^2-2ab-2bc+2ca=(a-b+c)^2\\ge0\\).", "Vậy \\(a^2+b^2+c^2\\ge 2ab+2bc-2ca\\), dấu bằng khi \\(b=a+c\\)."], "solution": "", "concl": "Chọn B.", "note": "\\((x+y+z)^2=x^2+y^2+z^2+2xy+2yz+2zx\\); áp dụng với \\(x=a,\\ y=-b,\\ z=c\\).", "opts": ["\\(a^2+b^2+c^2\\le 2ab+2bc-2ca\\).", "\\(a^2+b^2+c^2\\ge 2ab+2bc-2ca\\).", "\\(a^2+b^2+c^2&gt;2ab+2bc-2ca\\).", "\\(a^2+b^2+c^2&lt;2ab+2bc-2ca\\)."], "ans": 1}, {"q": "Với mọi \\(a,\\ b\\) khẳng định nào sau đây đúng?", "q2": "", "table": null, "extra_html": "", "hint": "Xét hiệu \\(a^2+b^2-2ab\\).", "mistake": "Chọn D, quên trường hợp \\(a=b\\) cho dấu bằng.", "steps": ["\\(a^2+b^2-2ab=(a-b)^2\\)\\({}\\ge0\\Rightarrow \\dfrac{a^2+b^2}2\\)\\({}\\ge ab\\), dấu bằng khi \\(a=b\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(a^2+b^2\\ge 2ab\\) với mọi \\(a,b\\).", "opts": ["\\(\\dfrac{a^2+b^2}2&lt;ab\\).", "\\(\\dfrac{a^2+b^2}2\\le ab\\).", "\\(\\dfrac{a^2+b^2}2\\ge ab\\).", "\\(\\dfrac{a^2+b^2}2&gt;ab\\)."], "ans": 2}, {"q": "Với \\(x,\\ y\\) bất kỳ. Chọn khẳng định đúng.", "q2": "", "table": null, "extra_html": "", "hint": "Xét hiệu \\((x+y)^2-4xy\\).", "mistake": "Chọn B, bỏ sót trường hợp \\(x=y\\).", "steps": ["\\((x+y)^2-4xy=x^2-2xy+y^2=(x-y)^2\\ge0\\)."], "solution": "", "concl": "Chọn D.", "note": "\\((x+y)^2\\ge 4xy\\), dấu bằng khi \\(x=y\\).", "opts": ["\\((x+y)^2\\le 4xy\\).", "\\((x+y)^2&gt;4xy\\).", "\\((x+y)^2&lt;4xy\\).", "\\((x+y)^2\\ge 4xy\\)."], "ans": 3}, {"q": "Cho \\(x+y&gt;1\\). Chọn khẳng định đúng", "q2": "", "table": null, "extra_html": "", "hint": "Dùng \\(2(x^2+y^2)\\ge (x+y)^2\\).", "mistake": "Chọn sai chiều vì không liên hệ được \\(x^2+y^2\\) với \\(x+y\\).", "steps": ["\\(2(x^2+y^2)-(x+y)^2\\)\\({}=(x-y)^2\\ge0\\Rightarrow x^2+y^2\\)\\({}\\ge\\dfrac{(x+y)^2}2\\).", "Vì \\(x+y&gt;1\\) nên \\((x+y)^2&gt;1\\), suy ra \\(x^2+y^2&gt;\\dfrac12\\)."], "solution": "", "concl": "Chọn A.", "note": "\\(x^2+y^2\\ge\\dfrac{(x+y)^2}2\\).", "opts": ["\\(x^2+y^2&gt;\\dfrac12\\).", "\\(x^2+y^2&lt;\\dfrac12\\).", "\\(x^2+y^2=\\dfrac12\\).", "\\(x^2+y^2\\le\\dfrac12\\)."], "ans": 0}, {"q": "Với mọi \\(x&gt;0;\\ y&gt;0\\) khẳng định nào đúng trong các khẳng định sau<br>\\((1)\\ (x+y)\\left(\\dfrac1x+\\dfrac1y\\right)\\ge4\\qquad (2):\\ x^2+y^3\\le0\\qquad (3):\\ (x+y)\\left(\\dfrac1x+\\dfrac1y\\right)&lt;4\\)", "q2": "", "table": null, "extra_html": "", "hint": "Khai triển \\((x+y)\\left(\\dfrac1x+\\dfrac1y\\right)\\). Với \\(x,y&gt;0\\), dấu của \\(x^2+y^3\\) là gì?", "mistake": "Chọn D mà không để ý \\(x^2+y^3&gt;0\\) khi \\(x,y&gt;0\\).", "steps": ["\\((x+y)\\left(\\dfrac1x+\\dfrac1y\\right)\\)\\({}=2+\\dfrac xy+\\dfrac yx\\)\\({}\\ge 2+2=4\\) nên \\((1)\\) đúng, \\((3)\\) sai.", "\\(x,y&gt;0\\Rightarrow x^2+y^3&gt;0\\) nên \\((2)\\) sai."], "solution": "", "concl": "Chọn A.", "note": "Với \\(x,y&gt;0\\): \\(\\dfrac xy+\\dfrac yx\\ge2\\).", "opts": ["\\((1)\\).", "\\((2)\\).", "\\((3)\\).", "\\((1);\\ (2)\\)."], "ans": 0}, {"q": "Khẳng định nào sau đây đúng với mọi \\(a,\\ b\\) là các số thực dương?", "q2": "", "table": null, "extra_html": "", "hint": "Dùng \\((a+b)^2\\ge 4ab\\) và \\(ab&gt;0\\).", "mistake": "Chọn D, quên trường hợp \\(a=b\\).", "steps": ["\\((a+b)^2\\ge 4ab\\); chia hai vế cho \\(ab&gt;0\\): \\(\\dfrac{(a+b)^2}{ab}\\ge4\\)."], "solution": "", "concl": "Chọn B.", "note": "Chia hai vế cho số dương không đổi chiều.", "opts": ["\\(\\dfrac{(a+b)^2}{ab}&lt;4\\).", "\\(\\dfrac{(a+b)^2}{ab}\\ge4\\).", "\\(\\dfrac{(a+b)^2}{ab}\\le4\\).", "\\(\\dfrac{(a+b)^2}{ab}&gt;4\\)."], "ans": 1}, {"q": "Khẳng định nào sau đây đúng với mọi \\(a,\\ b,\\ c\\)?", "q2": "", "table": null, "extra_html": "", "hint": "Xét hiệu \\(3(a^2+b^2+c^2)-(a+b+c)^2\\) và viết thành tổng các bình phương.", "mistake": "Chọn B vì thấy vế phải là bình phương của một tổng.", "steps": ["\\(3(a^2+b^2+c^2)-(a+b+c)^2\\)\\({}=2(a^2+b^2+c^2)-2ab-2bc-2ca\\).", "\\(=(a-b)^2+(b-c)^2+(c-a)^2\\ge0\\)."], "solution": "", "concl": "Chọn A.", "note": "Đề gốc in hai phương án A và C giống hệt nhau; đề này lấy A làm đáp án. Ghi nhớ: \\(3(a^2+b^2+c^2)\\ge(a+b+c)^2\\).", "opts": ["\\(3(a^2+b^2+c^2)\\ge(a+b+c)^2\\).", "\\(3(a^2+b^2+c^2)\\le(a+b+c)^2\\).", "\\(3(a^2+b^2+c^2)\\ge(a+b+c)^2\\).", "\\(3(a^2+b^2+c^2)&lt;(a+b+c)^2\\)."], "ans": 0}, {"q": "Cho \\(x+y\\ge2\\). Chọn khẳng định đúng", "q2": "", "table": null, "extra_html": "", "hint": "Dùng \\(x^2+y^2\\ge\\dfrac{(x+y)^2}2\\).", "mistake": "Chọn D, quên trường hợp \\(x=y=1\\) cho dấu bằng.", "steps": ["\\(x^2+y^2\\ge\\dfrac{(x+y)^2}2\\)\\({}\\ge\\dfrac{2^2}2\\)\\({}=2\\)."], "solution": "", "concl": "Chọn A.", "note": "Đề gốc in hai phương án A và C giống hệt nhau; đề này lấy A làm đáp án.", "opts": ["\\(x^2+y^2\\ge2\\).", "\\(x^2+y^2\\le2\\).", "\\(x^2+y^2\\ge2\\).", "\\(x^2+y^2&gt;2\\)."], "ans": 0}, {"q": "Cho các bất phương trình sau, đâu là bất phương trình bậc nhất một ẩn.", "q2": "", "table": null, "extra_html": "", "hint": "Bất phương trình bậc nhất một ẩn có dạng \\(ax+b&lt;0\\) (hoặc \\(&gt;,\\ \\le,\\ \\ge\\)) với \\(a\\ne0\\).", "mistake": "Chọn B, quên điều kiện hệ số \\(a\\ne0\\); hoặc chọn D dù đó là phương trình.", "steps": ["B có \\(a=0\\); C có \\(x^2\\); D là phương trình. Chỉ A thoả mãn."], "solution": "", "concl": "Chọn A.", "note": "Điều kiện bắt buộc: hệ số của \\(x\\) khác \\(0\\).", "opts": ["\\(5x+7&lt;0\\).", "\\(0x+6&gt;0\\).", "\\(x^2-2x&gt;0\\).", "\\(x-10=3\\)."], "ans": 0}, {"q": "Giá trị \\(x=2\\) là nghiệm của bất phương trình nào sau đây?", "q2": "", "table": null, "extra_html": "", "hint": "Thay \\(x=2\\) vào từng bất phương trình và kiểm tra.", "mistake": "Tính sai một vế khi thay số.", "steps": ["A: \\(5&lt;4\\) sai. B: \\(7&gt;9\\) sai. C: \\(-8\\ge7\\) sai.", "D: \\(3&gt;0\\) đúng."], "solution": "", "concl": "Chọn D.", "note": "\\(x_0\\) là nghiệm khi thay vào ta được khẳng định đúng.", "opts": ["\\(7-x&lt;2x\\).", "\\(2x+3&gt;9\\).", "\\(-4x\\ge x+5\\).", "\\(5-x&gt;6x-12\\)."], "ans": 3}, {"q": "Nghiệm của bất phương trình \\(7(3x+5)&gt;0\\) là", "q2": "", "table": null, "extra_html": "", "hint": "Chia hai vế cho \\(7\\), rồi giải \\(3x+5&gt;0\\).", "mistake": "Nhầm thành \\(x&gt;\\dfrac35\\) (đảo phân số) hoặc thêm dấu bằng.", "steps": ["\\(7(3x+5)&gt;0\\Leftrightarrow 3x+5&gt;0\\)\\({}\\Leftrightarrow x&gt;-\\dfrac53\\)."], "solution": "", "concl": "Chọn D.", "note": "\\(ax+b&gt;0\\) với \\(a&gt;0\\Leftrightarrow x&gt;-\\dfrac ba\\).", "opts": ["\\(x&gt;\\dfrac35\\).", "\\(x\\le-\\dfrac53\\).", "\\(x\\ge-\\dfrac53\\).", "\\(x&gt;-\\dfrac53\\)."], "ans": 3}, {"q": "Với giá trị nào của \\(m\\) thì bất phương trình \\(m(2x+1)&lt;8\\) là bất phương trình bậc nhất một ẩn?", "q2": "", "table": null, "extra_html": "", "hint": "Khai triển, xem hệ số của \\(x\\) là gì.", "mistake": "Nhầm điều kiện với vế phải \\(8\\).", "steps": ["\\(m(2x+1)&lt;8\\Leftrightarrow 2mx+m-8&lt;0\\).", "Bậc nhất khi hệ số \\(2m\\ne0\\Leftrightarrow m\\ne0\\)."], "solution": "", "concl": "Chọn C.", "note": "Bất phương trình chứa tham số là bậc nhất khi hệ số của ẩn khác \\(0\\).", "opts": ["\\(m\\ne1\\).", "\\(m\\ne-\\dfrac13\\).", "\\(m\\ne0\\).", "\\(m\\ne8\\)."], "ans": 2}, {"q": "Nghiệm của bất phương trình \\(3x+7&gt;x+9\\) là", "q2": "", "table": null, "extra_html": "", "hint": "Chuyển các hạng tử chứa \\(x\\) sang một vế, số sang vế kia.", "mistake": "Chuyển vế quên đổi dấu.", "steps": ["\\(3x-x&gt;9-7\\Leftrightarrow 2x&gt;2\\)\\({}\\Leftrightarrow x&gt;1\\)."], "solution": "", "concl": "Chọn A.", "note": "Chuyển vế phải đổi dấu hạng tử.", "opts": ["\\(x&gt;1\\).", "\\(x&gt;-1\\).", "\\(x=1\\).", "\\(x&lt;1\\)."], "ans": 0}, {"q": "Số nguyên lớn nhất thỏa mãn bất phương trình \\((x-2)^2-x^2-8x+3\\ge0\\).", "q2": "", "table": null, "extra_html": "", "hint": "Khai triển \\((x-2)^2\\), các hạng tử \\(x^2\\) sẽ triệt tiêu.", "mistake": "Chia cho \\(-12\\) quên đổi chiều, ra \\(x\\ge\\dfrac7{12}\\).", "steps": ["\\(x^2-4x+4-x^2-8x+3\\)\\({}\\ge0\\Leftrightarrow -12x+7\\)\\({}\\ge0\\Leftrightarrow x\\)\\({}\\le\\dfrac7{12}\\).", "Số nguyên lớn nhất thoả mãn là \\(0\\)."], "solution": "", "concl": "Chọn B.", "note": "\\(\\dfrac7{12}\\approx0{,}58\\); số nguyên lớn nhất không vượt quá nó là \\(0\\).", "opts": ["\\(x=-2\\).", "\\(x=0\\).", "\\(x=-1\\).", "\\(x\\le-\\dfrac7{12}\\)."], "ans": 1}, {"q": "Số nguyên nhỏ nhất thỏa mãn bất phương trình \\(x(5x+1)+4(x+3)\\ge5x^2\\) là", "q2": "", "table": null, "extra_html": "", "hint": "Khai triển rồi rút gọn; \\(5x^2\\) triệt tiêu.", "mistake": "Chọn \\(-3\\) vì làm tròn \\(-2{,}4\\) xuống.", "steps": ["\\(5x^2+x+4x+12\\ge5x^2\\)\\({}\\Leftrightarrow 5x+12\\)\\({}\\ge0\\Leftrightarrow x\\)\\({}\\ge-\\dfrac{12}5\\)\\({}=-2{,}4\\).", "Số nguyên nhỏ nhất thoả mãn là \\(-2\\)."], "solution": "", "concl": "Chọn D.", "note": "Với \\(x\\ge-2{,}4\\), số nguyên nhỏ nhất là \\(-2\\) (vì \\(-3&lt;-2{,}4\\)).", "opts": ["\\(x=-3\\).", "\\(x=0\\).", "\\(x=-1\\).", "\\(x=-2\\)."], "ans": 3}, {"q": "Bất phương trình \\(\\dfrac{3x+5}2-1\\le\\dfrac{x+2}3+x\\) có nghiệm là", "q2": "", "table": null, "extra_html": "", "hint": "Quy đồng mẫu chung \\(6\\) rồi khử mẫu.", "mistake": "Quên nhân \\(-1\\) và \\(x\\) với mẫu chung khi khử mẫu.", "steps": ["Nhân hai vế với \\(6\\): \\(3(3x+5)-6\\le2(x+2)+6x\\).", "\\(9x+9\\le 8x+4\\Leftrightarrow x\\le-5\\)."], "solution": "", "concl": "Chọn D.", "note": "Khử mẫu: nhân mọi hạng tử của cả hai vế với mẫu chung.", "opts": ["Vô nghiệm.", "\\(x\\ge4{,}11\\).", "Vô số nghiệm.", "\\(x\\le-5\\)."], "ans": 3}, {"q": "Bất phương trình \\(2(x-1)-x&gt;3(x-1)-2x-5\\) có nghiệm là", "q2": "", "table": null, "extra_html": "", "hint": "Rút gọn từng vế; xem hạng tử chứa \\(x\\) còn lại gì.", "mistake": "Thấy \\(x\\) triệt tiêu rồi kết luận vô nghiệm mà không xét bất đẳng thức số còn lại.", "steps": ["Vế trái: \\(x-2\\). Vế phải: \\(x-8\\).", "\\(x-2&gt;x-8\\Leftrightarrow 0x&gt;-6\\): luôn đúng, nên bất phương trình có vô số nghiệm (mọi \\(x\\))."], "solution": "", "concl": "Chọn A.", "note": "Dạng \\(0x&gt;c\\): đúng mọi \\(x\\) nếu \\(c&lt;0\\), vô nghiệm nếu \\(c\\ge0\\).", "opts": ["Vô số nghiệm.", "\\(x&lt;3{,}24\\).", "\\(x&gt;2{,}12\\).", "Vô nghiệm."], "ans": 0}, {"q": "Tập nghiệm của bất phương trình \\(\\dfrac{x-3}{x+4}&lt;0\\) là", "q2": "", "table": null, "extra_html": "", "hint": "Một phân thức âm khi tử và mẫu trái dấu.", "mistake": "Chỉ giải \\(x-3&lt;0\\) mà bỏ qua mẫu.", "steps": ["Trường hợp \\(x-3&lt;0\\) và \\(x+4&gt;0\\): \\(-4&lt;x&lt;3\\).", "Trường hợp \\(x-3&gt;0\\) và \\(x+4&lt;0\\): vô nghiệm.", "Vậy \\(-4&lt;x&lt;3\\)."], "solution": "", "concl": "Chọn B.", "note": "\\(\\dfrac AB&lt;0\\Leftrightarrow A,\\ B\\) trái dấu.", "opts": ["\\(x&gt;4\\).", "\\(-4&lt;x&lt;3\\).", "\\(x&lt;3\\).", "\\(x\\ne-4\\)."], "ans": 1}, {"q": "Tìm giá trị của \\(x\\) để biểu thức \\(A=\\dfrac{5-2x}{x^2+4}\\) nhận giá trị dương.", "q2": "", "table": null, "extra_html": "", "hint": "Mẫu \\(x^2+4\\) luôn dương, nên dấu của \\(A\\) chính là dấu của tử.", "mistake": "Giải \\(5-2x&gt;0\\) nhưng chia cho \\(-2\\) quên đổi chiều.", "steps": ["\\(x^2+4&gt;0\\) với mọi \\(x\\), nên \\(A&gt;0\\Leftrightarrow 5-2x&gt;0\\)\\({}\\Leftrightarrow x&lt;\\dfrac52\\)."], "solution": "", "concl": "Chọn A.", "note": "Đề gốc in thiếu điều kiện của \\(A\\); đã bổ sung “nhận giá trị dương”, khớp với phương án A.", "opts": ["\\(x&lt;\\dfrac52\\).", "\\(x&gt;\\dfrac52\\).", "\\(x=\\dfrac52\\).", "\\(x&gt;2\\)."], "ans": 0}, {"q": "Nghiệm của bất phương trình \\(\\dfrac{x+4}{x+1}+\\dfrac{x}{x-1}&lt;\\dfrac{2x^2}{x^2-1}\\) là:", "q2": "", "table": null, "extra_html": "", "hint": "Chuyển hết sang vế trái, quy đồng với mẫu chung \\(x^2-1\\). Nhớ điều kiện \\(x\\ne\\pm1\\).", "mistake": "Nhân cả hai vế với \\(x^2-1\\) như phương trình, không xét dấu mẫu.", "steps": ["Điều kiện \\(x\\ne\\pm1\\). Chuyển vế: \\(\\dfrac{(x+4)(x-1)+x(x+1)-2x^2}{x^2-1}&lt;0\\).", "Tử số: \\(x^2+3x-4+x^2+x-2x^2=4x-4=4(x-1)\\).", "Bất phương trình thành \\(\\dfrac{4(x-1)}{(x-1)(x+1)}&lt;0\\)\\({}\\Leftrightarrow\\dfrac4{x+1}&lt;0\\) (với \\(x\\ne1\\)) \\(\\Leftrightarrow x&lt;-1\\)."], "solution": "", "concl": "Chọn A.", "note": "Không được nhân hai vế với biểu thức chưa biết dấu; hãy chuyển vế và xét dấu phân thức.", "opts": ["\\(x&lt;-1\\).", "\\(x&lt;1\\).", "\\(x&gt;1\\).", "\\(x&gt;-1\\)."], "ans": 0}, {"q": "Nghiệm của các bất phương trình \\(x^2+2(x-3)-1&gt;x(x+5)+5\\) và \\(\\dfrac23-\\dfrac{3x-6}2&gt;\\dfrac{1+3x}6\\) lần lượt là", "q2": "", "table": null, "extra_html": "", "hint": "Bất phương trình đầu: khai triển, \\(x^2\\) triệt tiêu. Bất phương trình sau: nhân hai vế với \\(6\\).", "mistake": "Chia cho số âm (\\(-3\\) hoặc \\(-12\\)) mà quên đổi chiều.", "steps": ["\\(x^2+2x-7&gt;x^2+5x+5\\)\\({}\\Leftrightarrow -3x&gt;12\\)\\({}\\Leftrightarrow x&lt;-4\\).", "Nhân với \\(6\\): \\(4-3(3x-6)&gt;1+3x\\)\\({}\\Leftrightarrow 22-9x&gt;1+3x\\)\\({}\\Leftrightarrow 12x&lt;21\\)\\({}\\Leftrightarrow x&lt;\\dfrac74\\)."], "solution": "", "concl": "Chọn B.", "note": "Khi khử mẫu có dấu trừ trước phân thức, nhớ đặt tử vào ngoặc: \\(-3(3x-6)\\).", "opts": ["\\(x&gt;-4;\\ x&gt;\\dfrac74\\).", "\\(x&lt;-4;\\ x&lt;\\dfrac74\\).", "\\(x&gt;-4;\\ x&lt;\\dfrac74\\).", "\\(x&lt;-4;\\ x&gt;\\dfrac74\\)."], "ans": 1}], "p2": [], "p3": [], "p4": []};
+const L = 'ABCDEFGH', K = 'abcdefgh';
+const S = []; // state per question
+const main = document.getElementById('main');
+document.getElementById('ttl').textContent = D.title;
+document.getElementById('sub').textContent = D.sub||''; if(!D.sub) document.getElementById('sub').remove();
+
+function el(tag, cls, html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function stem(q, n){
+  let h = '<span class="qn sans">Câu '+n+':</span> '+q.q;
+  if(q.img) h += '<img class="fig" src="'+q.img+'" alt="Hình vẽ">';
+  if(q.table){ h += '<table class="tb"><tr>'+q.table.header.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+q.table.rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'; }
+  if(q.extra_html) h += q.extra_html;
+  if(q.q2) h += '<div>'+q.q2+'</div>';
+  return el('div','stem',h);
+}
+function solHtml(q, plain){
+  const st = q.steps&&q.steps.length ? (plain ? q.steps.map(s=>'<div class="es">'+s+'</div>').join('') : '<ol>'+q.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>') : '';
+  return st+(q.solution?'<div>'+q.solution+'</div>':'')+(q.sol_img?'<img class="fig" src="'+q.sol_img+'" alt="Hình minh hoạ lời giải">':'')+(q.concl?'<div><b>'+q.concl+'</b></div>':'');
+}
+function boxes(q){
+  const w = el('div');
+  const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+q.hint);
+  const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+  const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải chi tiết</div>'+solHtml(q));
+  const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+  if(!q.mistake) mis.dataset.empty=1; if(!q.note) note.dataset.empty=1;
+  w.append(hint,mis,sol,note);
+  return {w,hint,mis,sol,note};
+}
+function section(title, list, type, start){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans',title));
+  list.forEach((q,i)=>{
+    const card = el('div','q'); const n=i+(start||1);
+    card.appendChild(stem(q,n));
+    const st = {type,q,card,tries:0,locked:false,result:null};
+    if(type==='mc'){
+      const box = el('div','opts'); st.opts=[];
+      q.opts.forEach((o,j)=>{
+        const lab = el('label','opt','<input type="radio" name="mc'+i+'"><span class="lb sans">'+L[j]+'.</span><span>'+o+'</span>');
+        lab.onclick=()=>{ if(st.locked) return; st.sel=j; st.opts.forEach((x,k)=>x.classList.toggle('sel',k===j)); };
+        st.opts.push(lab); box.appendChild(lab);
+      });
+      card.appendChild(box);
+    } else if(type==='tf'){
+      const t = el('table','tf'); st.sel=q.items.map(()=>null); st.btns=[];
+      q.items.forEach((it,j)=>{
+        const tr = el('tr'); tr.appendChild(el('td','k sans',K[j]+')')); tr.appendChild(el('td','st','<div class="sx">'+it+'</div>'));
+        const td = el('td','b sans'); const bs=[];
+        [['Đúng',true],['Sai',false]].forEach(([txt,v])=>{
+          const b = el('button','tfb',txt); b.type='button';
+          b.onclick=()=>{ if(st.locked) return; st.sel[j]=v; bs.forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); };
+          b.val=v; bs.push(b); td.appendChild(b);
+        });
+        st.btns.push(bs); tr.appendChild(td); t.appendChild(tr);
+      });
+      card.appendChild(t);
+    } else {
+      const w = el('div','sa sans','<span>Đáp số:</span>'); const inp = el('input'); inp.placeholder='Nhập kết quả';
+      inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(st); });
+      st.inp=inp; w.appendChild(inp); card.appendChild(w);
+    }
+    const act = el('div','act sans');
+    const bc = el('button','btn','Kiểm tra đáp án'); bc.onclick=()=>check(st);
+    const bv = el('button','btn ghost hidden','Xem lời giải'); bv.onclick=()=>{ const show = st.bx.sol.classList.contains('hidden'); [st.bx.sol,st.bx.note].forEach(x=>x.classList.toggle('hidden',!show || !!x.dataset.empty)); bv.textContent = show?'Ẩn lời giải':'Xem lời giải'; };
+    const msg = el('span','msg');
+    act.append(bc,bv,msg); card.appendChild(act);
+    st.bc=bc; st.bv=bv; st.msg=msg;
+    st.bx = boxes(q); card.appendChild(st.bx.w);
+    S.push(st); main.appendChild(card);
+  });
+}
+function norm(s){ return String(s).trim().replace(/\s+/g,'').replace(',', '.'); }
+function isRight(st){
+  const q=st.q;
+  if(st.type==='mc') return st.sel===q.ans;
+  if(st.type==='tf') return st.sel.every((v,j)=>v===q.ans[j]);
+  const a=norm(st.inp.value); if(a==='') return false;
+  return [q.ans].concat(q.accept||[]).some(t=>{ const b=norm(t); if(a===b) return true;
+    const x=parseFloat(a), y=parseFloat(b); return /^-?\d+(\.\d+)?$/.test(a) && /^-?\d+(\.\d+)?$/.test(b) && Math.abs(x-y)<1e-9; });
+}
+function empty(st){
+  if(st.type==='mc') return st.sel==null;
+  if(st.type==='tf') return st.sel.some(v=>v===null);
+  return norm(st.inp.value)==='';
+}
+function reveal(st){ // mark correct answers
+  const q=st.q;
+  if(st.type==='mc'){ st.opts.forEach((o,k)=>{ o.classList.remove('sel'); if(k===q.ans) o.classList.add('right'); else if(k===st.sel) o.classList.add('wrong'); }); }
+  else if(st.type==='tf'){ st.btns.forEach((bs,j)=>bs.forEach(b=>{ b.classList.remove('sel'); if(b.val===q.ans[j]) b.classList.add('right'); else if(st.sel[j]===b.val) b.classList.add('wrong'); })); }
+  else { st.inp.classList.add(isRight(st)?'right':'wrong'); }
+}
+function lock(st, ok){
+  st.locked=true; st.result=ok; st.bc.disabled=true; st.bc.textContent='Đã chấm';
+  if(st.inp) st.inp.disabled=true;
+  st.card.classList.add(ok?'done-ok':'done-bad'); st.bx.hint.classList.add('hidden');
+  reveal(st);
+  if(ok){ st.msg.className='msg ok'; st.msg.textContent='✔ Chính xác!'; st.bv.classList.remove('hidden'); }
+  else {
+    st.msg.className='msg bad';
+    st.msg.textContent = '✘ Chưa đúng. ' + (st.type==='sa' ? 'Đáp số đúng: '+String(st.q.ans).replace('.',',') : st.type==='mc' ? 'Đáp án đúng: '+L[st.q.ans] : 'Đáp án: '+st.q.ans.map((v,j)=>K[j]+') '+(v?'Đ':'S')).join('  '));
+    [st.bx.mis,st.bx.sol,st.bx.note].forEach(x=>{ if(!x.dataset.empty) x.classList.remove('hidden'); });
+  }
+  update();
+}
+function check(st){
+  if(st.locked) return;
+  if(empty(st)){ st.msg.className='msg hint'; st.msg.textContent = st.type==='tf'?'Hãy chọn Đúng/Sai cho tất cả các ý.':'Hãy chọn/nhập đáp án trước khi kiểm tra.'; return; }
+  const ok=isRight(st);
+  if(ok) return lock(st,true);
+  st.tries++;
+  if(st.tries===1){
+    st.msg.className='msg hint'; st.msg.textContent='Chưa đúng - xem gợi ý rồi thử lại.';
+    st.bx.hint.classList.remove('hidden'); st.bc.textContent='Kiểm tra lại (còn 1 lần)';
+  } else lock(st,false);
+}
+function update(){
+  const ok=S.filter(s=>s.result===true).length, bad=S.filter(s=>s.result===false).length;
+  document.getElementById('cOk').textContent=ok; document.getElementById('cBad').textContent=bad;
+  
+  return {ok,bad};
+}
+section('Phần I. Trắc nghiệm nhiều phương án lựa chọn', D.p1, 'mc', D.start_number);
+section('Phần II. Trắc nghiệm đúng sai', D.p2, 'tf');
+section('Phần III. Trắc nghiệm trả lời ngắn', D.p3, 'sa');
+function essaySection(list){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans','Phần IV. Tự luận <span class="tag">(tự làm rồi đối chiếu hướng dẫn giải - không tính vào số câu đúng/sai)</span>'));
+  list.forEach((q,i)=>{
+    const card = el('div','q essay');
+    const st = stem(q,i+1);
+    (q.parts||[]).forEach((pt,j)=>{ st.appendChild(el('div','ep','<b class="sans">'+K[j]+')</b> '+pt.text+(pt.points?' <span class="pt sans">('+pt.points+' điểm)</span>':''))); });
+    card.appendChild(st);
+    const ta = el('textarea','draft'); ta.placeholder='Nháp bài làm ở đây (không chấm điểm)…'; card.appendChild(ta);
+    const act = el('div','act sans'); card.appendChild(act);
+    const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+(q.hint||''));
+    const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+    const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải</div>'+solHtml(q,true));
+    const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+    if(q.hint){ const bh = el('button','btn ghost','💡 Gợi ý'); bh.onclick=()=>{ const sh=hint.classList.toggle('hidden'); bh.textContent = sh?'💡 Gợi ý':'Ẩn gợi ý'; }; act.appendChild(bh); }
+    const bs2 = el('button','btn','Xem hướng dẫn giải');
+    bs2.onclick=()=>{ const show = sol.classList.contains('hidden'); sol.classList.toggle('hidden',!show); if(q.mistake) mis.classList.toggle('hidden',!show); if(q.note) note.classList.toggle('hidden',!show); bs2.textContent = show?'Ẩn hướng dẫn giải':'Xem hướng dẫn giải'; };
+    act.appendChild(bs2);
+    card.append(hint,mis,sol,note);
+    main.appendChild(card);
+  });
+}
+essaySection(D.p4);
+const sub = el('div','submit sans'); const bs = el('button','btn','Nộp bài'); sub.appendChild(bs); main.appendChild(sub);
+const res = el('div','sans hidden'); res.id='result'; main.appendChild(res);
+bs.onclick=()=>{
+  S.forEach(st=>{ if(!st.locked) lock(st, !empty(st) && isRight(st)); });
+  const r=update(); bs.disabled=true;
+  res.innerHTML='<div style="font-size:18px;font-weight:700;margin-bottom:6px">Kết quả</div>Số câu đúng: <b style="color:var(--ok)">'+r.ok+'</b> / '+S.length+'<br>Số câu sai: <b style="color:var(--bad)">'+r.bad+'</b>'+(D.p4&&D.p4.length?'<div style="margin-top:8px;color:var(--mute);font-size:14px">Phần IV (tự luận): tự đối chiếu với hướng dẫn giải.</div>':'');
+  res.classList.remove('hidden'); res.scrollIntoView({behavior:'smooth',block:'center'});
+};
+update(); layout();
+function fits(box){ return [...box.children].every(o=>o.scrollWidth<=o.clientWidth+1); }
+function layout(){ document.querySelectorAll('.opts').forEach(box=>{ box.classList.remove('c2','c1'); if(fits(box)) return; box.classList.add('c2'); if(fits(box)) return; box.classList.remove('c2'); box.classList.add('c1'); }); }
+window.addEventListener('resize',layout);
+function typeset(){ if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().then(layout); }
+document.getElementById('mj').addEventListener('load',()=>{ MathJax.startup.promise.then(typeset); });
+</script>
+</body>
+</html>
