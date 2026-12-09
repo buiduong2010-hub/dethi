@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><script src="../luu-bai.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHUYÊN ĐỀ 16: MỘT SỐ YẾU TỐ XÁC SUẤT</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' }, startup: { typeset: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async id="mj"></script>
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#dfe3ea;--bg:#f5f6f8;--card:#fff;--acc:#1f5fbf;--ok:#1d8a4e;--okbg:#e8f6ee;--bad:#c0392b;--badbg:#fdecea;--hint:#a86b00;--hintbg:#fff6e0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.55}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:22px 16px 16px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:18px;justify-content:center;font-size:14px}
+.bar b.ok{color:var(--ok)} .bar b.bad{color:var(--bad)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 80px}
+h2{font-size:16px;margin:28px 0 10px;color:var(--acc);text-transform:uppercase;letter-spacing:.4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q.done-ok{border-left:4px solid var(--ok)} .q.done-bad{border-left:4px solid var(--bad)}
+.qn{font-weight:700;color:var(--acc);margin-right:4px}
+.fig{display:block;max-width:300px;width:100%;margin:10px auto}
+table.tb{border-collapse:collapse;margin:10px auto}
+table.tb td,table.tb th{border:1px solid #999;padding:4px 14px;text-align:center}
+table.tb th{background:#f0f2f6;font-weight:normal}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px;margin-top:10px}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.c1{grid-template-columns:minmax(0,1fr)}
+.opt>span:last-child{min-width:0}
+.opts:not(.c1) .opt>span:last-child{white-space:nowrap}
+.opts.c1 .opt>span:last-child{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.stem,.box{overflow-x:auto}
+.opt{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{background:#f3f6fb}
+.opt input{display:none}
+.opt .lb{font-weight:700;min-width:20px}
+.opt.sel{border-color:var(--acc);background:#eaf1fc}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.tf{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+.tf .sx{overflow-x:auto;overflow-y:hidden}
+@media (max-width:520px){.tf td.b{width:104px}.tfb{padding:3px 8px}table.tb td,table.tb th{padding:3px 5px;font-size:15px}}
+.tf td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:baseline}
+.tf td.k{width:30px;font-weight:700}
+.tf td.b{width:118px;white-space:nowrap;text-align:right}
+.tfb{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 11px;margin-left:4px;cursor:pointer;font-size:14px}
+.tfb.sel{border-color:var(--acc);background:#eaf1fc;color:var(--acc);font-weight:700}
+.tfb.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.tfb.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.sa{margin-top:10px;display:flex;gap:8px;align-items:center}
+.sa input{font-size:17px;padding:6px 10px;border:1px solid #bbb;border-radius:6px;width:160px}
+.sa input.right{border-color:var(--ok);background:var(--okbg)} .sa input.wrong{border-color:var(--bad);background:var(--badbg)}
+.act{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:none;background:var(--acc);color:#fff;border-radius:7px;padding:7px 14px;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{background:#aab3c2;cursor:default}
+.msg{font-size:14px;font-weight:600}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)} .msg.hint{color:var(--hint)}
+.box{margin-top:12px;border-radius:8px;padding:10px 14px}
+.box .t{font-weight:700;font-size:14px;margin-bottom:4px}
+.box.hint{background:var(--hintbg);border:1px solid #f0d58c}
+.box.mis{background:var(--badbg);border:1px solid #f2b8b1}
+.box.sol{background:#f4f7fc;border:1px solid #cfdcf1}
+.box.note{background:#eef8f1;border:1px solid #b9e2c8}
+.box ol{margin:4px 0;padding-left:22px}
+.hidden{display:none}
+.submit{text-align:center;margin:30px 0 10px}
+.submit .btn{font-size:16px;padding:11px 28px}
+h2 .tag{font-weight:400;text-transform:none;color:var(--mute);font-size:13px;margin-left:6px}
+.ep{margin:6px 0 0 4px}
+.ep .pt{color:var(--mute);font-size:14px;white-space:nowrap}
+.q.essay{border-left:4px solid #8a9bb8}
+textarea.draft{width:100%;min-height:70px;margin-top:12px;padding:8px 10px;border:1px dashed #aab3c2;border-radius:8px;font:16px/1.5 "Times New Roman",Times,serif;resize:vertical;background:#fcfcfd}
+.box.sol li{margin-bottom:6px}
+.box.sol .es{margin:4px 0 10px}
+#result{max-width:420px;margin:14px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:16px}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><p id="sub" class="sans"></p></header>
+<div class="bar sans">Đúng: <b class="ok" id="cOk">0</b> · Sai: <b class="bad" id="cBad">0</b></div>
+<main id="main"></main>
+<script>
+const D = {"title": "CHUYÊN ĐỀ 16: MỘT SỐ YẾU TỐ XÁC SUẤT", "sub": "Đề luyện tập trắc nghiệm - ôn thi vào lớp 10 - 54 câu", "start_number": 1, "p1": [{"q": "Trong các thí nghiệm sau thí nghiệm nào không phải là phép thử ngẫu nhiên:", "q2": "", "table": null, "extra_html": "", "hint": "Phép thử ngẫu nhiên: không đoán trước được kết quả.", "mistake": "Chọn A vì nghĩ tung đồng xu luôn đoán được.", "steps": ["Ở D, kết quả luôn là \\(5\\) viên, biết trước nên không phải phép thử ngẫu nhiên."], "solution": "", "concl": "Chọn D.", "note": "Phép thử ngẫu nhiên: không đoán trước kết quả, nhưng biết tập các kết quả có thể.", "opts": ["Gieo đồng tiền xem nó mặt ngửa hay mặt sấp.", "Gieo \\(3\\) đồng tiền và xem có mấy đồng tiền lật ngửa", "Chọn bất kì 1 học sinh trong lớp và xem là nam hay nữ.", "Bỏ hai viên bi trắng và ba viên bi vàng trong một chiếc hộp, sau đó lấy từng viên một để đếm xem có tất cả bao nhiêu viên bi."], "ans": 3}, {"q": "Gieo một con xúc xắc. Phần tử nào sau đây không phải phần tử của không gian mẫu?", "q2": "", "table": null, "extra_html": "", "hint": "Xúc xắc có mấy mặt?", "mistake": "Đọc vội.", "steps": ["\\(\\Omega=\\{1;2;3;4;5;6\\}\\), không có mặt \\(7\\) chấm."], "solution": "", "concl": "Chọn A.", "note": "Không gian mẫu \\(\\Omega\\) là tập hợp mọi kết quả có thể của phép thử.", "opts": ["mặt \\(7\\) chấm.", "mặt \\(6\\) chấm.", "mặt \\(5\\) chấm.", "mặt \\(1\\) chấm."], "ans": 0}, {"q": "Gieo một đồng tiền liên tiếp \\(2\\) lần. Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Mỗi lần có \\(2\\) kết quả.", "mistake": "Cộng thay vì nhân.", "steps": ["\\(2\\cdot2=4\\): SS, SN, NS, NN."], "solution": "", "concl": "Chọn C.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(1\\).", "\\(2\\).", "\\(4\\).", "\\(8\\)."], "ans": 2}, {"q": "Gieo một con xúc xắc và một đồng tiền. Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Quy tắc nhân.", "mistake": "Cộng \\(6+2\\).", "steps": ["\\(6\\cdot2=12\\)."], "solution": "", "concl": "Chọn B.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(24\\).", "\\(12\\).", "\\(6\\).", "\\(8\\)."], "ans": 1}, {"q": "Gieo một con xúc xắc \\(2\\) lần. Số phần tử của không gian mẫu là?", "q2": "", "table": null, "extra_html": "", "hint": "Quy tắc nhân.", "mistake": "Lấy \\(6\\cdot2\\).", "steps": ["\\(6\\cdot6=36\\)."], "solution": "", "concl": "Chọn D.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(6\\).", "\\(12\\).", "\\(18\\).", "\\(36\\)."], "ans": 3}, {"q": "Chọn ngẫu nhiên một số nguyên dương có một chữ số. Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Số nguyên dương không gồm \\(0\\).", "mistake": "Tính cả số \\(0\\).", "steps": ["\\(\\Omega=\\{1;2;\\ldots;9\\}\\): \\(9\\) phần tử."], "solution": "", "concl": "Chọn A.", "note": "Không gian mẫu \\(\\Omega\\) là tập hợp mọi kết quả có thể của phép thử.", "opts": ["\\(9\\).", "\\(10\\).", "\\(11\\).", "\\(12\\)."], "ans": 0}, {"q": "Chọn ngẫu nhiên một số tự nhiên có hai chữ số khác nhau. Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Có \\(90\\) số có hai chữ số; bỏ các số có hai chữ số giống nhau.", "mistake": "Chọn \\(90\\).", "steps": ["Bỏ \\(11,22,\\ldots,99\\): \\(90-9=81\\)."], "solution": "", "concl": "Chọn D.", "note": "Không gian mẫu \\(\\Omega\\) là tập hợp mọi kết quả có thể của phép thử.", "opts": ["\\(90\\).", "\\(89\\).", "\\(80\\).", "\\(81\\)."], "ans": 3}, {"q": "Chọn ngẫu nhiên một số tự nhiên chẵn có hai chữ số. Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Từ \\(10\\) đến \\(98\\), bước \\(2\\).", "mistake": "Đếm sai biên.", "steps": ["\\(\\dfrac{98-10}2+1=45\\)."], "solution": "", "concl": "Chọn B.", "note": "Không gian mẫu \\(\\Omega\\) là tập hợp mọi kết quả có thể của phép thử.", "opts": ["\\(49\\).", "\\(45\\).", "\\(46\\).", "\\(50\\)."], "ans": 1}, {"q": "Chọn ngẫu nhiên một số tự nhiên lẻ có hai chữ số. Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Từ \\(11\\) đến \\(99\\), bước \\(2\\).", "mistake": "Đếm sai biên.", "steps": ["\\(\\dfrac{99-11}2+1=45\\)."], "solution": "", "concl": "Chọn A.", "note": "Không gian mẫu \\(\\Omega\\) là tập hợp mọi kết quả có thể của phép thử.", "opts": ["\\(45\\).", "\\(46\\).", "\\(47\\).", "\\(48\\)."], "ans": 0}, {"q": "Chọn ngẫu nhiên một số nguyên tố lẻ nhỏ hơn \\(20\\). Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Liệt kê các số nguyên tố, bỏ số \\(2\\).", "mistake": "Tính cả \\(2\\) hoặc \\(1\\).", "steps": ["\\(3;5;7;11;13;17;19\\): \\(7\\) số."], "solution": "", "concl": "Chọn C.", "note": "Không gian mẫu \\(\\Omega\\) là tập hợp mọi kết quả có thể của phép thử.", "opts": ["\\(5\\).", "\\(6\\).", "\\(7\\).", "\\(8\\)."], "ans": 2}, {"q": "Chọn ngẫu nhiên một số tự nhiên chia hết cho \\(3\\) và nhỏ hơn \\(20\\). Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Số \\(0\\) có chia hết cho \\(3\\) không?", "mistake": "Quên số \\(0\\).", "steps": ["\\(0;3;6;9;12;15;18\\): \\(7\\) số."], "solution": "", "concl": "Chọn C.", "note": "Số \\(0\\) là số tự nhiên và chia hết cho mọi số khác \\(0\\).", "opts": ["\\(5\\).", "\\(6\\).", "\\(7\\).", "\\(8\\)."], "ans": 2}, {"q": "Cho tập hợp \\(A\\) là tập các số tự nhiên có hai chữ số khác nhau được lập ra từ các chữ số \\(1;2;3\\). Chọn ngẫu nhiên một phần tử của tập hợp \\(A\\). Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Chữ số hàng chục \\(3\\) cách, hàng đơn vị \\(2\\) cách.", "mistake": "Cho phép trùng chữ số.", "steps": ["\\(3\\cdot2=6\\): \\(12,13,21,23,31,32\\)."], "solution": "", "concl": "Chọn B.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(5\\).", "\\(6\\).", "\\(7\\).", "\\(8\\)."], "ans": 1}, {"q": "Cho tập hợp \\(A\\) là tập các số tự nhiên có hai chữ số được lập ra từ các chữ số \\(1;2;3\\). Chọn ngẫu nhiên một phần tử của tập hợp \\(A\\). Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Các chữ số được lặp lại.", "mistake": "Bắt hai chữ số khác nhau.", "steps": ["\\(3\\cdot3=9\\)."], "solution": "", "concl": "Chọn D.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(6\\).", "\\(7\\).", "\\(8\\).", "\\(9\\)."], "ans": 3}, {"q": "Cho tập hợp \\(A\\) là tập các số tự nhiên có hai chữ số khác nhau được lập ra từ các chữ số \\(0;5;7\\). Chọn ngẫu nhiên một phần tử của tập hợp \\(A\\). Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Chữ số hàng chục khác \\(0\\).", "mistake": "Cho \\(0\\) đứng đầu.", "steps": ["\\(50;57;70;75\\): \\(4\\) số."], "solution": "", "concl": "Chọn C.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(1\\).", "\\(2\\).", "\\(4\\).", "\\(8\\)."], "ans": 2}, {"q": "Cho tập hợp \\(A\\) là tập các số tự nhiên có hai chữ số được lập ra từ các chữ số \\(0;5;7\\). Chọn ngẫu nhiên một phần tử của tập hợp \\(A\\). Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Hàng chục \\(2\\) cách, hàng đơn vị \\(3\\) cách.", "mistake": "Cho \\(0\\) đứng đầu (ra \\(9\\)).", "steps": ["\\(2\\cdot3=6\\)."], "solution": "", "concl": "Chọn A.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(6\\).", "\\(7\\).", "\\(8\\).", "\\(9\\)."], "ans": 0}, {"q": "Cho tập hợp \\(A\\) là tập các số tự nhiên chẵn có ba chữ số khác nhau được lập ra từ các chữ số \\(0;1;2;3;4\\). Chọn ngẫu nhiên một phần tử của tập hợp \\(A\\). Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Chia trường hợp chữ số hàng đơn vị là \\(0\\) hoặc khác \\(0\\).", "mistake": "Không tách trường hợp chữ số \\(0\\).", "steps": ["Tận cùng \\(0\\): \\(4\\cdot3=12\\) số.", "Tận cùng \\(2\\) hoặc \\(4\\): hàng trăm \\(3\\) cách, hàng chục \\(3\\) cách: \\(2\\cdot9=18\\).", "Tổng \\(30\\)."], "solution": "", "concl": "Chọn D.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(10\\).", "\\(15\\).", "\\(20\\).", "\\(30\\)."], "ans": 3}, {"q": "Gieo 3 đồng tiền xu là một phép thử ngẫu nhiên có số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Quy tắc nhân.", "mistake": "Lấy \\(2\\cdot3\\).", "steps": ["\\(2^3=8\\)."], "solution": "", "concl": "Chọn D.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(1\\).", "\\(9\\).", "\\(7\\).", "\\(8\\)."], "ans": 3}, {"q": "Xếp 4 quyển sách khác loại vào một kệ sách. Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Vị trí đầu \\(4\\) cách, tiếp theo \\(3\\), …", "mistake": "Lấy \\(4\\cdot3\\).", "steps": ["\\(4\\cdot3\\cdot2\\cdot1=24\\)."], "solution": "", "concl": "Chọn D.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(4\\).", "\\(6\\).", "\\(12\\).", "\\(24\\)."], "ans": 3}, {"q": "Chọn một số chính phương nhỏ hơn \\(100\\). Không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "\\(0=0^2\\) cũng là số chính phương.", "mistake": "Quên \\(0\\) hoặc viết sai \\(49\\).", "steps": ["\\(0^2;1^2;\\ldots;9^2\\)."], "solution": "", "concl": "Chọn B.", "note": "Số chính phương là bình phương của một số tự nhiên (kể cả \\(0\\)).", "opts": ["\\(\\Omega=\\{1;4;9;16;25;36;49;64;81\\}\\).", "\\(\\Omega=\\{0;1;4;9;16;25;36;49;64;81\\}\\).", "\\(\\Omega=\\{0;1;4;9;16;25;36;48;64;81\\}\\).", "\\(\\Omega=\\{0;1;9;16;25;36;49;64;81\\}\\)."], "ans": 1}, {"q": "Xếp chỗ ngồi cho \\(5\\) học sinh. Số cách xếp chỗ ngồi là:", "q2": "", "table": null, "extra_html": "", "hint": "\\(5\\cdot4\\cdot3\\cdot2\\cdot1\\).", "mistake": "Nhân thiếu.", "steps": ["\\(120\\) cách."], "solution": "", "concl": "Chọn A.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(120\\).", "\\(60\\).", "\\(30\\).", "\\(15\\)."], "ans": 0}, {"q": "Gieo một đồng tiền liên tiếp 3 lần thì số phần tử của không gian mẫu \\(n\\) là?", "q2": "", "table": null, "extra_html": "", "hint": "Quy tắc nhân.", "mistake": "Lấy \\(2\\cdot3\\).", "steps": ["\\(2^3=8\\)."], "solution": "", "concl": "Chọn C.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(4\\).", "\\(6\\).", "\\(8\\).", "\\(16\\)."], "ans": 2}, {"q": "Gieo ba đồng xu cân đối, đồng chất. Số phần tử của không gian mẫu là?", "q2": "", "table": null, "extra_html": "", "hint": "Quy tắc nhân.", "mistake": "Lấy \\(2\\cdot3\\).", "steps": ["\\(2^3=8\\)."], "solution": "", "concl": "Chọn B.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(6\\).", "\\(8\\).", "\\(4\\).", "\\(3\\)."], "ans": 1}, {"q": "Gieo một đồng xu và một con xúc xắc cân đối đồng chất một lần. Số phần tử của không gian mẫu là:", "q2": "", "table": null, "extra_html": "", "hint": "Quy tắc nhân.", "mistake": "Cộng.", "steps": ["\\(2\\cdot6=12\\)."], "solution": "", "concl": "Chọn B.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(24\\).", "\\(12\\).", "\\(6\\).", "\\(8\\)."], "ans": 1}, {"q": "Xác định số phần tử của không gian mẫu các kết quả có thể xảy ra đối với mặt xuất hiện của một xúc xắc sau 3 lần gieo", "q2": "", "table": null, "extra_html": "", "hint": "Quy tắc nhân.", "mistake": "Lấy \\(6\\cdot3\\).", "steps": ["\\(6^3=216\\)."], "solution": "", "concl": "Chọn B.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(36\\).", "\\(216\\).", "\\(18\\).", "\\(108\\)."], "ans": 1}, {"q": "Gieo hai con súc sắc cân đối, đồng chất. Xác suất để tích số chấm xuất hiện bằng 7 là?", "q2": "", "table": null, "extra_html": "", "hint": "\\(7\\) là số nguyên tố, cần một mặt \\(7\\) chấm.", "mistake": "Nhầm với tổng bằng \\(7\\).", "steps": ["Không có cặp nào có tích \\(7\\): \\(P=0\\)."], "solution": "", "concl": "Chọn A.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(0\\).", "\\(\\dfrac{1}{36}\\).", "\\(\\dfrac{1}{7}\\).", "\\(\\dfrac{1}{6}\\)."], "ans": 0}, {"q": "Trong một trò chơi điện tử, người chơi cần chọn một số từ 1 đến 10. Xác suất để người chơi chọn được số 7 bằng:", "q2": "", "table": null, "extra_html": "", "hint": "Có \\(10\\) kết quả đồng khả năng.", "mistake": "Chọn \\(\\tfrac17\\).", "steps": ["\\(P=\\dfrac1{10}\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{7}\\).", "\\(\\dfrac{1}{9}\\).", "\\(\\dfrac{1}{10}\\).", "\\(\\dfrac{1}{3}\\)."], "ans": 2}, {"q": "Một công ty có 3 nhân viên nam và 2 nhân viên nữ. Chọn ngẫu nhiên 1 nhân viên để cử đi công tác. Xác suất để chọn được nhân viên nữ bằng:", "q2": "", "table": null, "extra_html": "", "hint": "\\(n(\\Omega)=5\\).", "mistake": "Lấy \\(\\tfrac23\\) (nữ trên nam).", "steps": ["\\(P=\\dfrac25\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{5}\\).", "\\(\\dfrac{1}{2}\\).", "\\(\\dfrac{2}{5}\\).", "\\(\\dfrac{1}{3}\\)."], "ans": 2}, {"q": "Một hộp có 10 quả bóng được đánh số từ 1 đến 10. Lấy ngẫu nhiên 1 quả bóng. Xác suất để lấy được quả bóng có số chẵn là:", "q2": "", "table": null, "extra_html": "", "hint": "Có \\(5\\) số chẵn.", "mistake": "Đếm sai.", "steps": ["\\(P=\\dfrac5{10}=\\dfrac12\\)."], "solution": "", "concl": "Chọn B.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{5}\\).", "\\(\\dfrac{1}{2}\\).", "\\(\\dfrac{2}{5}\\).", "\\(\\dfrac{4}{5}\\)."], "ans": 1}, {"q": "Gieo một con súc sắc cân đối. Xác suất của biến cố \"số chấm xuất hiện là số chẵn\" bằng:", "q2": "", "table": null, "extra_html": "", "hint": "Mặt chẵn: \\(2;4;6\\).", "mistake": "Lấy \\(\\tfrac16\\).", "steps": ["\\(P=\\dfrac36=\\dfrac12\\)."], "solution": "", "concl": "Chọn A.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{2}\\).", "\\(\\dfrac{1}{6}\\).", "\\(\\dfrac{1}{4}\\).", "\\(\\dfrac{1}{3}\\)."], "ans": 0}, {"q": "Trong một kỳ thi trắc nghiệm, thí sinh A làm đúng 30 câu trong số 50 câu hỏi. Xác suất để thí sinh A chọn sai câu trả lời đầu tiên là:", "q2": "", "table": null, "extra_html": "", "hint": "Số câu sai là \\(20\\).", "mistake": "Lấy \\(\\tfrac35\\) (xác suất đúng).", "steps": ["\\(P=\\dfrac{20}{50}=\\dfrac25\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{4}{5}\\).", "\\(\\dfrac{3}{5}\\).", "\\(\\dfrac{2}{5}\\).", "\\(\\dfrac{1}{5}\\)."], "ans": 2}, {"q": "Trong một hộp bút chì có 20 chiếc bút chì màu đỏ, 30 chiếc bút chì màu xanh và 10 chiếc bút chì màu vàng. Lấy ngẫu nhiên 1 chiếc bút chì. Xác suất để lấy được chiếc bút chì màu không phải màu đỏ bằng:", "q2": "", "table": null, "extra_html": "", "hint": "Không phải đỏ: xanh hoặc vàng.", "mistake": "Tính xác suất màu đỏ.", "steps": ["\\(P=\\dfrac{40}{60}=\\dfrac23\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{3}\\).", "\\(\\dfrac{2}{5}\\).", "\\(\\dfrac{2}{3}\\).", "\\(\\dfrac{1}{5}\\)."], "ans": 2}, {"q": "Gieo hai con súc sắc. Xác suất để tổng số chấm trên hai mặt bằng 11 là:", "q2": "", "table": null, "extra_html": "", "hint": "Liệt kê các cặp có tổng \\(11\\).", "mistake": "Chỉ đếm \\((5;6)\\).", "steps": ["\\((5;6),(6;5)\\): \\(P=\\dfrac2{36}=\\dfrac1{18}\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(0\\).", "\\(\\dfrac{1}{36}\\).", "\\(\\dfrac{1}{18}\\).", "\\(\\dfrac{1}{6}\\)."], "ans": 2}, {"q": "Một túi đựng bốn viên bi có cùng khối lượng và kích thước, được đánh số \\(1;2;3;4\\). Lấy ngẫu nhiên hai viên bi từ trong túi. Xác suất để tích hai số ghi trên hai viên bi lớn hơn \\(3\\) là:", "q2": "", "table": null, "extra_html": "", "hint": "Có \\(6\\) cặp; liệt kê tích.", "mistake": "Tính cả tích bằng \\(3\\).", "steps": ["Tích \\(&gt;3\\): \\(\\{1;4\\},\\{2;3\\},\\{2;4\\},\\{3;4\\}\\): \\(4\\) cặp.", "\\(P=\\dfrac46=\\dfrac23\\)."], "solution": "", "concl": "Chọn A.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{2}{3}\\).", "\\(\\dfrac{5}{7}\\).", "\\(\\dfrac{3}{4}\\).", "\\(\\dfrac{5}{6}\\)."], "ans": 0}, {"q": "Một bình đựng 5 viên bi xanh và 3 viên bi đỏ. Lấy ngẫu nhiên một viên bi, rồi lấy ngẫu nhiên một viên bi nữa. Khi tính xác suất của biến cố “Lấy lần thứ hai được một viên bi xanh”, ta được kết quả", "q2": "", "table": null, "extra_html": "", "hint": "Đếm cặp có thứ tự: \\(8\\cdot7=56\\) kết quả.", "mistake": "Chỉ xét một trường hợp lần đầu.", "steps": ["Lần hai xanh: lần đầu xanh \\(5\\cdot4=20\\), lần đầu đỏ \\(3\\cdot5=15\\); tổng \\(35\\).", "\\(P=\\dfrac{35}{56}=\\dfrac58\\)."], "solution": "", "concl": "Chọn A.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{5}{8}\\).", "\\(\\dfrac{5}{9}\\).", "\\(\\dfrac{5}{7}\\).", "\\(\\dfrac{4}{7}\\)."], "ans": 0}, {"q": "Bạn Giang gieo một con xúc xắc cân đối và đồng chất hai lần liên tiếp. Xác suất của biến cố “Lần gieo thứ hai xuất hiện mặt 5 chấm” là", "q2": "", "table": null, "extra_html": "", "hint": "\\(36\\) kết quả, lần hai là \\(5\\): \\(6\\) kết quả.", "mistake": "Lấy \\(\\tfrac1{36}\\).", "steps": ["\\(P=\\dfrac6{36}=\\dfrac16\\)."], "solution": "", "concl": "Chọn A.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{6}\\).", "\\(\\dfrac{1}{36}\\).", "\\(\\dfrac{2}{3}\\).", "\\(\\dfrac{1}{5}\\)."], "ans": 0}, {"q": "Gieo ngẫu nhiên \\(2\\) đồng tiền thì không gian mẫu của phép thử có bao nhiêu phần tử:", "q2": "", "table": null, "extra_html": "", "hint": "Quy tắc nhân.", "mistake": "Lấy \\(2^3\\).", "steps": ["\\(2\\cdot2=4\\)."], "solution": "", "concl": "Chọn A.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(4\\).", "\\(8\\).", "\\(12\\).", "\\(16\\)."], "ans": 0}, {"q": "Có hai hộp đựng thẻ. Hộp 1 đựng \\(6\\) thẻ được đánh số thứ tự từ 1 đến \\(6\\), hộp 2 đựng \\(5\\) thẻ được đánh số thứ tự từ 1 đến 5. Từ mỗi hộp lấy ngẫu nhiên một thẻ. Gọi \\(A\\) là biến cố: “Lần đầu lấy được thẻ ghi số \\(6\\)”. Số phần tử của biến cố \\(A\\) là", "q2": "", "table": null, "extra_html": "", "hint": "Thẻ hộp 1 là \\(6\\), thẻ hộp 2 tuỳ ý.", "mistake": "Lấy \\(6\\).", "steps": ["\\(A=\\{(6;1),\\ldots,(6;5)\\}\\): \\(5\\) phần tử."], "solution": "", "concl": "Chọn D.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(6\\).", "\\(10\\).", "\\(15\\).", "\\(5\\)."], "ans": 3}, {"q": "Một lớp học có 18 học sinh nam và 11 học sinh nữ. Chọn ngẫu nhiên một học sinh trong lớp đó. Tính xác suất của biến cố chọn được một học sinh nam.", "q2": "", "table": null, "extra_html": "", "hint": "\\(n(\\Omega)=29\\).", "mistake": "Lấy \\(\\dfrac{18}{11}\\) hoặc sai tổng.", "steps": ["\\(P=\\dfrac{18}{29}\\)."], "solution": "", "concl": "Chọn A.", "note": "Đề gốc không có phương án đúng (phương án A in là \\(\\dfrac1{18}\\)); đã sửa phương án A thành \\(\\dfrac{18}{29}\\). \\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{18}{29}\\).", "\\(\\dfrac{6}{13}\\).", "\\(\\dfrac{11}{39}\\).", "\\(\\dfrac{7}{13}\\)."], "ans": 0}, {"q": "Gieo một con súc sắc cân đối và đồng chất, xác suất để mặt có số chấm chẵn xuất hiện là", "q2": "", "table": null, "extra_html": "", "hint": "Mặt chẵn: \\(2;4;6\\).", "mistake": "Đếm sai.", "steps": ["\\(P=\\dfrac36=\\dfrac12\\)."], "solution": "", "concl": "Chọn A.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{2}\\).", "\\(\\dfrac{1}{3}\\).", "\\(1\\).", "\\(\\dfrac{2}{3}\\)."], "ans": 0}, {"q": "Từ một hộp chứa 4 viên bi đỏ và 6 viên bi trắng lấy ngẫu nhiên 1 viên bi. Xác suất để lấy được bi đỏ là", "q2": "", "table": null, "extra_html": "", "hint": "\\(n(\\Omega)=10\\).", "mistake": "Lấy \\(\\tfrac46\\).", "steps": ["\\(P=\\dfrac4{10}=\\dfrac25\\)."], "solution": "", "concl": "Chọn A.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{2}{5}\\).", "\\(\\dfrac{1}{4}\\).", "\\(\\dfrac{3}{5}\\).", "\\(\\dfrac{1}{10}\\)."], "ans": 0}, {"q": "Một nhóm học sinh gồm 10 học sinh nam và 5 học sinh nữ. Giáo viên chọn ngẫu nhiên một học sinh đi lên bảng làm bài tập. Tính xác suất chọn được một học sinh nữ?", "q2": "", "table": null, "extra_html": "", "hint": "\\(n(\\Omega)=15\\).", "mistake": "Lấy \\(\\tfrac5{10}\\).", "steps": ["\\(P=\\dfrac5{15}=\\dfrac13\\)."], "solution": "", "concl": "Chọn D.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{2}\\).", "\\(\\dfrac{1}{10}\\).", "\\(\\dfrac{1}{5}\\).", "\\(\\dfrac{1}{3}\\)."], "ans": 3}, {"q": "Gieo một đồng tiền cân đối và đồng chất bốn lần. Xác suất để cả bốn lần xuất hiện mặt sấp là", "q2": "", "table": null, "extra_html": "", "hint": "\\(n(\\Omega)=16\\), chỉ có kết quả SSSS.", "mistake": "Lấy \\(\\tfrac4{16}\\).", "steps": ["\\(P=\\dfrac1{16}\\)."], "solution": "", "concl": "Chọn D.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{4}{16}\\).", "\\(\\dfrac{6}{16}\\).", "\\(\\dfrac{2}{16}\\).", "\\(\\dfrac{1}{16}\\)."], "ans": 3}, {"q": "Một hộp kín chứa 3 quả bóng xanh và 5 quả bóng đỏ có kích thước và khối lượng như nhau. Lấy ngẫu nhiên trong hộp một quả bóng. Xác suất để lấy được quả bóng màu đỏ bằng", "q2": "", "table": null, "extra_html": "", "hint": "\\(n(\\Omega)=8\\).", "mistake": "Lấy \\(\\tfrac35\\).", "steps": ["\\(P=\\dfrac58\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{3}{8}\\).", "\\(\\dfrac{3}{5}\\).", "\\(\\dfrac{5}{8}\\).", "\\(\\dfrac{1}{2}\\)."], "ans": 2}, {"q": "Gieo một đồng tiền cân đối và đồng chất hai lần. Tính xác suất để kết quả của hai lần gieo là như nhau.", "q2": "", "table": null, "extra_html": "", "hint": "Liệt kê \\(4\\) kết quả.", "mistake": "Coi \\(\\Omega\\) có \\(3\\) kết quả.", "steps": ["SS, NN trong \\(4\\) kết quả: \\(P=\\dfrac12\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{3}\\).", "\\(\\dfrac{2}{3}\\).", "\\(\\dfrac{1}{2}\\).", "\\(\\dfrac{3}{4}\\)."], "ans": 2}, {"q": "Một hộp có 25 chiếc thẻ cùng loại, mỗi thẻ được ghi một trong các số 2, 4, 6,…, 48, 50; hai thẻ khác nhau thì viết hai số khác nhau. Rút ngẫu nhiên một thẻ trong hộp, tính xác suất của biến cố: “Số xuất hiện trên thẻ được rút ra là số nhỏ hơn 26” là:", "q2": "", "table": null, "extra_html": "", "hint": "Các số chẵn từ \\(2\\) đến \\(24\\).", "mistake": "Tính cả \\(26\\).", "steps": ["\\(2;4;\\ldots;24\\): \\(12\\) số. \\(P=\\dfrac{12}{25}\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{14}{25}\\).", "\\(\\dfrac{13}{25}\\).", "\\(\\dfrac{12}{25}\\).", "\\(\\dfrac{24}{25}\\)."], "ans": 2}, {"q": "Bạn An gieo một con xúc xắc cân đối và đồng chất hai lần liên tiếp. Xác suất của biến cố “Tích số chấm xuất hiện của hai lần gieo là số lẻ” là", "q2": "", "table": null, "extra_html": "", "hint": "Tích lẻ khi cả hai lần đều lẻ.", "mistake": "Lấy \\(\\tfrac12\\).", "steps": ["\\(3\\cdot3=9\\) kết quả: \\(P=\\dfrac9{36}=\\dfrac14\\)."], "solution": "", "concl": "Chọn A.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{4}\\).", "\\(\\dfrac{1}{3}\\).", "\\(\\dfrac{1}{2}\\).", "\\(\\dfrac{3}{4}\\)."], "ans": 0}, {"q": "Gieo ba con súc sắc. Xác suất để số chấm xuất hiện trên ba con súc sắc như nhau là:", "q2": "", "table": null, "extra_html": "", "hint": "Có \\(6\\) bộ ba giống nhau.", "mistake": "Lấy \\(\\tfrac1{216}\\).", "steps": ["\\(P=\\dfrac6{216}\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{12}{216}\\).", "\\(\\dfrac{3}{126}\\).", "\\(\\dfrac{6}{216}\\).", "\\(\\dfrac{1}{216}\\)."], "ans": 2}, {"q": "Gieo một con súc sắc cân đối và đồng chất một lần. Xác suất để mặt có số chấm lẻ xuất hiện là", "q2": "", "table": null, "extra_html": "", "hint": "Mặt lẻ: \\(1;3;5\\).", "mistake": "Đếm sai.", "steps": ["\\(P=\\dfrac36=0{,}5\\)."], "solution": "", "concl": "Chọn B.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(0{,}3\\).", "\\(0{,}5\\).", "\\(0{,}4\\).", "\\(0{,}2\\)."], "ans": 1}, {"q": "Chọn ngẫu nhiên một số nguyên dương nhỏ hơn 35. Tính xác suất để số được chọn chia hết cho 5", "q2": "", "table": null, "extra_html": "", "hint": "\\(\\Omega=\\{1;\\ldots;34\\}\\).", "mistake": "Lấy \\(n(\\Omega)=35\\).", "steps": ["Chia hết cho \\(5\\): \\(5;10;\\ldots;30\\): \\(6\\) số.", "\\(P=\\dfrac6{34}=\\dfrac3{17}\\)."], "solution": "", "concl": "Chọn D.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{7}\\).", "\\(\\dfrac{1}{5}\\).", "\\(\\dfrac{6}{35}\\).", "\\(\\dfrac{3}{17}\\)."], "ans": 3}, {"q": "Gieo một đồng tiền cân đối và đồng chất hai lần. Tính xác suất để kết quả của hai lần gieo là như nhau.", "q2": "", "table": null, "extra_html": "", "hint": "Liệt kê \\(4\\) kết quả.", "mistake": "Coi \\(\\Omega\\) có \\(3\\) kết quả.", "steps": ["\\(P=\\dfrac24=\\dfrac12\\)."], "solution": "", "concl": "Chọn C.", "note": "Câu này trùng với Câu 44 trong đề gốc.", "opts": ["\\(\\dfrac{1}{3}\\).", "\\(\\dfrac{2}{3}\\).", "\\(\\dfrac{1}{2}\\).", "\\(\\dfrac{3}{4}\\)."], "ans": 2}, {"q": "Tung một đồng xu 3 lần. Xác suất đồng xu xuất hiện 2 lần mặt ngửa và một lần mặt sấp là:", "q2": "", "table": null, "extra_html": "", "hint": "\\(n(\\Omega)=8\\); mặt sấp ở lần nào?", "mistake": "Chỉ đếm một thứ tự.", "steps": ["NNS, NSN, SNN: \\(P=\\dfrac38\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{1}{4}\\).", "\\(\\dfrac{2}{3}\\).", "\\(\\dfrac{3}{8}\\).", "\\(\\dfrac{1}{2}\\)."], "ans": 2}, {"q": "Gieo một con súc sắc cân đối và đồng chất 2 lần. Tính xác suất để tổng số chấm trong hai lần gieo nhỏ hơn 6.", "q2": "", "table": null, "extra_html": "", "hint": "Đếm các cặp có tổng \\(2;3;4;5\\).", "mistake": "Tính cả tổng bằng \\(6\\).", "steps": ["\\(1+2+3+4=10\\) cặp: \\(P=\\dfrac{10}{36}=\\dfrac5{18}\\)."], "solution": "", "concl": "Chọn D.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(\\dfrac{2}{9}\\).", "\\(\\dfrac{11}{36}\\).", "\\(\\dfrac{1}{6}\\).", "\\(\\dfrac{5}{18}\\)."], "ans": 3}, {"q": "Bạn Mai có \\(8\\) chiếc váy màu khác nhau và \\(8\\) túi xách màu khác nhau là xanh, đỏ, tím, vàng, hồng, trắng, đen, nâu. Mai thường phối đồ theo nguyên tắc chọn váy màu xanh thì không mang túi xách màu đỏ. Một buổi sáng cuối tuần, Mai có hẹn đến nhà bạn chơi, vì vội nên bạn chọn ngẫu nhiên một chiếc váy và một túi xách theo thói quen phối đồ thường ngày. Số phần tử của không gian mẫu?", "q2": "", "table": null, "extra_html": "", "hint": "\\(8\\cdot8\\) rồi bỏ cách phối bị cấm.", "mistake": "Bỏ cả \\(8\\) cách với váy xanh.", "steps": ["\\(64-1=63\\)."], "solution": "", "concl": "Chọn C.", "note": "Quy tắc nhân: hai bước liên tiếp có \\(m\\) và \\(n\\) cách thì có \\(m\\cdot n\\) kết quả.", "opts": ["\\(7\\).", "\\(56\\).", "\\(63\\).", "\\(64\\)."], "ans": 2}, {"q": "Một túi chứa 3 viên bi màu xanh và một số viên bi màu đỏ có cùng kích thước và khối lượng. Bạn Luân lấy ra ngẫu nhiên 1 viên bi. Biết rằng xác suất của biến cố “Lấy được viên bi màu xanh” là 0,6. Hỏi trong túi có tổng bao nhiêu viên bi?", "q2": "", "table": null, "extra_html": "", "hint": "\\(\\dfrac3n=0{,}6\\).", "mistake": "Trả lời số bi đỏ.", "steps": ["\\(n=\\dfrac3{0{,}6}=5\\) viên."], "solution": "", "concl": "Chọn D.", "note": "\\(P(A)=\\dfrac{n(A)}{n(\\Omega)}\\) (các kết quả đồng khả năng).", "opts": ["\\(2\\).", "\\(3\\).", "\\(4\\).", "\\(5\\)."], "ans": 3}], "p2": [], "p3": [], "p4": []};
+const L = 'ABCDEFGH', K = 'abcdefgh';
+const S = []; // state per question
+const main = document.getElementById('main');
+document.getElementById('ttl').textContent = D.title;
+document.getElementById('sub').textContent = D.sub||''; if(!D.sub) document.getElementById('sub').remove();
+
+function el(tag, cls, html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function stem(q, n){
+  let h = '<span class="qn sans">Câu '+n+':</span> '+q.q;
+  if(q.img) h += '<img class="fig" src="'+q.img+'" alt="Hình vẽ">';
+  if(q.table){ h += '<table class="tb"><tr>'+q.table.header.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+q.table.rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'; }
+  if(q.extra_html) h += q.extra_html;
+  if(q.q2) h += '<div>'+q.q2+'</div>';
+  return el('div','stem',h);
+}
+function solHtml(q, plain){
+  const st = q.steps&&q.steps.length ? (plain ? q.steps.map(s=>'<div class="es">'+s+'</div>').join('') : '<ol>'+q.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>') : '';
+  return st+(q.solution?'<div>'+q.solution+'</div>':'')+(q.sol_img?'<img class="fig" src="'+q.sol_img+'" alt="Hình minh hoạ lời giải">':'')+(q.concl?'<div><b>'+q.concl+'</b></div>':'');
+}
+function boxes(q){
+  const w = el('div');
+  const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+q.hint);
+  const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+  const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải chi tiết</div>'+solHtml(q));
+  const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+  if(!q.mistake) mis.dataset.empty=1; if(!q.note) note.dataset.empty=1;
+  w.append(hint,mis,sol,note);
+  return {w,hint,mis,sol,note};
+}
+function section(title, list, type, start){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans',title));
+  list.forEach((q,i)=>{
+    const card = el('div','q'); const n=i+(start||1);
+    card.appendChild(stem(q,n));
+    const st = {type,q,card,tries:0,locked:false,result:null};
+    if(type==='mc'){
+      const box = el('div','opts'); st.opts=[];
+      q.opts.forEach((o,j)=>{
+        const lab = el('label','opt','<input type="radio" name="mc'+i+'"><span class="lb sans">'+L[j]+'.</span><span>'+o+'</span>');
+        lab.onclick=()=>{ if(st.locked) return; st.sel=j; st.opts.forEach((x,k)=>x.classList.toggle('sel',k===j)); };
+        st.opts.push(lab); box.appendChild(lab);
+      });
+      card.appendChild(box);
+    } else if(type==='tf'){
+      const t = el('table','tf'); st.sel=q.items.map(()=>null); st.btns=[];
+      q.items.forEach((it,j)=>{
+        const tr = el('tr'); tr.appendChild(el('td','k sans',K[j]+')')); tr.appendChild(el('td','st','<div class="sx">'+it+'</div>'));
+        const td = el('td','b sans'); const bs=[];
+        [['Đúng',true],['Sai',false]].forEach(([txt,v])=>{
+          const b = el('button','tfb',txt); b.type='button';
+          b.onclick=()=>{ if(st.locked) return; st.sel[j]=v; bs.forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); };
+          b.val=v; bs.push(b); td.appendChild(b);
+        });
+        st.btns.push(bs); tr.appendChild(td); t.appendChild(tr);
+      });
+      card.appendChild(t);
+    } else {
+      const w = el('div','sa sans','<span>Đáp số:</span>'); const inp = el('input'); inp.placeholder='Nhập kết quả';
+      inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(st); });
+      st.inp=inp; w.appendChild(inp); card.appendChild(w);
+    }
+    const act = el('div','act sans');
+    const bc = el('button','btn','Kiểm tra đáp án'); bc.onclick=()=>check(st);
+    const bv = el('button','btn ghost hidden','Xem lời giải'); bv.onclick=()=>{ const show = st.bx.sol.classList.contains('hidden'); [st.bx.sol,st.bx.note].forEach(x=>x.classList.toggle('hidden',!show || !!x.dataset.empty)); bv.textContent = show?'Ẩn lời giải':'Xem lời giải'; };
+    const msg = el('span','msg');
+    act.append(bc,bv,msg); card.appendChild(act);
+    st.bc=bc; st.bv=bv; st.msg=msg;
+    st.bx = boxes(q); card.appendChild(st.bx.w);
+    S.push(st); main.appendChild(card);
+  });
+}
+function norm(s){ return String(s).trim().replace(/\s+/g,'').replace(',', '.'); }
+function isRight(st){
+  const q=st.q;
+  if(st.type==='mc') return st.sel===q.ans;
+  if(st.type==='tf') return st.sel.every((v,j)=>v===q.ans[j]);
+  const a=norm(st.inp.value); if(a==='') return false;
+  return [q.ans].concat(q.accept||[]).some(t=>{ const b=norm(t); if(a===b) return true;
+    const x=parseFloat(a), y=parseFloat(b); return /^-?\d+(\.\d+)?$/.test(a) && /^-?\d+(\.\d+)?$/.test(b) && Math.abs(x-y)<1e-9; });
+}
+function empty(st){
+  if(st.type==='mc') return st.sel==null;
+  if(st.type==='tf') return st.sel.some(v=>v===null);
+  return norm(st.inp.value)==='';
+}
+function reveal(st){ // mark correct answers
+  const q=st.q;
+  if(st.type==='mc'){ st.opts.forEach((o,k)=>{ o.classList.remove('sel'); if(k===q.ans) o.classList.add('right'); else if(k===st.sel) o.classList.add('wrong'); }); }
+  else if(st.type==='tf'){ st.btns.forEach((bs,j)=>bs.forEach(b=>{ b.classList.remove('sel'); if(b.val===q.ans[j]) b.classList.add('right'); else if(st.sel[j]===b.val) b.classList.add('wrong'); })); }
+  else { st.inp.classList.add(isRight(st)?'right':'wrong'); }
+}
+function lock(st, ok){
+  st.locked=true; st.result=ok; st.bc.disabled=true; st.bc.textContent='Đã chấm';
+  if(st.inp) st.inp.disabled=true;
+  st.card.classList.add(ok?'done-ok':'done-bad'); st.bx.hint.classList.add('hidden');
+  reveal(st);
+  if(ok){ st.msg.className='msg ok'; st.msg.textContent='✔ Chính xác!'; st.bv.classList.remove('hidden'); }
+  else {
+    st.msg.className='msg bad';
+    st.msg.textContent = '✘ Chưa đúng. ' + (st.type==='sa' ? 'Đáp số đúng: '+String(st.q.ans).replace('.',',') : st.type==='mc' ? 'Đáp án đúng: '+L[st.q.ans] : 'Đáp án: '+st.q.ans.map((v,j)=>K[j]+') '+(v?'Đ':'S')).join('  '));
+    [st.bx.mis,st.bx.sol,st.bx.note].forEach(x=>{ if(!x.dataset.empty) x.classList.remove('hidden'); });
+  }
+  update();
+}
+function check(st){
+  if(st.locked) return;
+  if(empty(st)){ st.msg.className='msg hint'; st.msg.textContent = st.type==='tf'?'Hãy chọn Đúng/Sai cho tất cả các ý.':'Hãy chọn/nhập đáp án trước khi kiểm tra.'; return; }
+  const ok=isRight(st);
+  if(ok) return lock(st,true);
+  st.tries++;
+  if(st.tries===1){
+    st.msg.className='msg hint'; st.msg.textContent='Chưa đúng - xem gợi ý rồi thử lại.';
+    st.bx.hint.classList.remove('hidden'); st.bc.textContent='Kiểm tra lại (còn 1 lần)';
+  } else lock(st,false);
+}
+function update(){
+  const ok=S.filter(s=>s.result===true).length, bad=S.filter(s=>s.result===false).length;
+  document.getElementById('cOk').textContent=ok; document.getElementById('cBad').textContent=bad;
+  
+  return {ok,bad};
+}
+section('Phần I. Trắc nghiệm nhiều phương án lựa chọn', D.p1, 'mc', D.start_number);
+section('Phần II. Trắc nghiệm đúng sai', D.p2, 'tf');
+section('Phần III. Trắc nghiệm trả lời ngắn', D.p3, 'sa');
+function essaySection(list){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans','Phần IV. Tự luận <span class="tag">(tự làm rồi đối chiếu hướng dẫn giải - không tính vào số câu đúng/sai)</span>'));
+  list.forEach((q,i)=>{
+    const card = el('div','q essay');
+    const st = stem(q,i+1);
+    (q.parts||[]).forEach((pt,j)=>{ st.appendChild(el('div','ep','<b class="sans">'+K[j]+')</b> '+pt.text+(pt.points?' <span class="pt sans">('+pt.points+' điểm)</span>':''))); });
+    card.appendChild(st);
+    const ta = el('textarea','draft'); ta.placeholder='Nháp bài làm ở đây (không chấm điểm)…'; card.appendChild(ta);
+    const act = el('div','act sans'); card.appendChild(act);
+    const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+(q.hint||''));
+    const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+    const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải</div>'+solHtml(q,true));
+    const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+    if(q.hint){ const bh = el('button','btn ghost','💡 Gợi ý'); bh.onclick=()=>{ const sh=hint.classList.toggle('hidden'); bh.textContent = sh?'💡 Gợi ý':'Ẩn gợi ý'; }; act.appendChild(bh); }
+    const bs2 = el('button','btn','Xem hướng dẫn giải');
+    bs2.onclick=()=>{ const show = sol.classList.contains('hidden'); sol.classList.toggle('hidden',!show); if(q.mistake) mis.classList.toggle('hidden',!show); if(q.note) note.classList.toggle('hidden',!show); bs2.textContent = show?'Ẩn hướng dẫn giải':'Xem hướng dẫn giải'; };
+    act.appendChild(bs2);
+    card.append(hint,mis,sol,note);
+    main.appendChild(card);
+  });
+}
+essaySection(D.p4);
+const sub = el('div','submit sans'); const bs = el('button','btn','Nộp bài'); sub.appendChild(bs); main.appendChild(sub);
+const res = el('div','sans hidden'); res.id='result'; main.appendChild(res);
+bs.onclick=()=>{
+  S.forEach(st=>{ if(!st.locked) lock(st, !empty(st) && isRight(st)); });
+  const r=update(); bs.disabled=true;
+  res.innerHTML='<div style="font-size:18px;font-weight:700;margin-bottom:6px">Kết quả</div>Số câu đúng: <b style="color:var(--ok)">'+r.ok+'</b> / '+S.length+'<br>Số câu sai: <b style="color:var(--bad)">'+r.bad+'</b>'+(D.p4&&D.p4.length?'<div style="margin-top:8px;color:var(--mute);font-size:14px">Phần IV (tự luận): tự đối chiếu với hướng dẫn giải.</div>':'');
+  res.classList.remove('hidden'); res.scrollIntoView({behavior:'smooth',block:'center'});
+};
+update(); layout();
+function fits(box){ return [...box.children].every(o=>o.scrollWidth<=o.clientWidth+1); }
+function layout(){ document.querySelectorAll('.opts').forEach(box=>{ box.classList.remove('c2','c1'); if(fits(box)) return; box.classList.add('c2'); if(fits(box)) return; box.classList.remove('c2'); box.classList.add('c1'); }); }
+window.addEventListener('resize',layout);
+function typeset(){ if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().then(layout); }
+document.getElementById('mj').addEventListener('load',()=>{ MathJax.startup.promise.then(typeset); });
+</script>
+</body>
+</html>
