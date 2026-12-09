@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><script src="../luu-bai.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ĐỀ LUYỆN TẬP TOÁN 9 – BÀI 6 & BÀI 7</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' }, startup: { typeset: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async id="mj"></script>
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#dfe3ea;--bg:#f5f6f8;--card:#fff;--acc:#1f5fbf;--ok:#1d8a4e;--okbg:#e8f6ee;--bad:#c0392b;--badbg:#fdecea;--hint:#a86b00;--hintbg:#fff6e0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.55}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:22px 16px 16px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:18px;justify-content:center;font-size:14px}
+.bar b.ok{color:var(--ok)} .bar b.bad{color:var(--bad)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 80px}
+h2{font-size:16px;margin:28px 0 10px;color:var(--acc);text-transform:uppercase;letter-spacing:.4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q.done-ok{border-left:4px solid var(--ok)} .q.done-bad{border-left:4px solid var(--bad)}
+.qn{font-weight:700;color:var(--acc);margin-right:4px}
+.fig{display:block;max-width:300px;width:100%;margin:10px auto}
+table.tb{border-collapse:collapse;margin:10px auto}
+table.tb td,table.tb th{border:1px solid #999;padding:4px 14px;text-align:center}
+table.tb th{background:#f0f2f6;font-weight:normal}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px;margin-top:10px}
+.opts.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.c1{grid-template-columns:minmax(0,1fr)}
+.opt>span:last-child{min-width:0}
+.opts:not(.c1) .opt>span:last-child{white-space:nowrap}
+.opts.c1 .opt>span:last-child{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.stem,.box{overflow-x:auto}
+.opt{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:hover{background:#f3f6fb}
+.opt input{display:none}
+.opt .lb{font-weight:700;min-width:20px}
+.opt.sel{border-color:var(--acc);background:#eaf1fc}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.tf{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+.tf .sx{overflow-x:auto;overflow-y:hidden}
+@media (max-width:520px){.tf td.b{width:104px}.tfb{padding:3px 8px}table.tb td,table.tb th{padding:3px 5px;font-size:15px}}
+.tf td{border-top:1px solid var(--line);padding:7px 4px;vertical-align:baseline}
+.tf td.k{width:30px;font-weight:700}
+.tf td.b{width:118px;white-space:nowrap;text-align:right}
+.tfb{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 11px;margin-left:4px;cursor:pointer;font-size:14px}
+.tfb.sel{border-color:var(--acc);background:#eaf1fc;color:var(--acc);font-weight:700}
+.tfb.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.tfb.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.sa{margin-top:10px;display:flex;gap:8px;align-items:center}
+.sa input{font-size:17px;padding:6px 10px;border:1px solid #bbb;border-radius:6px;width:160px}
+.sa input.right{border-color:var(--ok);background:var(--okbg)} .sa input.wrong{border-color:var(--bad);background:var(--badbg)}
+.act{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:none;background:var(--acc);color:#fff;border-radius:7px;padding:7px 14px;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{background:#aab3c2;cursor:default}
+.msg{font-size:14px;font-weight:600}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)} .msg.hint{color:var(--hint)}
+.box{margin-top:12px;border-radius:8px;padding:10px 14px}
+.box .t{font-weight:700;font-size:14px;margin-bottom:4px}
+.box.hint{background:var(--hintbg);border:1px solid #f0d58c}
+.box.mis{background:var(--badbg);border:1px solid #f2b8b1}
+.box.sol{background:#f4f7fc;border:1px solid #cfdcf1}
+.box.note{background:#eef8f1;border:1px solid #b9e2c8}
+.box ol{margin:4px 0;padding-left:22px}
+.hidden{display:none}
+.submit{text-align:center;margin:30px 0 10px}
+.submit .btn{font-size:16px;padding:11px 28px}
+h2 .tag{font-weight:400;text-transform:none;color:var(--mute);font-size:13px;margin-left:6px}
+.ep{margin:6px 0 0 4px}
+.ep .pt{color:var(--mute);font-size:14px;white-space:nowrap}
+.q.essay{border-left:4px solid #8a9bb8}
+textarea.draft{width:100%;min-height:70px;margin-top:12px;padding:8px 10px;border:1px dashed #aab3c2;border-radius:8px;font:16px/1.5 "Times New Roman",Times,serif;resize:vertical;background:#fcfcfd}
+.box.sol li{margin-bottom:6px}
+.box.sol .es{margin:4px 0 10px}
+#result{max-width:420px;margin:14px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:16px}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><p id="sub" class="sans"></p></header>
+<div class="bar sans">Đúng: <b class="ok" id="cOk">0</b> · Sai: <b class="bad" id="cBad">0</b></div>
+<main id="main"></main>
+<script>
+const D = {"title": "ĐỀ LUYỆN TẬP TOÁN 9 – BÀI 6 & BÀI 7", "sub": "Bất phương trình bậc nhất một ẩn · Căn bậc hai và căn thức bậc hai", "start_number": 1, "p1": [{"q": "Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn?", "q2": "", "table": null, "extra_html": "", "hint": "Bất phương trình bậc nhất một ẩn có dạng \\(ax+b&gt;0\\) (hoặc &lt;, ≥, ≤) với \\(a\\ne0\\), chỉ có một ẩn.", "mistake": "Chọn \\(0x+5\\le0\\) vì quên điều kiện \\(a\\ne0\\).", "steps": ["\\(2x^2-3&gt;0\\) có ẩn bậc hai; \\(x+y\\ge2\\) có hai ẩn; \\(0x+5\\le0\\) có \\(a=0\\).", "Chỉ \\(3x-4&lt;0\\) có dạng \\(ax+b&lt;0\\) với \\(a=3\\ne0\\)."], "solution": "", "concl": "Chọn C.", "note": "Điều kiện bắt buộc: một ẩn, bậc nhất, hệ số \\(a\\ne0\\).", "opts": ["\\(2x^2-3&gt;0\\)", "\\(0x+5\\le 0\\)", "\\(3x-4&lt;0\\)", "\\(x+y\\ge 2\\)"], "ans": 2}, {"q": "Số \\(x=-2\\) là một nghiệm của bất phương trình nào dưới đây?", "q2": "", "table": null, "extra_html": "", "hint": "Thay \\(x=-2\\) vào từng bất phương trình, xem khẳng định nào đúng.", "mistake": "Chọn D vì nghĩ \\(0&lt;0\\) là đúng.", "steps": ["A: \\(-2+3=1&gt;0\\) đúng.", "B: \\(-4+1=-3&gt;0\\) sai; C: \\(-3\\ge0\\) sai; D: \\(-6+6=0&lt;0\\) sai."], "solution": "", "concl": "Chọn A.", "note": "\\(x_0\\) là nghiệm khi thay vào được khẳng định đúng. Lưu ý \\(0&lt;0\\) là sai.", "opts": ["\\(x+3&gt;0\\)", "\\(2x+1&gt;0\\)", "\\(x-1\\ge 0\\)", "\\(3x+6&lt;0\\)"], "ans": 0}, {"q": "Cho bất phương trình \\(-2x+4&gt;0\\). Hệ số \\(a\\) và \\(b\\) của bất phương trình bậc nhất một ẩn \\(ax+b&gt;0\\) lần lượt là:", "q2": "", "table": null, "extra_html": "", "hint": "\\(a\\) là hệ số đứng trước \\(x\\) (kể cả dấu), \\(b\\) là hạng tử tự do.", "mistake": "Bỏ quên dấu trừ của hệ số \\(a\\).", "steps": ["So sánh \\(-2x+4&gt;0\\) với \\(ax+b&gt;0\\): \\(a=-2\\), \\(b=4\\)."], "solution": "", "concl": "Chọn B.", "note": "Hệ số luôn đi kèm dấu đứng trước nó.", "opts": ["\\(a=2;\\ b=4\\)", "\\(a=-2;\\ b=4\\)", "\\(a=4;\\ b=-2\\)", "\\(a=-2;\\ b=-4\\)"], "ans": 1}, {"q": "Nghiệm của bất phương trình \\(3x-9\\le 0\\) là:", "q2": "", "table": null, "extra_html": "", "hint": "Chuyển vế rồi chia hai vế cho số dương \\(3\\).", "mistake": "Đổi chiều bất đẳng thức khi chia cho số dương.", "steps": ["\\(3x-9\\le0\\Leftrightarrow 3x\\)\\({}\\le9\\Leftrightarrow x\\)\\({}\\le3\\)."], "solution": "", "concl": "Chọn A.", "note": "Chia hai vế cho số dương: giữ nguyên chiều.", "opts": ["\\(x\\le 3\\)", "\\(x\\ge 3\\)", "\\(x&lt;3\\)", "\\(x\\le -3\\)"], "ans": 0}, {"q": "Tập nghiệm của bất phương trình \\(-4x+12&lt;0\\) là:", "q2": "", "table": null, "extra_html": "", "hint": "Chuyển vế rồi chia cho hệ số của \\(x\\); chú ý hệ số âm.", "mistake": "Quên đổi chiều khi chia cho \\(-4\\), ra \\(x&lt;3\\).", "steps": ["\\(-4x+12&lt;0\\Leftrightarrow -4x&lt;-12\\)\\({}\\Leftrightarrow x&gt;3\\) (chia cho \\(-4\\), đổi chiều)."], "solution": "", "concl": "Chọn B.", "note": "Nhân/chia hai vế cho số âm thì phải đổi chiều bất phương trình.", "opts": ["\\(x&lt;3\\)", "\\(x&gt;3\\)", "\\(x&lt;-3\\)", "\\(x&gt;-3\\)"], "ans": 1}, {"q": "Tìm điều kiện của \\(m\\) để bất phương trình \\((m-2)x+5&gt;0\\) là bất phương trình bậc nhất một ẩn:", "q2": "", "table": null, "extra_html": "", "hint": "Hệ số của \\(x\\) phải khác \\(0\\).", "mistake": "Nhầm thành \\(m-2&gt;0\\) (do có dấu &gt; trong bất phương trình).", "steps": ["Cần \\(a=m-2\\ne0\\Leftrightarrow m\\ne2\\)."], "solution": "", "concl": "Chọn C.", "note": "Điều kiện bậc nhất chỉ là \\(a\\ne0\\), không cần \\(a&gt;0\\).", "opts": ["\\(m&gt;2\\)", "\\(m&lt;2\\)", "\\(m\\ne 2\\)", "\\(m\\ne -2\\)"], "ans": 2}, {"q": "Giá trị nguyên lớn nhất của \\(x\\) thỏa mãn bất phương trình \\(2(x-1)-3(x+2)&gt;-5\\) là:", "q2": "", "table": null, "extra_html": "", "hint": "Phá ngoặc, thu gọn rồi giải; nhớ \\(x=-3\\) có thỏa mãn dấu &gt; nghiêm ngặt không.", "mistake": "Chọn \\(x=-3\\) vì quên bất phương trình là dấu “&lt;” nghiêm ngặt.", "steps": ["\\(2x-2-3x-6&gt;-5\\)\\({}\\Leftrightarrow -x-8&gt;-5\\)\\({}\\Leftrightarrow -x&gt;3\\)\\({}\\Leftrightarrow x&lt;-3\\).", "Số nguyên lớn nhất nhỏ hơn \\(-3\\) là \\(-4\\)."], "solution": "", "concl": "Chọn B.", "note": "Với dấu &lt; nghiêm ngặt, giá trị biên không phải là nghiệm.", "opts": ["\\(x=-3\\)", "\\(x=-4\\)", "\\(x=-2\\)", "\\(x=-5\\)"], "ans": 1}, {"q": "Nghiệm của bất phương trình \\(\\dfrac{x-1}{2}+\\dfrac{x+2}{3}\\ge 2\\) là:", "q2": "", "table": null, "extra_html": "", "hint": "Quy đồng mẫu chung \\(6\\), nhân hai vế với \\(6\\).", "mistake": "Quên nhân vế phải với \\(6\\), hoặc sai dấu khi phá ngoặc.", "steps": ["Nhân hai vế với \\(6\\): \\(3(x-1)+2(x+2)\\ge12\\).", "\\(5x+1\\ge12\\Leftrightarrow 5x\\)\\({}\\ge11\\Leftrightarrow x\\)\\({}\\ge\\dfrac{11}{5}\\)."], "solution": "", "concl": "Chọn A.", "note": "Khử mẫu: nhân cả hai vế (kể cả vế không có phân số) với mẫu chung dương.", "opts": ["\\(x\\ge \\dfrac{11}{5}\\)", "\\(x\\ge \\dfrac{13}{5}\\)", "\\(x\\le \\dfrac{11}{5}\\)", "\\(x\\ge 1\\)"], "ans": 0}, {"q": "Bạn An có 150 000 đồng để mua vở và bút. Biết một chiếc bút giá 15 000 đồng, một quyển vở giá 8 000 đồng. Nếu An mua 2 chiếc bút thì số quyển vở tối đa An có thể mua là:", "q2": "", "table": null, "extra_html": "", "hint": "Gọi \\(x\\) là số quyển vở, lập bất phương trình tổng tiền \\(\\le 150\\,000\\).", "mistake": "Quên trừ tiền 2 chiếc bút, hoặc làm tròn lên.", "steps": ["\\(2\\cdot15\\,000+8\\,000x\\)\\({}\\le150\\,000\\Leftrightarrow 8\\,000x\\)\\({}\\le120\\,000\\Leftrightarrow x\\)\\({}\\le15\\).", "Vậy An mua tối đa 15 quyển vở."], "solution": "", "concl": "Chọn B.", "note": "Bài toán thực tế: lập bất phương trình, lấy nghiệm nguyên lớn nhất.", "opts": ["14 quyển.", "15 quyển.", "16 quyển.", "13 quyển."], "ans": 1}, {"q": "Căn bậc hai số học của \\(64\\) là:", "q2": "", "table": null, "extra_html": "", "hint": "Căn bậc hai số học là số không âm có bình phương bằng số đã cho.", "mistake": "Nhầm với “căn bậc hai” (gồm cả \\(8\\) và \\(-8\\)), hoặc lấy \\(64:2\\).", "steps": ["\\(8\\ge0\\) và \\(8^2=64\\) nên \\(\\sqrt{64}=8\\)."], "solution": "", "concl": "Chọn A.", "note": "Số \\(a&gt;0\\) có hai căn bậc hai \\(\\pm\\sqrt a\\), nhưng căn bậc hai số học chỉ là \\(\\sqrt a\\ge0\\).", "opts": ["\\(8\\).", "\\(-8\\).", "\\(8\\) và \\(-8\\).", "\\(32\\)."], "ans": 0}, {"q": "Số nào sau đây không có căn bậc hai?", "q2": "", "table": null, "extra_html": "", "hint": "Bình phương của một số thực có thể âm không?", "mistake": "Nghĩ \\(\\sqrt{-16}=-4\\).", "steps": ["Mọi \\(x^2\\ge0\\) nên số âm không có căn bậc hai.", "Vậy \\(-16\\) không có căn bậc hai."], "solution": "", "concl": "Chọn C.", "note": "Chỉ số không âm mới có căn bậc hai.", "opts": ["\\(0\\).", "\\(9\\).", "\\(-16\\).", "\\(0,25\\)."], "ans": 2}, {"q": "Biểu thức \\(\\sqrt{x-3}\\) xác định (có nghĩa) khi và chỉ khi:", "q2": "", "table": null, "extra_html": "", "hint": "\\(\\sqrt A\\) xác định khi \\(A\\ge0\\).", "mistake": "Chọn \\(x&gt;3\\) vì quên \\(\\sqrt0=0\\) vẫn xác định.", "steps": ["\\(x-3\\ge0\\Leftrightarrow x\\ge3\\)."], "solution": "", "concl": "Chọn B.", "note": "\\(\\sqrt A\\) có nghĩa \\(\\Leftrightarrow A\\ge0\\) (có dấu bằng).", "opts": ["\\(x&gt;3\\)", "\\(x\\ge 3\\)", "\\(x&lt;3\\)", "\\(x\\le 3\\)"], "ans": 1}, {"q": "Giá trị của biểu thức \\(\\sqrt{(-7)^2}-\\sqrt{3^2}\\) bằng:", "q2": "", "table": null, "extra_html": "", "hint": "Dùng \\(\\sqrt{A^2}=|A|\\).", "mistake": "Viết \\(\\sqrt{(-7)^2}=-7\\) nên ra \\(-10\\).", "steps": ["\\(\\sqrt{(-7)^2}=|-7|=7\\), \\(\\sqrt{3^2}=3\\).", "\\(7-3=4\\)."], "solution": "", "concl": "Chọn B.", "note": "\\(\\sqrt{A^2}=|A|\\), luôn không âm.", "opts": ["\\(-10\\).", "\\(4\\).", "\\(-4\\).", "\\(10\\)."], "ans": 1}, {"q": "Điều kiện xác định của căn thức bậc hai \\(\\sqrt{4-2x}\\) là:", "q2": "", "table": null, "extra_html": "", "hint": "Giải \\(4-2x\\ge0\\); chú ý chia cho số âm.", "mistake": "Quên đổi chiều khi chia cho \\(-2\\), ra \\(x\\ge2\\).", "steps": ["\\(4-2x\\ge0\\Leftrightarrow -2x\\)\\({}\\ge-4\\Leftrightarrow x\\)\\({}\\le2\\)."], "solution": "", "concl": "Chọn B.", "note": "Biểu thức dưới căn phải không âm; chia cho số âm thì đổi chiều.", "opts": ["\\(x\\ge 2\\)", "\\(x\\le 2\\)", "\\(x\\ge -2\\)", "\\(x\\le -2\\)"], "ans": 1}, {"q": "Rút gọn biểu thức \\(\\sqrt{(a-2)^2}\\) với \\(a&lt;2\\) ta được kết quả là:", "q2": "", "table": null, "extra_html": "", "hint": "\\(\\sqrt{A^2}=|A|\\); xét dấu của \\(a-2\\) khi \\(a&lt;2\\).", "mistake": "Bỏ căn và bình phương luôn, ra \\(a-2\\) (là số âm).", "steps": ["\\(\\sqrt{(a-2)^2}=|a-2|\\).", "Vì \\(a&lt;2\\) nên \\(a-2&lt;0\\), do đó \\(|a-2|=2-a\\)."], "solution": "", "concl": "Chọn B.", "note": "\\(|A|=A\\) khi \\(A\\ge0\\); \\(|A|=-A\\) khi \\(A&lt;0\\).", "opts": ["\\(a-2\\)", "\\(2-a\\)", "\\(a+2\\)", "\\(-a-2\\)"], "ans": 1}, {"q": "Tất cả các giá trị của \\(x\\) thỏa mãn \\(\\sqrt{x^2-6x+9}=4\\) là:", "q2": "", "table": null, "extra_html": "", "hint": "Nhận ra \\(x^2-6x+9\\) là một bình phương rồi dùng \\(\\sqrt{A^2}=|A|\\).", "mistake": "Bỏ trị tuyệt đối, chỉ lấy \\(x-3=4\\) nên thiếu nghiệm \\(x=-1\\).", "steps": ["\\(\\sqrt{(x-3)^2}\\)\\({}=4\\Leftrightarrow |x-3|\\)\\({}=4\\).", "\\(x-3=4\\Rightarrow x=7\\); \\(x-3=-4\\Rightarrow x=-1\\)."], "solution": "", "concl": "Chọn C.", "note": "\\(|A|=k\\ (k&gt;0)\\Leftrightarrow A=k\\) hoặc \\(A=-k\\).", "opts": ["\\(x=7\\)", "\\(x=-1\\)", "\\(x=7\\) hoặc \\(x=-1\\).", "\\(x=1\\) hoặc \\(x=-7\\)."], "ans": 2}, {"q": "Rút gọn biểu thức \\(A=\\sqrt{x^2+4x+4}+\\sqrt{x^2-6x+9}\\) với \\(-2\\le x\\le 3\\) ta được:", "q2": "", "table": null, "extra_html": "", "hint": "Viết mỗi biểu thức dưới căn thành bình phương, sau đó xét dấu trong đoạn \\([-2;3]\\).", "mistake": "Bỏ trị tuyệt đối mà không xét dấu: \\((x+2)+(x-3)=2x-1\\).", "steps": ["\\(A=|x+2|+|x-3|\\).", "Với \\(-2\\le x\\le3\\): \\(x+2\\ge0\\), \\(x-3\\le0\\).", "\\(A=(x+2)+(3-x)=5\\)."], "solution": "", "concl": "Chọn B.", "note": "Hằng đẳng thức \\(x^2\\pm2ax+a^2=(x\\pm a)^2\\) giúp đưa về \\(\\sqrt{A^2}=|A|\\).", "opts": ["\\(2x-1\\)", "\\(5\\)", "\\(-1\\)", "\\(1-2x\\)"], "ans": 1}, {"q": "Một mảnh vườn hình vuông có diện tích bằng \\(196\\ \\text{m}^2\\). Người ta muốn rào xung quanh mảnh vườn đó bằng lưới thép, biết cổng ra vào rộng \\(2\\) m không rào. Chiều dài lưới thép cần dùng là:", "q2": "", "table": null, "extra_html": "", "hint": "Cạnh hình vuông là căn bậc hai số học của diện tích; nhớ trừ phần cổng.", "mistake": "Quên trừ cổng (ra \\(56\\) m) hoặc cộng thêm cổng (ra \\(58\\) m).", "steps": ["Cạnh: \\(\\sqrt{196}=14\\) m; chu vi: \\(4\\cdot14=56\\) m.", "Lưới thép: \\(56-2=54\\) m."], "solution": "", "concl": "Chọn A.", "note": "Hình vuông diện tích \\(S\\) có cạnh \\(\\sqrt S\\).", "opts": ["\\(54\\) m.", "\\(56\\) m.", "\\(14\\) m.", "\\(58\\) m."], "ans": 0}], "p2": [{"q": "Xét tính đúng sai của các khẳng định sau về bất phương trình bậc nhất một ẩn:", "q2": "", "table": null, "extra_html": "", "hint": "Kiểm tra dấu quan hệ (=, &gt;, &lt;…), dấu của hệ số và quy tắc nhân với số âm.", "mistake": "Coi \\(5x-1=0\\) là bất phương trình; quên đổi chiều khi nhân với số âm.", "steps": ["a) Sai. Dấu “=” nên đây là phương trình, không phải bất phương trình.", "b) Đúng. \\(-x=(-1)\\cdot x\\), hệ số là \\(-1\\).", "c) Đúng. \\(2\\cdot0+3=3&gt;0\\).", "d) Sai. Nhân với số âm phải đổi chiều."], "solution": "", "concl": "S - Đ - Đ - S.", "note": "Nhân/chia với số âm: đổi chiều; với số dương: giữ chiều.", "items": ["Bất phương trình \\(5x-1=0\\) là bất phương trình bậc nhất một ẩn.", "Bất phương trình \\(-x+7\\ge0\\) có hệ số của ẩn \\(x\\) là \\(-1\\).", "Số \\(x=0\\) là nghiệm của bất phương trình \\(2x+3&gt;0\\).", "Khi nhân hai vế của một bất phương trình với một số âm, ta giữ nguyên chiều của bất phương trình."], "ans": [false, true, true, false]}, {"q": "Cho bất phương trình (1): \\(2x-6&lt;0\\) và bất phương trình (2): \\(-3x+9&gt;0\\). Xét các khẳng định sau:", "q2": "", "table": null, "extra_html": "", "hint": "Giải từng bất phương trình; với (2) chú ý hệ số âm.", "mistake": "Giải (2) quên đổi chiều nên ra \\(x&gt;3\\).", "steps": ["a) Đúng. \\(2x&lt;6\\Leftrightarrow x&lt;3\\).", "b) Sai. \\(-3x&gt;-9\\Leftrightarrow x&lt;3\\).", "c) Đúng. Cả hai có nghiệm \\(x&lt;3\\).", "d) Đúng. Số nguyên dương lớn nhất nhỏ hơn \\(3\\) là \\(2\\)."], "solution": "", "concl": "Đ - S - Đ - Đ.", "note": "Hai bất phương trình tương đương khi có cùng tập nghiệm.", "items": ["Nghiệm của bất phương trình (1) là \\(x&lt;3\\).", "Nghiệm của bất phương trình (2) là \\(x&gt;3\\).", "Hai bất phương trình (1) và (2) có cùng tập nghiệm.", "Số nguyên dương lớn nhất thỏa mãn cả hai bất phương trình trên là \\(x=2\\)."], "ans": [true, false, true, true]}, {"q": "Một hãng taxi có giá mở cửa là 12 000 đồng (cho 0,5 km đầu tiên) và mỗi km tiếp theo có giá 14 000 đồng. Gọi \\(x\\) (km) là tổng quãng đường khách hàng đi được \\((x&gt;0,5)\\). Xét tính đúng sai của các mệnh đề sau:", "q2": "", "table": null, "extra_html": "", "hint": "Phần quãng đường vượt quá là \\(x-0,5\\) km. Lập biểu thức tổng tiền rồi giải bất phương trình.", "mistake": "Tính phần vượt quá là \\(x\\) km; hoặc làm tròn lên thành 11 km.", "steps": ["a) Sai. Quãng đường vượt quá là \\(x-0,5\\) km nên tiền là \\(14\\,000(x-0,5)\\) đồng.", "b) Đúng. Cộng giá mở cửa với tiền phần vượt quá.", "c) Đúng. \\(12\\,000+14\\,000x-7\\,000\\)\\({}=14\\,000x+5\\,000\\)\\({}\\le150\\,000\\).", "d) Sai. \\(14\\,000x\\le145\\,000\\)\\({}\\Leftrightarrow x\\)\\({}\\le\\dfrac{145}{14}\\)\\({}\\approx10,36\\) nên không đi được 11 km."], "solution": "", "concl": "S - Đ - Đ - S.", "note": "Với điều kiện “không vượt quá”, kết quả chỉ được làm tròn xuống.", "items": ["Số tiền khách phải trả cho phần quãng đường vượt quá 0,5 km đầu tiên là \\(14\\,000x\\) (đồng).", "Tổng số tiền khách phải trả khi đi \\(x\\) (km) là \\(12\\,000+14\\,000(x-0,5)\\) (đồng).", "Nếu khách hàng có 150 000 đồng thì bất phương trình biểu diễn điều kiện quãng đường đi được là \\(14\\,000x+5\\,000\\le150\\,000\\).", "Với 150 000 đồng, khách hàng có thể đi được tối đa 11 km."], "ans": [false, true, true, false]}, {"q": "Xét tính đúng sai của các khẳng định sau về căn bậc hai:", "q2": "", "table": null, "extra_html": "", "hint": "Phân biệt căn bậc hai và căn bậc hai số học; nhớ hằng đẳng thức \\(\\sqrt{A^2}\\).", "mistake": "Cho rằng \\(\\sqrt{a^2}=a\\) với mọi \\(a\\).", "steps": ["a) Đúng. \\(5^2=(-5)^2=25\\).", "b) Đúng. \\(\\sqrt0=0\\).", "c) Sai. \\(-9&lt;0\\) nên \\(\\sqrt{-9}\\) không xác định.", "d) Sai. \\(\\sqrt{a^2}=|a|\\); chẳng hạn \\(\\sqrt{(-2)^2}=2\\ne-2\\)."], "solution": "", "concl": "Đ - Đ - S - S.", "note": "\\(\\sqrt{a^2}=|a|\\).", "items": ["Số \\(25\\) có hai căn bậc hai là \\(5\\) và \\(-5\\).", "Căn bậc hai số học của \\(0\\) là \\(0\\).", "\\(\\sqrt{-9}=-3\\).", "Với mọi số thực \\(a\\), ta luôn có \\(\\sqrt{a^2}=a\\)."], "ans": [true, true, false, false]}, {"q": "Cho biểu thức \\(P=\\sqrt{2x-6}\\). Xét tính đúng sai của các mệnh đề sau:", "q2": "", "table": null, "extra_html": "", "hint": "Điều kiện xác định: \\(2x-6\\ge0\\). Tính cẩn thận khi thay \\(x=5\\).", "mistake": "Thay \\(x=5\\) ra \\(2x-6=4\\) rồi quên lấy căn.", "steps": ["a) Đúng. \\(2x-6\\ge0\\Leftrightarrow x\\ge3\\).", "b) Sai. \\(P=\\sqrt{10-6}=\\sqrt4=2\\).", "c) Đúng. Mọi số nguyên \\(x\\ge3\\) đều thỏa mãn.", "d) Đúng. Căn bậc hai số học luôn không âm."], "solution": "", "concl": "Đ - S - Đ - Đ.", "note": "\\(\\sqrt A\\ge0\\) với mọi \\(A\\ge0\\).", "items": ["Biểu thức \\(P\\) xác định khi \\(x\\ge3\\).", "Tại \\(x=5\\), giá trị của biểu thức \\(P\\) là \\(4\\).", "Có vô số giá trị nguyên của \\(x\\) để biểu thức \\(P\\) có nghĩa.", "Giá trị của \\(P\\) luôn không âm với mọi \\(x\\ge3\\)."], "ans": [true, false, true, true]}, {"q": "Cho biểu thức \\(M=\\sqrt{x^2-4x+4}-2x+1\\). Xét tính đúng sai của các khẳng định sau:", "q2": "", "table": null, "extra_html": "", "hint": "\\(x^2-4x+4=(x-2)^2\\). Xét dấu \\(x-2\\) khi bỏ trị tuyệt đối.", "mistake": "Thay \\(x=-1\\) mà tính \\(|x-2|=-3\\), hoặc sai dấu ở \\(-2x\\).", "steps": ["a) Đúng. \\((x-2)^2\\ge0\\) với mọi \\(x\\).", "b) Đúng. \\(\\sqrt{(x-2)^2}=|x-2|\\).", "c) Đúng. Với \\(x\\ge2\\): \\(M=x-2-2x+1=-x-1\\).", "d) Đúng. \\(M=|-3|+2+1=6\\)."], "solution": "", "concl": "Đ - Đ - Đ - Đ.", "note": "Biểu thức dưới căn là bình phương thì căn luôn xác định.", "items": ["Biểu thức \\(M\\) xác định với mọi giá trị thực của \\(x\\).", "Có thể viết lại \\(M=|x-2|-2x+1\\).", "Khi \\(x\\ge2\\), biểu thức \\(M\\) rút gọn thành \\(-x-1\\).", "Khi \\(x=-1\\), giá trị của biểu thức \\(M\\) bằng \\(6\\)."], "ans": [true, true, true, true]}], "p3": [{"q": "Tìm nghiệm của bất phương trình bậc nhất một ẩn: \\(5x-20&gt;0\\).<br><i>(Ghi kết quả dạng x&gt;a hoặc x&lt;a, ví dụ: x&gt;1)<\/i>", "q2": "", "table": null, "extra_html": "", "hint": "Chuyển \\(-20\\) sang vế phải rồi chia cho \\(5\\).", "mistake": "Đổi chiều khi chia cho số dương.", "steps": ["\\(5x&gt;20\\Leftrightarrow x&gt;4\\)."], "solution": "", "concl": "Đáp số: x &gt; 4.", "note": "Chia cho số dương giữ nguyên chiều.", "ans": "x>4", "accept": ["x > 4"]}, {"q": "Có bao nhiêu số nguyên dương \\(x\\) thỏa mãn bất phương trình \\(3x-14&lt;0\\)?", "q2": "", "table": null, "extra_html": "", "hint": "Giải ra \\(x&lt;\\dfrac{14}{3}\\), rồi đếm các số nguyên dương.", "mistake": "Tính cả số \\(0\\) hoặc số \\(5\\).", "steps": ["\\(3x&lt;14\\Leftrightarrow x&lt;\\dfrac{14}{3}\\)\\({}\\approx4,67\\).", "Số nguyên dương: \\(1;2;3;4\\) — có \\(4\\) số."], "solution": "", "concl": "Đáp số: 4.", "note": "Số nguyên dương bắt đầu từ \\(1\\).", "ans": "4", "accept": []}, {"q": "Trong một kì thi gồm 20 câu trắc nghiệm, mỗi câu trả lời đúng được cộng 5 điểm, mỗi câu trả lời sai bị trừ 2 điểm, câu không trả lời được 0 điểm. Một học sinh đã làm hết cả 20 câu và đạt tổng điểm ít nhất là 75 điểm. Hỏi học sinh đó phải trả lời đúng ít nhất bao nhiêu câu?", "q2": "", "table": null, "extra_html": "", "hint": "Gọi \\(x\\) là số câu đúng thì có \\(20-x\\) câu sai. Lập bất phương trình tổng điểm \\(\\ge75\\).", "mistake": "Làm tròn xuống \\(16\\) — nhưng \\(16\\) câu đúng chỉ được \\(72\\) điểm.", "steps": ["\\(5x-2(20-x)\\ge75\\)\\({}\\Leftrightarrow 7x\\)\\({}\\ge115\\Leftrightarrow x\\)\\({}\\ge\\dfrac{115}{7}\\)\\({}\\approx16,43\\).", "\\(x\\) nguyên nên \\(x\\ge17\\). Kiểm tra: \\(17\\) đúng, \\(3\\) sai được \\(85-6=79\\) điểm."], "solution": "", "concl": "Đáp số: 17.", "note": "Điều kiện “ít nhất” thì làm tròn lên.", "ans": "17", "accept": []}, {"q": "Tính giá trị của biểu thức: \\(\\sqrt{121}-\\sqrt{49}\\).", "q2": "", "table": null, "extra_html": "", "hint": "Tìm số không âm có bình phương lần lượt là \\(121\\) và \\(49\\).", "mistake": "Tính \\(\\sqrt{121-49}=\\sqrt{72}\\).", "steps": ["\\(\\sqrt{121}=11\\), \\(\\sqrt{49}=7\\).", "\\(11-7=4\\)."], "solution": "", "concl": "Đáp số: 4.", "note": "\\(\\sqrt a-\\sqrt b\\ne\\sqrt{a-b}\\).", "ans": "4", "accept": []}, {"q": "Tìm giá trị nguyên nhỏ nhất của \\(x\\) để căn thức \\(\\sqrt{3x+7}\\) có nghĩa.", "q2": "", "table": null, "extra_html": "", "hint": "Giải \\(3x+7\\ge0\\) rồi tìm số nguyên nhỏ nhất thỏa mãn.", "mistake": "Lấy \\(-3\\) vì làm tròn \\(-\\dfrac73\\approx-2,33\\) xuống.", "steps": ["\\(3x+7\\ge0\\Leftrightarrow x\\)\\({}\\ge-\\dfrac73\\approx-2,33\\).", "Số nguyên nhỏ nhất thỏa mãn là \\(-2\\)."], "solution": "", "concl": "Đáp số: −2.", "note": "Với số âm, \\(-2&gt;-2,33&gt;-3\\).", "ans": "-2", "accept": ["−2"]}, {"q": "Tìm tổng tất cả các giá trị của \\(x\\) thỏa mãn phương trình: \\(\\sqrt{4x^2-12x+9}=5\\).", "q2": "", "table": null, "extra_html": "", "hint": "\\(4x^2-12x+9=(2x-3)^2\\), đưa về phương trình chứa trị tuyệt đối.", "mistake": "Chỉ lấy \\(2x-3=5\\), thiếu nghiệm âm.", "steps": ["\\(|2x-3|=5\\).", "\\(2x-3=5\\Rightarrow x=4\\); \\(2x-3=-5\\Rightarrow x=-1\\).", "Tổng: \\(4+(-1)=3\\)."], "solution": "", "concl": "Đáp số: 3.", "note": "\\(\\sqrt{A^2}=k\\Leftrightarrow |A|=k\\).", "ans": "3", "accept": []}], "p4": []};
+const L = 'ABCDEFGH', K = 'abcdefgh';
+const S = []; // state per question
+const main = document.getElementById('main');
+document.getElementById('ttl').textContent = D.title;
+document.getElementById('sub').textContent = D.sub||''; if(!D.sub) document.getElementById('sub').remove();
+
+function el(tag, cls, html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function stem(q, n){
+  let h = '<span class="qn sans">Câu '+n+':</span> '+q.q;
+  if(q.img) h += '<img class="fig" src="'+q.img+'" alt="Hình vẽ">';
+  if(q.table){ h += '<table class="tb"><tr>'+q.table.header.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+q.table.rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'; }
+  if(q.extra_html) h += q.extra_html;
+  if(q.q2) h += '<div>'+q.q2+'</div>';
+  return el('div','stem',h);
+}
+function solHtml(q, plain){
+  const st = q.steps&&q.steps.length ? (plain ? q.steps.map(s=>'<div class="es">'+s+'</div>').join('') : '<ol>'+q.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>') : '';
+  return st+(q.solution?'<div>'+q.solution+'</div>':'')+(q.sol_img?'<img class="fig" src="'+q.sol_img+'" alt="Hình minh hoạ lời giải">':'')+(q.concl?'<div><b>'+q.concl+'</b></div>':'');
+}
+function boxes(q){
+  const w = el('div');
+  const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+q.hint);
+  const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+  const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải chi tiết</div>'+solHtml(q));
+  const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+  if(!q.mistake) mis.dataset.empty=1; if(!q.note) note.dataset.empty=1;
+  w.append(hint,mis,sol,note);
+  return {w,hint,mis,sol,note};
+}
+function section(title, list, type, start){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans',title));
+  list.forEach((q,i)=>{
+    const card = el('div','q'); const n=i+(start||1);
+    card.appendChild(stem(q,n));
+    const st = {type,q,card,tries:0,locked:false,result:null};
+    if(type==='mc'){
+      const box = el('div','opts'); st.opts=[];
+      q.opts.forEach((o,j)=>{
+        const lab = el('label','opt','<input type="radio" name="mc'+i+'"><span class="lb sans">'+L[j]+'.</span><span>'+o+'</span>');
+        lab.onclick=()=>{ if(st.locked) return; st.sel=j; st.opts.forEach((x,k)=>x.classList.toggle('sel',k===j)); };
+        st.opts.push(lab); box.appendChild(lab);
+      });
+      card.appendChild(box);
+    } else if(type==='tf'){
+      const t = el('table','tf'); st.sel=q.items.map(()=>null); st.btns=[];
+      q.items.forEach((it,j)=>{
+        const tr = el('tr'); tr.appendChild(el('td','k sans',K[j]+')')); tr.appendChild(el('td','st','<div class="sx">'+it+'</div>'));
+        const td = el('td','b sans'); const bs=[];
+        [['Đúng',true],['Sai',false]].forEach(([txt,v])=>{
+          const b = el('button','tfb',txt); b.type='button';
+          b.onclick=()=>{ if(st.locked) return; st.sel[j]=v; bs.forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); };
+          b.val=v; bs.push(b); td.appendChild(b);
+        });
+        st.btns.push(bs); tr.appendChild(td); t.appendChild(tr);
+      });
+      card.appendChild(t);
+    } else {
+      const w = el('div','sa sans','<span>Đáp số:</span>'); const inp = el('input'); inp.placeholder='Nhập kết quả';
+      inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(st); });
+      st.inp=inp; w.appendChild(inp); card.appendChild(w);
+    }
+    const act = el('div','act sans');
+    const bc = el('button','btn','Kiểm tra đáp án'); bc.onclick=()=>check(st);
+    const bv = el('button','btn ghost hidden','Xem lời giải'); bv.onclick=()=>{ const show = st.bx.sol.classList.contains('hidden'); [st.bx.sol,st.bx.note].forEach(x=>x.classList.toggle('hidden',!show || !!x.dataset.empty)); bv.textContent = show?'Ẩn lời giải':'Xem lời giải'; };
+    const msg = el('span','msg');
+    act.append(bc,bv,msg); card.appendChild(act);
+    st.bc=bc; st.bv=bv; st.msg=msg;
+    st.bx = boxes(q); card.appendChild(st.bx.w);
+    S.push(st); main.appendChild(card);
+  });
+}
+function norm(s){ return String(s).trim().replace(/\s+/g,'').replace(',', '.'); }
+function isRight(st){
+  const q=st.q;
+  if(st.type==='mc') return st.sel===q.ans;
+  if(st.type==='tf') return st.sel.every((v,j)=>v===q.ans[j]);
+  const a=norm(st.inp.value); if(a==='') return false;
+  return [q.ans].concat(q.accept||[]).some(t=>{ const b=norm(t); if(a===b) return true;
+    const x=parseFloat(a), y=parseFloat(b); return /^-?\d+(\.\d+)?$/.test(a) && /^-?\d+(\.\d+)?$/.test(b) && Math.abs(x-y)<1e-9; });
+}
+function empty(st){
+  if(st.type==='mc') return st.sel==null;
+  if(st.type==='tf') return st.sel.some(v=>v===null);
+  return norm(st.inp.value)==='';
+}
+function reveal(st){ // mark correct answers
+  const q=st.q;
+  if(st.type==='mc'){ st.opts.forEach((o,k)=>{ o.classList.remove('sel'); if(k===q.ans) o.classList.add('right'); else if(k===st.sel) o.classList.add('wrong'); }); }
+  else if(st.type==='tf'){ st.btns.forEach((bs,j)=>bs.forEach(b=>{ b.classList.remove('sel'); if(b.val===q.ans[j]) b.classList.add('right'); else if(st.sel[j]===b.val) b.classList.add('wrong'); })); }
+  else { st.inp.classList.add(isRight(st)?'right':'wrong'); }
+}
+function lock(st, ok){
+  st.locked=true; st.result=ok; st.bc.disabled=true; st.bc.textContent='Đã chấm';
+  if(st.inp) st.inp.disabled=true;
+  st.card.classList.add(ok?'done-ok':'done-bad'); st.bx.hint.classList.add('hidden');
+  reveal(st);
+  if(ok){ st.msg.className='msg ok'; st.msg.textContent='✔ Chính xác!'; st.bv.classList.remove('hidden'); }
+  else {
+    st.msg.className='msg bad';
+    st.msg.textContent = '✘ Chưa đúng. ' + (st.type==='sa' ? 'Đáp số đúng: '+String(st.q.ans).replace('.',',') : st.type==='mc' ? 'Đáp án đúng: '+L[st.q.ans] : 'Đáp án: '+st.q.ans.map((v,j)=>K[j]+') '+(v?'Đ':'S')).join('  '));
+    [st.bx.mis,st.bx.sol,st.bx.note].forEach(x=>{ if(!x.dataset.empty) x.classList.remove('hidden'); });
+  }
+  update();
+}
+function check(st){
+  if(st.locked) return;
+  if(empty(st)){ st.msg.className='msg hint'; st.msg.textContent = st.type==='tf'?'Hãy chọn Đúng/Sai cho tất cả các ý.':'Hãy chọn/nhập đáp án trước khi kiểm tra.'; return; }
+  const ok=isRight(st);
+  if(ok) return lock(st,true);
+  st.tries++;
+  if(st.tries===1){
+    st.msg.className='msg hint'; st.msg.textContent='Chưa đúng - xem gợi ý rồi thử lại.';
+    st.bx.hint.classList.remove('hidden'); st.bc.textContent='Kiểm tra lại (còn 1 lần)';
+  } else lock(st,false);
+}
+function update(){
+  const ok=S.filter(s=>s.result===true).length, bad=S.filter(s=>s.result===false).length;
+  document.getElementById('cOk').textContent=ok; document.getElementById('cBad').textContent=bad;
+  
+  return {ok,bad};
+}
+section('Phần I. Trắc nghiệm nhiều phương án lựa chọn', D.p1, 'mc', D.start_number);
+section('Phần II. Trắc nghiệm đúng sai', D.p2, 'tf');
+section('Phần III. Trắc nghiệm trả lời ngắn', D.p3, 'sa');
+function essaySection(list){
+  if(!list || !list.length) return;
+  main.appendChild(el('h2','sans','Phần IV. Tự luận <span class="tag">(tự làm rồi đối chiếu hướng dẫn giải - không tính vào số câu đúng/sai)</span>'));
+  list.forEach((q,i)=>{
+    const card = el('div','q essay');
+    const st = stem(q,i+1);
+    (q.parts||[]).forEach((pt,j)=>{ st.appendChild(el('div','ep','<b class="sans">'+K[j]+')</b> '+pt.text+(pt.points?' <span class="pt sans">('+pt.points+' điểm)</span>':''))); });
+    card.appendChild(st);
+    const ta = el('textarea','draft'); ta.placeholder='Nháp bài làm ở đây (không chấm điểm)…'; card.appendChild(ta);
+    const act = el('div','act sans'); card.appendChild(act);
+    const hint = el('div','box hint hidden','<div class="t sans">💡 Gợi ý</div>'+(q.hint||''));
+    const mis = el('div','box mis hidden','<div class="t sans">⚠️ Lỗi sai thường gặp</div>'+(q.mistake||''));
+    const sol = el('div','box sol hidden','<div class="t sans">📘 Hướng dẫn giải</div>'+solHtml(q,true));
+    const note = el('div','box note hidden','<div class="t sans">📌 Ghi nhớ</div>'+(q.note||''));
+    if(q.hint){ const bh = el('button','btn ghost','💡 Gợi ý'); bh.onclick=()=>{ const sh=hint.classList.toggle('hidden'); bh.textContent = sh?'💡 Gợi ý':'Ẩn gợi ý'; }; act.appendChild(bh); }
+    const bs2 = el('button','btn','Xem hướng dẫn giải');
+    bs2.onclick=()=>{ const show = sol.classList.contains('hidden'); sol.classList.toggle('hidden',!show); if(q.mistake) mis.classList.toggle('hidden',!show); if(q.note) note.classList.toggle('hidden',!show); bs2.textContent = show?'Ẩn hướng dẫn giải':'Xem hướng dẫn giải'; };
+    act.appendChild(bs2);
+    card.append(hint,mis,sol,note);
+    main.appendChild(card);
+  });
+}
+essaySection(D.p4);
+const sub = el('div','submit sans'); const bs = el('button','btn','Nộp bài'); sub.appendChild(bs); main.appendChild(sub);
+const res = el('div','sans hidden'); res.id='result'; main.appendChild(res);
+bs.onclick=()=>{
+  S.forEach(st=>{ if(!st.locked) lock(st, !empty(st) && isRight(st)); });
+  const r=update(); bs.disabled=true;
+  res.innerHTML='<div style="font-size:18px;font-weight:700;margin-bottom:6px">Kết quả</div>Số câu đúng: <b style="color:var(--ok)">'+r.ok+'</b> / '+S.length+'<br>Số câu sai: <b style="color:var(--bad)">'+r.bad+'</b>'+(D.p4&&D.p4.length?'<div style="margin-top:8px;color:var(--mute);font-size:14px">Phần IV (tự luận): tự đối chiếu với hướng dẫn giải.</div>':'');
+  res.classList.remove('hidden'); res.scrollIntoView({behavior:'smooth',block:'center'});
+};
+update(); layout();
+function fits(box){ return [...box.children].every(o=>o.scrollWidth<=o.clientWidth+1); }
+function layout(){ document.querySelectorAll('.opts').forEach(box=>{ box.classList.remove('c2','c1'); if(fits(box)) return; box.classList.add('c2'); if(fits(box)) return; box.classList.remove('c2'); box.classList.add('c1'); }); }
+window.addEventListener('resize',layout);
+function typeset(){ if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().then(layout); }
+document.getElementById('mj').addEventListener('load',()=>{ MathJax.startup.promise.then(typeset); });
+</script>
+</body>
+</html>
