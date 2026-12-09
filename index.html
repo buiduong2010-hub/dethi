@@ -14,10 +14,14 @@
         h1 a { color: inherit; text-decoration: none; }
         
         nav { background: var(--primary); display: flex; justify-content: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .nav-container { display: flex; list-style: none; margin: 0; padding: 0; width: 100%; max-width: 1400px; }
+        .nav-container { display: flex; list-style: none; margin: 0; padding: 0; width: 100%; max-width: 1800px; }
         .nav-item { position: relative; flex: 1; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); }
         .nav-item:last-child { border-right: none; }
-        .nav-link { display: block; padding: 18px 5px; color: white; text-decoration: none; font-weight: 700; font-size: 16px; transition: 0.3s; cursor: pointer; user-select: none; }
+        .nav-item:nth-last-child(-n+2) .dropdown { left: auto; right: 0; transform: none; }
+        .nav-item:first-child .dropdown { left: 0; transform: none; }
+        @media (max-width: 1500px) and (min-width: 801px) { .nav-link { font-size: 14px; padding: 18px 2px; } }
+        @media (max-width: 1150px) and (min-width: 801px) { .nav-container { flex-wrap: wrap; } .nav-item { flex: 1 0 15%; border-bottom: 1px solid rgba(255,255,255,0.1); } }
+        .nav-link { display: block; padding: 18px 5px; color: white; text-decoration: none; font-weight: 700; font-size: 16px; transition: 0.3s; cursor: pointer; user-select: none; white-space: nowrap; }
         .nav-link:hover, .nav-item.active > .nav-link { background: var(--accent); }
 
         .dropdown { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: white; width: 280px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); display: none; text-align: left; border-radius: 0 0 12px 12px; padding: 10px 0; max-height: 80vh; overflow-y: auto; }
@@ -139,7 +143,7 @@
         <div class="nav-item">
             <a class="nav-link" onclick="toggleDropdown(this)">📝 TOÁN 9</a>
             <div class="dropdown">
-                <div class="sub-header">📍 Ôn tập – Tuyển sinh lớp 10</div>
+                <div class="sub-header">📍 Toán 9 – Ôn thi vào 10</div>
                 <!-- toan9:START -->
                 <a href="#" class="menu-link">📄 Tài liệu ôn thi vào 10</a>
                 <!-- toan9:END -->
@@ -224,6 +228,31 @@
                 <!-- dgnl:END -->
             </div>
         </div>
+        <div class="nav-item">
+            <a class="nav-link" onclick="toggleDropdown(this)">🌐 NGOẠI NGỮ</a>
+            <div class="dropdown">
+                <div class="sub-header">📍 Ngoại ngữ</div>
+                <!-- ngoaingu:START -->
+                <a href="#" class="menu-link">🇬🇧 Tiếng Anh 6</a>
+                <a href="#" class="menu-link">🇬🇧 Tiếng Anh 7</a>
+                <a href="#" class="menu-link">🇬🇧 Tiếng Anh 8</a>
+                <a href="#" class="menu-link">🇬🇧 Tiếng Anh 9</a>
+                <a href="#" class="menu-link">🇬🇧 Tiếng Anh THPT</a>
+                <a href="#" class="menu-link">📘 Từ vựng Toán bằng tiếng Anh</a>
+                <!-- ngoaingu:END -->
+            </div>
+        </div>
+        <div class="nav-item">
+            <a class="nav-link" onclick="toggleDropdown(this)">🏆 CÁC BÀI THI</a>
+            <div class="dropdown">
+                <div class="sub-header">📍 Các bài thi</div>
+                <!-- cacbaithi:START -->
+                <a href="#" class="menu-link">📝 Kiểm tra online – Toán (có gửi điểm)</a>
+                <a href="#" class="menu-link">🔬 Vật lí</a>
+                <a href="#" class="menu-link">🏆 Thi học sinh giỏi – Olympic</a>
+                <!-- cacbaithi:END -->
+            </div>
+        </div>
     </div>
 </nav>
 
@@ -235,7 +264,7 @@
     <label>Mục</label>
     <select id="adm_sec">
         <option value="tnthpt">📜 TN-THPT</option>
-        <option value="dgnl">🚀 ĐGNL</option>
+        <option value="dgnl">🚀 ĐGNL</option><option value="ngoaingu">🌐 Ngoại ngữ (theo nhóm)</option><option value="cacbaithi">🏆 Các bài thi (theo nhóm)</option>
         <option value="toan6">📗 Toán 6 (theo chương)</option><option value="toan7">📘 Toán 7 (theo chương)</option><option value="toan8">📙 Toán 8 (theo chương)</option><option value="toan9">📝 Toán 9</option>
         <option value="toan10">🎓 Toán 10 (theo chương)</option>
         <option value="toan11">🎓 Toán 11 (theo chương)</option>
@@ -257,7 +286,7 @@
         <div id="adm_moveTxt" style="font-weight:600;margin-bottom:8px"></div>
         <select id="adm_mvSec">
             <option value="tnthpt">📜 TN-THPT</option>
-            <option value="dgnl">🚀 ĐGNL</option>
+            <option value="dgnl">🚀 ĐGNL</option><option value="ngoaingu">🌐 Ngoại ngữ (theo nhóm)</option><option value="cacbaithi">🏆 Các bài thi (theo nhóm)</option>
             <option value="toan6">📗 Toán 6 (theo chương)</option><option value="toan7">📘 Toán 7 (theo chương)</option><option value="toan8">📙 Toán 8 (theo chương)</option><option value="toan9">📝 Toán 9</option>
             <option value="toan10">🎓 Toán 10 (theo chương)</option>
             <option value="toan11">🎓 Toán 11 (theo chương)</option>
@@ -323,8 +352,8 @@
     }
 
     /* ===== MENU TỪ de.json ===== */
-    const KEYS = ['toan6','toan7','toan8','toan9','toan10','toan11','toan12','tnthpt','dgnl'];
-    const CHAPTER = { toan6:1, toan7:1, toan8:1, toan9:1, toan10:1, toan11:1, toan12:1, tnthpt:1 };
+    const KEYS = ['toan6','toan7','toan8','toan9','toan10','toan11','toan12','tnthpt','dgnl','ngoaingu','cacbaithi'];
+    const CHAPTER = { toan6:1, toan7:1, toan8:1, toan9:1, toan10:1, toan11:1, toan12:1, tnthpt:1, ngoaingu:1, cacbaithi:1 };
     const NEWEST_TOP = { tnthpt:1 };  // mục này: đề mới đăng lên đầu nhóm
     const dropdowns = () => document.querySelectorAll('nav .nav-item .dropdown');
     let staticData = {};

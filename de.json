@@ -167,126 +167,138 @@
  ],
  "toan9": [
   [
-   "toan9/9-hk1-de-kiem-tra-thu-so-03.html",
-   "📍 Ôn tập học kì I",
+   "toan9/9-cd04-giai-bai-toan-bang-cach-lap-he-phuong-trinh.html",
+   "📚 Chuyên đề",
    [
     [
+     "toan9/9-cd04-giai-bai-toan-bang-cach-lap-he-phuong-trinh.html",
+     "📄 Chuyên đề 4: Giải bài toán bằng cách lập hệ phương trình"
+    ],
+    [
+     "toan9/9-cd06-bat-dang-thuc-va-bat-phuong-trinh-bac-nhat.html",
+     "📄 Chuyên đề 6: Bất đẳng thức và bất phương trình bậc nhất"
+    ],
+    [
+     "toan9/9-cd07-can-thuc-va-cac-phep-toan-can-thuc.html",
+     "📄 Chuyên đề 7: Căn thức và các phép toán căn thức"
+    ],
+    [
+     "toan9/9-cd08-ti-so-luong-giac-va-ung-dung.html",
+     "📄 Chuyên đề 8: Tỉ số lượng giác và ứng dụng"
+    ],
+    [
+     "toan9/9-cd09-duong-tron-cung-day-cung-goc-noi-tiep.html",
+     "📄 Chuyên đề 9: Đường tròn. Cung, dây cung, góc nội tiếp, góc ở tâm"
+    ],
+    [
+     "toan9/9-cd10-vi-tri-tuong-doi-duong-thang-va-duong-tron.html",
+     "📄 Chuyên đề 10: Vị trí tương đối của đường thẳng và đường tròn"
+    ],
+    [
+     "toan9/9-cd11-vi-tri-tuong-doi-cua-hai-duong-tron.html",
+     "📄 Chuyên đề 11: Vị trí tương đối của hai đường tròn"
+    ],
+    [
+     "toan9/9-cd12-phuong-trinh-bac-hai-va-he-thuc-vi-et.html",
+     "📄 Chuyên đề 12: Phương trình bậc hai và hệ thức Vi-ét"
+    ],
+    [
+     "toan9/9-cd13-ham-so-y-ax2-va-bai-toan-tuong-giao.html",
+     "📄 Chuyên đề 13: Hàm số y = ax² (a ≠ 0) và bài toán tương giao"
+    ],
+    [
+     "toan9/9-cd14-giai-bai-toan-bang-cach-lap-phuong-trinh.html",
+     "📄 Chuyên đề 14: Giải bài toán bằng cách lập phương trình"
+    ],
+    [
+     "toan9/9-cd15-mot-so-yeu-to-thong-ke.html",
+     "📄 Chuyên đề 15: Một số yếu tố thống kê"
+    ],
+    [
+     "toan9/9-cd16-mot-so-yeu-to-xac-suat.html",
+     "📄 Chuyên đề 16: Một số yếu tố xác suất"
+    ],
+    [
+     "toan9/9-cd17-duong-tron-noi-tiep-va-ngoai-tiep.html",
+     "📄 Chuyên đề 17: Đường tròn nội tiếp và đường tròn ngoại tiếp"
+    ],
+    [
+     "toan9/9-cd18-da-giac-deu-va-phep-quay.html",
+     "📄 Chuyên đề 18: Đa giác đều. Phép quay"
+    ],
+    [
+     "toan9/9-cd19-hinh-khoi-trong-thuc-tien.html",
+     "📄 Chuyên đề 19: Hình khối trong thực tiễn"
+    ],
+    [
+     "toan9/9-cd20-tu-giac-noi-tiep.html",
+     "📄 Chuyên đề 20: Tứ giác nội tiếp"
+    ]
+   ]
+  ],
+  [
+   "toan9/9-hk1-de-so-01.html",
+   "⭐ Ôn tập – Kiểm tra học kì I",
+   [
+    [
+     "toan9/9-hk1-de-so-01.html",
+     "📝 Đề số 01 – Kiểm tra học kì I"
+    ],
+    [
+     "toan9/9-hk1-de-so-02.html",
+     "📝 Đề số 02 – Kiểm tra học kì I"
+    ],
+    [
+     "toan9/9-hk1-de-so-03.html",
+     "📝 Đề số 03 – Kiểm tra học kì I"
+    ],
+    [
+     "toan9/9-hk1-de-so-04.html",
+     "📝 Đề số 04 – Kiểm tra học kì I"
+    ],
+    [
+     "toan9/9-hk1-de-so-05.html",
+     "📝 Đề số 05 – Kiểm tra học kì I"
+    ],
+    [
+     "toan9/9-hk1-de-so-06.html",
+     "📝 Đề số 06 – Kiểm tra học kì I"
+    ],
+    [
+     "toan9/9-hk1-de-so-07.html",
+     "📝 Đề số 07 – Kiểm tra học kì I"
+    ],
+    [
+     "toan9/9-hk1-de-so-08.html",
+     "📝 Đề số 08 – Kiểm tra học kì I"
+    ],
+    [
+     "toan9/9-hk1-de-so-09.html",
+     "📝 Đề số 09 – Kiểm tra học kì I"
+    ],
+    [
+     "toan9/9-hk1-de-so-10.html",
+     "📝 Đề số 10 – Kiểm tra học kì I"
+    ],
+    [
      "toan9/9-hk1-de-kiem-tra-thu-so-03.html",
-     "📝 Đề kiểm tra thử cuối kì I – Đề số 03"
+     "📝 Đề kiểm tra thử cuối kì I (bộ 2) – Số 03"
     ],
     [
      "toan9/9-hk1-de-on-thi-so-04-phu-tho.html",
-     "📝 Đề ôn thi học kì I – Đề số 04 (Phú Thọ)"
-    ],
-    [
-     "toan9/De-so-01-HK1-Toan-9.html",
-     "📄 De so 01 - HK1 Toan 9"
-    ],
-    [
-     "toan9/De-so-02-HK1-Toan-9.html",
-     "📄 De so 02 - HK1 Toan 9"
-    ],
-    [
-     "toan9/De-so-03-HK1-Toan-9.html",
-     "📄 De so 03 - HK1 Toan 9"
-    ],
-    [
-     "toan9/De-so-04-HK1-Toan-9.html",
-     "📄 De so 04 - HK1 Toan 9"
-    ],
-    [
-     "toan9/De-so-05-HK1-Toan-9.html",
-     "📄 De so 05 - HK1 Toan 9"
-    ],
-    [
-     "toan9/De-so-06-HK1-Toan-9.html",
-     "📄 De so 06 - HK1 Toan 9"
-    ],
-    [
-     "toan9/De-so-07-HK1-Toan-9.html",
-     "📄 De so 07 - HK1 Toan 9"
-    ],
-    [
-     "toan9/De-so-08-HK1-Toan-9.html",
-     "📄 De so 08 - HK1 Toan 9"
-    ],
-    [
-     "toan9/De-so-09-HK1-Toan-9.html",
-     "📄 De so 09 - HK1 Toan 9"
-    ],
-    [
-     "toan9/De-so-10-HK1-Toan-9.html",
-     "📄 De so 10 - HK1 Toan 9"
-    ],
-    [
-     "toan9/Chuyen-de-4-Giai-bai-toan-bang-cach-lap-he-phuong-trinh.html",
-     "📄 Chuyen de 4 - Giai bai toan bang cach lap he phuong trinh"
-    ],
-    [
-     "toan9/Chuyen-de-6-Bat-dang-thuc-va-bat-phuong-trinh-bac-nhat.html",
-     "📄 Chuyen de 6 - Bat dang thuc va bat phuong trinh bac nhat"
-    ],
-    [
-     "toan9/Chuyen-de-7-Can-thuc-va-cac-phep-toan-can-thuc.html",
-     "📄 Chuyen de 7 - Can thuc va cac phep toan can thuc"
-    ],
-    [
-     "toan9/Chuyen-de-8-Ti-so-luong-giac-va-ung-dung.html",
-     "📄 Chuyen de 8 - Ti so luong giac va ung dung"
-    ],
-    [
-     "toan9/Chuyen-de-9-Duong-tron-cung-day-cung-goc-noi-tiep.html",
-     "📄 Chuyen de 9 - Duong tron cung day cung goc noi tiep"
-    ],
-    [
-     "toan9/Chuyen-de-10-Vi-tri-tuong-doi-duong-thang-va-duong-tron.html",
-     "📄 Chuyen de 10 - Vi tri tuong doi duong thang va duong tron"
-    ],
-    [
-     "toan9/Chuyen-de-11-Vi-tri-tuong-doi-cua-hai-duong-tron.html",
-     "📄 Chuyen de 11 - Vi tri tuong doi cua hai duong tron"
-    ],
-    [
-     "toan9/Chuyen-de-12-Phuong-trinh-bac-hai-va-he-thuc-Vi-et.html",
-     "📄 Chuyen de 12 - Phuong trinh bac hai va he thuc Vi-et"
-    ],
-    [
-     "toan9/Chuyen-de-13-Ham-so-y-ax2-va-bai-toan-tuong-giao.html",
-     "📄 Chuyen de 13 - Ham so y ax2 va bai toan tuong giao"
-    ],
-    [
-     "toan9/Chuyen-de-14-Giai-bai-toan-bang-cach-lap-phuong-trinh.html",
-     "📄 Chuyen de 14 - Giai bai toan bang cach lap phuong trinh"
-    ],
-    [
-     "toan9/Chuyen-de-15-Mot-so-yeu-to-thong-ke.html",
-     "📄 Chuyen de 15 - Mot so yeu to thong ke"
-    ],
-    [
-     "toan9/Chuyen-de-16-Mot-so-yeu-to-xac-suat.html",
-     "📄 Chuyen de 16 - Mot so yeu to xac suat"
-    ],
-    [
-     "toan9/Chuyen-de-17-Duong-tron-noi-tiep-va-ngoai-tiep.html",
-     "📄 Chuyen de 17 - Duong tron noi tiep va ngoai tiep"
-    ],
-    [
-     "toan9/Chuyen-de-18-Da-giac-deu-va-phep-quay.html",
-     "📄 Chuyen de 18 - Da giac deu va phep quay"
-    ],
-    [
-     "toan9/Chuyen-de-19-Hinh-khoi-trong-thuc-tien.html",
-     "📄 Chuyen de 19 - Hinh khoi trong thuc tien"
-    ],
-    [
-     "toan9/Chuyen-de-20-Tu-giac-noi-tiep.html",
-     "📄 Chuyen de 20 - Tu giac noi tiep"
-    ],
-    [
-     "toan9/cap-nhat-toan9-v3.html",
-     "📄 cap-nhat-toan9-v3"
+     "📝 Đề ôn thi học kì I – Số 04 (Phú Thọ)"
     ]
    ]
+  ],
+  [
+   null,
+   "⭐ Ôn tập – Kiểm tra học kì II",
+   []
+  ],
+  [
+   null,
+   "📍 Ôn thi vào lớp 10",
+   []
   ]
  ],
  "toan10": [
@@ -882,32 +894,6 @@
      "🎯 Chủ đề 21: Xác suất có điều kiện (nâng cao)"
     ]
    ]
-  ],
-  [
-   "tnthpt/EL_tu-vung-toan-olympic.html",
-   "🔬 Môn khác",
-   [
-    [
-     "tnthpt/EL_tu-vung-toan-olympic.html",
-     "📄 Từ vựng Toán"
-    ],
-    [
-     "mon-khac/vat-li-tn-2026-chuyen-khtn-ha-noi.html",
-     "📝 Vật lí – Khảo sát TN 2026, Chuyên KHTN Hà Nội"
-    ],
-    [
-     "mon-khac/vat-li-tn-2027-de-tham-khao.html",
-     "📝 Vật lí – Đề tham khảo TN THPT 2027"
-    ],
-    [
-     "mon-khac/tieng-anh-6-unit1-tu-moi-va-bai-tap.html",
-     "📄 Tiếng Anh 6 – Unit 1: Từ mới và bài tập"
-    ],
-    [
-     "mon-khac/tieng-anh-6-unit1-my-new-school.html",
-     "📄 Tiếng Anh 6 – Unit 1: My New School"
-    ]
-   ]
   ]
  ],
  "dgnl": [
@@ -918,6 +904,87 @@
   [
    null,
    "📑 Đề mẫu ĐHQG TP.HCM"
+  ]
+ ],
+ "ngoaingu": [
+  [
+   "ngoaingu/tieng-anh-6-unit1-tu-moi-va-bai-tap.html",
+   "🇬🇧 Tiếng Anh 6",
+   [
+    [
+     "ngoaingu/tieng-anh-6-unit1-tu-moi-va-bai-tap.html",
+     "📄 Unit 1: Từ mới và bài tập"
+    ],
+    [
+     "ngoaingu/tieng-anh-6-unit1-my-new-school.html",
+     "📄 Unit 1: My New School"
+    ]
+   ]
+  ],
+  [
+   null,
+   "🇬🇧 Tiếng Anh 7",
+   []
+  ],
+  [
+   null,
+   "🇬🇧 Tiếng Anh 8",
+   []
+  ],
+  [
+   null,
+   "🇬🇧 Tiếng Anh 9",
+   []
+  ],
+  [
+   null,
+   "🇬🇧 Tiếng Anh THPT",
+   []
+  ],
+  [
+   "ngoaingu/tu-vung-toan-tieng-anh-olympic.html",
+   "📘 Từ vựng Toán bằng tiếng Anh",
+   [
+    [
+     "ngoaingu/tu-vung-toan-tieng-anh-olympic.html",
+     "📄 Từ vựng Toán tiếng Anh (Olympic)"
+    ]
+   ]
+  ]
+ ],
+ "cacbaithi": [
+  [
+   "toan10/10-c4-b8-kiem-tra-online.html",
+   "📝 Kiểm tra online – Toán (có gửi điểm)",
+   [
+    [
+     "toan10/10-c4-b8-kiem-tra-online.html",
+     "📝 Toán 10 – Bài 8: Tổng và hiệu hai vectơ"
+    ],
+    [
+     "toan10/10-c4-b9-kiem-tra-online.html",
+     "📝 Toán 10 – Bài 9: Tích của vectơ với một số"
+    ]
+   ]
+  ],
+  [
+   "cacbaithi/vat-li-tn-2026-chuyen-khtn-ha-noi.html",
+   "🔬 Vật lí",
+   [
+    [
+     "cacbaithi/vat-li-tn-2026-chuyen-khtn-ha-noi.html",
+     "📝 Khảo sát TN 2026 – Chuyên KHTN Hà Nội"
+    ],
+    [
+     "cacbaithi/vat-li-tn-2027-de-tham-khao.html",
+     "📝 Đề tham khảo TN THPT 2027"
+    ]
+   ]
+  ],
+  [
+   null,
+   "🏆 Thi học sinh giỏi – Olympic",
+   []
   ]
  ]
 }
