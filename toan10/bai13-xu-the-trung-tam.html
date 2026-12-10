@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><script src="../luu-bai.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BÀI 13 – SỐ ĐẶC TRƯNG ĐO XU THẾ TRUNG TÂM</title>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f9; padding: 20px; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
+        .quiz-container { width: 100%; max-width: 850px; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; border-top: 8px solid #1a73e8; }
+        .exam-code { position: absolute; top: 20px; right: 20px; border: 2px solid #333; padding: 5px 15px; font-weight: bold; background: #fff; z-index: 10; }
+        .header-box { text-align: center; margin-bottom: 30px; border-bottom: 2px dashed #ddd; padding-bottom: 25px; }
+        .student-info { display: flex; justify-content: center; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
+        .info-input { padding: 10px 15px; border: 2px solid #ccc; border-radius: 8px; font-size: 1.05rem; width: 220px; outline: none; transition: 0.3s border-color; font-family: inherit; }
+        .info-input:focus { border-color: #1a73e8; box-shadow: 0 0 8px rgba(26,115,232,0.2); }
+        .part-title { background: #1a73e8; color: white; padding: 12px; border-radius: 8px; margin: 35px 0 20px 0; font-weight: bold; text-transform: uppercase; }
+        .storage { counter-reset: cauNum; min-height: 100px; }
+        .question-card { background: #fff; padding: 22px; border: 1px solid #eee; border-radius: 12px; margin-bottom: 25px; display: block; }
+        .q-text { font-weight: bold; font-size: 1.1rem; margin-bottom: 15px; color: #2c3e50; line-height: 1.6; }
+        .q-text::before { counter-increment: cauNum; content: "Câu " counter(cauNum) ": "; color: #1a73e8; }
+        mjx-container { display: inline-block !important; white-space: nowrap !important; vertical-align: middle; }
+        .options-list { counter-reset: optNum; list-style: none; padding: 0; }
+        .option-item { display: flex; align-items: center; padding: 10px; border: 1px solid #e8e8e8; border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
+        .option-item:hover { background: #f0f7ff; border-color: #1a73e8; }
+        .label-badge::before { counter-increment: optNum; content: counter(optNum, upper-alpha) "."; }
+        .label-badge { font-weight: bold; min-width: 30px; height: 30px; background: #f0f0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; }
+        .tf-table { width: 100%; border-collapse: collapse; }
+        .statement { padding: 10px 0; width: 65%; font-size: 1rem; color: #34495e; font-weight: normal; }
+        .choice-group { display: flex; gap: 15px; justify-content: flex-end; }
+        .short-answer-input { width: 100%; max-width: 250px; padding: 12px 15px; border: 2px solid #ddd; border-radius: 8px; font-size: 1.1rem; margin-top: 10px; outline: none; transition: 0.3s border-color; font-weight: bold; color: #1a73e8; }
+        .short-answer-input:focus { border-color: #1a73e8; box-shadow: 0 0 8px rgba(26,115,232,0.2); }
+        .submit-btn { width: 100%; padding: 20px; background: #28a745; color: white; border: none; border-radius: 12px; font-size: 1.3rem; font-weight: bold; cursor: pointer; margin-top: 40px; }
+        .explanation { margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-left: 5px solid #ff9800; border-radius: 8px; display: none; font-size: 1.05rem; color: #333; line-height: 1.7; box-shadow: inset 0 0 10px rgba(0,0,0,0.03); }
+        .step-title { color: #d84315; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #d84315; padding-bottom: 3px; display: inline-block; margin-bottom: 8px;}
+        .formula-box { background: #fff3e0; padding: 5px 10px; border-radius: 5px; display: inline-block; font-weight: bold; color: #e65100; margin: 5px 0; border: 1px dashed #ffb74d;}
+        
+        /* Tùy chỉnh hiển thị hình ảnh */
+        .img-container { text-align: center; margin: 40px 0; } 
+        .img-container img { transform: scale(1.5); max-width: 60%; height: auto; border-radius: 5px; border: 1px solid #ddd; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .img-container.xl-zoom { margin: 80px 0; }
+        .img-container.xl-zoom img { transform: scale(2.2); max-width: 40%; }
+        .img-container.high-res { margin: 60px 0; }
+        .img-container.high-res img { transform: scale(1.8); max-width: 50%; box-shadow: none; border: none; }
+
+        /* Tùy chỉnh hiển thị bảng dữ liệu (Table) */
+        .data-table-wrapper { overflow-x: auto; margin: 25px 0; border-radius: 8px; border: 1px solid #e0e0e0; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .data-table { width: 100%; border-collapse: collapse; text-align: center; background: #fff; font-size: 1.05rem; }
+        .data-table th, .data-table td { border: 1px solid #e0e0e0; padding: 12px 10px; }
+        .data-table th { background-color: #f0f7ff; color: #1a73e8; font-weight: bold; white-space: nowrap; }
+        .data-table tr:hover { background-color: #fcfcfc; }
+        
+
+        /* ===== Kiểm tra đáp án từng câu ===== */
+        .check-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+        .check-btn { padding: 10px 18px; background: #1a73e8; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; font-family: inherit; }
+        .check-btn:disabled { background: #b8c7dc; cursor: not-allowed; }
+        .check-hint { color: #888; font-size: .92rem; }
+        .verdict { font-weight: bold; font-size: 1.05rem; padding: 8px 14px; border-radius: 8px; }
+        .verdict.ok { background: #e6f4ea; color: #1e7e34; }
+        .verdict.bad { background: #fdecea; color: #c62828; }
+        .verdict.part { background: #fff4e5; color: #b26a00; }
+        .toggle-exp { background: none; border: 1px solid #ccc; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-family: inherit; font-size: .95rem; color: #555; }
+        .question-card.is-ok { border: 2px solid #34a853; }
+        .question-card.is-bad { border: 2px solid #e53935; }
+        .question-card.is-part { border: 2px solid #ff9800; }
+        .option-item.opt-right { background: #e6f4ea; border-color: #34a853; }
+        .option-item.opt-right .label-badge { background: #34a853; color: #fff; }
+        .option-item.opt-wrong { background: #fdecea; border-color: #e53935; }
+        .option-item.opt-wrong .label-badge { background: #e53935; color: #fff; }
+        .option-item.locked { cursor: default; }
+        .option-item.locked:hover { background: inherit; }
+        .option-item.opt-right.locked:hover { background: #e6f4ea; }
+        .option-item.opt-wrong.locked:hover { background: #fdecea; }
+        .tf-table tr.row-right td { background: #e6f4ea; }
+        .tf-table tr.row-wrong td { background: #fdecea; }
+        .tf-key { display: inline-block; margin-left: 8px; font-size: .85rem; font-weight: bold; padding: 2px 8px; border-radius: 6px; }
+        .tf-key.ok { background: #34a853; color: #fff; }
+        .tf-key.bad { background: #e53935; color: #fff; }
+        .short-key { display: inline-block; margin-left: 10px; font-weight: bold; padding: 6px 12px; border-radius: 8px; background: #e6f4ea; color: #1e7e34; }
+        .short-answer-input.right { border-color: #34a853; background: #f3fbf5; }
+        .short-answer-input.wrong { border-color: #e53935; background: #fff6f5; color: #c62828; }
+        .progress-bar { position: sticky; top: 0; z-index: 20; width: 100%; max-width: 850px; background: #fff; border-radius: 0 0 12px 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); padding: 10px 18px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: .98rem; box-sizing: border-box; margin-bottom: 12px; }
+        .progress-bar b { color: #1a73e8; }
+        .progress-track { flex: 1 1 160px; height: 8px; background: #e8eef6; border-radius: 99px; overflow: hidden; min-width: 120px; }
+        .progress-track i { display: block; height: 100%; background: #34a853; width: 0; transition: width .3s; }
+        .result-panel { margin-top: 30px; padding: 24px; border-radius: 12px; background: #f0f7ff; border: 2px solid #1a73e8; display: none; }
+        .result-panel h2 { margin: 0 0 6px; color: #1a73e8; }
+        .result-panel .big { font-size: 2.6rem; font-weight: bold; color: #1a73e8; }
+        .result-panel ul { margin: 10px 0 0; padding-left: 20px; line-height: 1.8; }
+        .form-error { color: #c62828; font-weight: bold; text-align: center; margin-top: 12px; display: none; }
+
+        /* ===== Nút chọn to, dễ bấm ===== */
+        .option-item input[type=radio] { width: 22px; height: 22px; accent-color: #1a73e8; margin: 0 10px 0 0; flex: 0 0 auto; cursor: pointer; }
+        .option-item:has(input:checked) { background: #e8f1ff; border-color: #1a73e8; }
+        .choice-group { gap: 12px; }
+        .choice-group label { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 84px; padding: 12px 18px; border: 2px solid #cfd8e6; border-radius: 12px; font-size: 1.2rem; font-weight: bold; cursor: pointer; user-select: none; background: #fff; transition: .15s; }
+        .choice-group label:hover { background: #f0f7ff; border-color: #1a73e8; }
+        .choice-group input[type=radio] { width: 26px; height: 26px; accent-color: #1a73e8; margin: 0; cursor: pointer; }
+        .choice-group label:has(input:checked) { background: #e3efff; border-color: #1a73e8; color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,.15); }
+        .choice-group label:has(input:disabled), .option-item.locked, .option-item.locked input { cursor: default; }
+        .tf-table tr { border-bottom: 1px solid #f0f0f0; }
+        .tf-table td { padding: 8px 0; }
+
+        /* ===== Các bước giải: Gợi ý -> Lỗi sai -> Lời giải -> Điểm mấu chốt ===== */
+        .exp-label { display: block; font-weight: bold; margin-bottom: 4px; }
+        .exp-hint { background: #e8f5e9; border-left: 5px solid #34a853; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+        .exp-hint .exp-label { color: #1e7e34; }
+        .exp-mistake { background: #fdecea; border-left: 5px solid #e53935; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+        .exp-mistake .exp-label { color: #c62828; }
+        .exp-note { background: #fff8e1; border: 2px dashed #f9a825; border-radius: 10px; padding: 12px 14px; margin-top: 16px; }
+        .exp-note .exp-label { color: #b26a00; }
+        .more-exp { display: block; width: 100%; margin: 4px 0 6px; padding: 12px 16px; background: #1a73e8; color: #fff; border: none; border-radius: 10px; font-size: 1.05rem; font-weight: bold; cursor: pointer; font-family: inherit; }
+        .explanation.staged:not(.open) .exp-full { display: none; }
+        .explanation.hint-only .exp-mistake, .explanation.hint-only .exp-full { display: none; }
+        .explanation.solved .exp-hint, .explanation.solved .exp-mistake { display: none; }
+        .question-card.is-retry { border: 2px solid #ff9800; }
+        .try-note { font-size: .92rem; color: #b26a00; font-weight: bold; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .quiz-container { padding: 22px 16px; }
+            .exam-code { position: static; display: inline-block; margin-bottom: 12px; }
+            .statement { width: auto; }
+            .question-card { overflow-x: auto; padding: 16px 12px; }
+            .q-text, .option-item, .statement { overflow-wrap: anywhere; }
+            .tf-table, .tf-table tbody, .tf-table tr, .tf-table td { display: block; width: auto; }
+            .tf-table tr { padding: 8px 0 10px; }
+            .choice-group { justify-content: flex-start; margin-top: 6px; }
+            .choice-group label { flex: 1 1 0; min-width: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="progress-bar" id="progress"><span>Đã kiểm tra <b id="pg-done">0</b>/<b id="pg-total">0</b> câu</span><span class="progress-track"><i id="pg-fill"></i></span><span>Đúng: <b id="pg-right" style="color:#1e7e34">0</b> · Sai: <b id="pg-wrong" style="color:#c62828">0</b></span></div>
+<div class="quiz-container">
+    
+    <div class="header-box">
+        <h1 style="margin:10px 0;color:#1a73e8;font-size:1.6rem">BÀI 13: CÁC SỐ ĐẶC TRƯNG ĐO XU THẾ TRUNG TÂM</h1>
+        <p>Đề luyện tập · Toán 11</p>
+    </div>
+
+    <!-- PHẦN 1 -->
+    <div class="part-title">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (12 câu)</div>
+    <div id="part1-storage" class="storage">
+        <div class="question-card">
+            <div class="q-text">Các giá trị xuất hiện nhiều nhất trong mẫu số liệu được gọi là</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q1" data-answer="true"> <span class="label-badge"></span> &nbsp; Mốt.</label>
+                <label class="option-item"><input type="radio" name="p1_q1"> <span class="label-badge"></span> &nbsp; Số trung bình.</label>
+                <label class="option-item"><input type="radio" name="p1_q1"> <span class="label-badge"></span> &nbsp; Số trung vị.</label>
+                <label class="option-item"><input type="radio" name="p1_q1"> <span class="label-badge"></span> &nbsp; Độ lệch chuẩn.</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Giá trị có tần số lớn nhất.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Nhầm với số trung bình hoặc trung vị.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Theo định nghĩa, giá trị xuất hiện nhiều nhất là mốt.<br>
+                🎯 <b>Kết luận:</b> Chọn A.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Một mẫu có thể có nhiều mốt.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Chiều dài (mét) của 5 con cá voi xanh trưởng thành: 25; 22; 31; 33; 27. Tìm chiều dài trung bình.</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q2"> <span class="label-badge"></span> &nbsp; 27 m.</label>
+                <label class="option-item"><input type="radio" name="p1_q2" data-answer="true"> <span class="label-badge"></span> &nbsp; 27,6 m.</label>
+                <label class="option-item"><input type="radio" name="p1_q2"> <span class="label-badge"></span> &nbsp; 23 m.</label>
+                <label class="option-item"><input type="radio" name="p1_q2"> <span class="label-badge"></span> &nbsp; 28,2 m.</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Cộng các giá trị rồi chia cho 5.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Cộng nhầm tổng.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> \(\overline{x}=\frac{25+22+31+33+27}{5}=\frac{138}{5}=27{,}6\) (m).<br>
+                🎯 <b>Kết luận:</b> Chọn B.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Trung bình = tổng / số phần tử.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Điểm thi môn Toán học kỳ 1 của lớp 10A (xem bảng). Tính điểm trung bình cộng (làm tròn đến hàng phần mười).</div>
+<div class="data-table-wrapper"><table class="data-table"><tr><th>Điểm thi</th><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>Tần số</th><td>2</td><td>7</td><td>9</td><td>12</td><td>8</td><td>4</td></tr></table></div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q3"> <span class="label-badge"></span> &nbsp; \(7{,}6\).</label>
+                <label class="option-item"><input type="radio" name="p1_q3"> <span class="label-badge"></span> &nbsp; \(7{,}9\).</label>
+                <label class="option-item"><input type="radio" name="p1_q3" data-answer="true"> <span class="label-badge"></span> &nbsp; \(7{,}7\).</label>
+                <label class="option-item"><input type="radio" name="p1_q3"> <span class="label-badge"></span> &nbsp; \(8{,}0\).</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Cỡ mẫu = tổng tần số = 42; trung bình = tổng (điểm × tần số) / 42.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Chia cho 6 (số giá trị điểm) thay vì 42.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> \(\overline{x}=\frac{5\cdot2+6\cdot7+7\cdot9+8\cdot12+9\cdot8+10\cdot4}{42}=\frac{323}{42}\approx7{,}7\).<br>
+                🎯 <b>Kết luận:</b> Chọn C.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Chia cho tổng tần số.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Để được cấp chứng chỉ A, học viên phải thi trắc nghiệm 6 lần (mỗi lần 100 điểm) và đạt trung bình từ 70 điểm trở lên. Qua 5 lần thi bạn Vân đạt trung bình 67,5 điểm. Lần cuối Vân phải đạt ít nhất bao nhiêu điểm?</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q4"> <span class="label-badge"></span> &nbsp; \(70\).</label>
+                <label class="option-item"><input type="radio" name="p1_q4"> <span class="label-badge"></span> &nbsp; \(80\).</label>
+                <label class="option-item"><input type="radio" name="p1_q4"> <span class="label-badge"></span> &nbsp; \(90\).</label>
+                <label class="option-item"><input type="radio" name="p1_q4" data-answer="true"> <span class="label-badge"></span> &nbsp; \(82{,}5\).</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Tổng điểm 6 lần phải ≥ 70·6.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Lấy 70 hoặc quên tính tổng 5 lần đầu.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Tổng 5 lần: \(67{,}5\cdot5=337{,}5\).<br>
+                ✍️ <b>Bước 2:</b> Gọi \(x\) là điểm lần cuối: \(\frac{337{,}5+x}{6}\ge70\Rightarrow x\ge420-337{,}5=82{,}5\).<br>
+                🎯 <b>Kết luận:</b> Chọn D.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Dùng tổng điểm, không dùng trung bình cộng các trung bình.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Cân nặng (kg) của một nhóm học sinh nữ lớp 10A: 38; 39; 44; 44; 46; 47; 47; 48; 52; 55. Tìm số trung vị.</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q5"> <span class="label-badge"></span> &nbsp; \(44\).</label>
+                <label class="option-item"><input type="radio" name="p1_q5"> <span class="label-badge"></span> &nbsp; \(46\).</label>
+                <label class="option-item"><input type="radio" name="p1_q5" data-answer="true"> <span class="label-badge"></span> &nbsp; \(46{,}5\).</label>
+                <label class="option-item"><input type="radio" name="p1_q5"> <span class="label-badge"></span> &nbsp; \(47\).</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Cỡ mẫu 10 (chẵn): lấy trung bình hai giá trị giữa.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Chọn một giá trị giữa thay vì trung bình.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Giá trị thứ 5 là 46, thứ 6 là 47.<br>
+                ✍️ <b>Bước 2:</b> \(M_e=\frac{46+47}{2}=46{,}5\).<br>
+                🎯 <b>Kết luận:</b> Chọn C.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Cỡ mẫu chẵn: trung bình hai số giữa.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Nhiệt độ trung bình các ngày trong tuần đầu tháng 3 của Nam Định (°C): 20; 19; 22; 19; 24; 28; 25. Tìm số trung vị.</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q6" data-answer="true"> <span class="label-badge"></span> &nbsp; \(22\).</label>
+                <label class="option-item"><input type="radio" name="p1_q6"> <span class="label-badge"></span> &nbsp; \(23\).</label>
+                <label class="option-item"><input type="radio" name="p1_q6"> <span class="label-badge"></span> &nbsp; \(24\).</label>
+                <label class="option-item"><input type="radio" name="p1_q6"> <span class="label-badge"></span> &nbsp; \(25\).</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Sắp xếp trước rồi lấy số ở giữa.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Không sắp xếp mẫu.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Sắp xếp: 19; 19; 20; 22; 24; 25; 28.<br>
+                ✍️ <b>Bước 2:</b> Cỡ mẫu 7 (lẻ) nên trung vị là số thứ 4: \(M_e=22\).<br>
+                🎯 <b>Kết luận:</b> Chọn A.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Luôn sắp xếp tăng dần trước.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Lãi hàng tháng (triệu đồng) của một cửa hàng trong năm 2023 (xem bảng). Tìm số trung vị.</div>
+<div class="data-table-wrapper"><table class="data-table"><tr><th>Tháng</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><th>Lãi</th><td>10</td><td>12</td><td>18</td><td>15</td><td>22</td><td>20</td><td>15</td><td>13</td><td>18</td><td>17</td><td>20</td><td>22</td></tr></table></div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q7"> <span class="label-badge"></span> &nbsp; \(15\).</label>
+                <label class="option-item"><input type="radio" name="p1_q7" data-answer="true"> <span class="label-badge"></span> &nbsp; \(17{,}5\).</label>
+                <label class="option-item"><input type="radio" name="p1_q7"> <span class="label-badge"></span> &nbsp; \(20\).</label>
+                <label class="option-item"><input type="radio" name="p1_q7"> <span class="label-badge"></span> &nbsp; \(21\).</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Sắp xếp 12 số rồi lấy trung bình số thứ 6 và 7.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Không sắp xếp mà lấy số ở vị trí 6, 7 của bảng gốc.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Sắp xếp: 10; 12; 13; 15; 15; 17; 18; 18; 20; 20; 22; 22.<br>
+                ✍️ <b>Bước 2:</b> Số thứ 6 là 17, số thứ 7 là 18: \(M_e=\frac{17+18}{2}=17{,}5\).<br>
+                🎯 <b>Kết luận:</b> Chọn B.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Cỡ mẫu chẵn: trung bình hai số giữa.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Tứ phân vị thứ nhất của mẫu số liệu: 27; 15; 18; 30; 19; 40; 100; 9; 46; 10; 200.</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q8"> <span class="label-badge"></span> &nbsp; \(18\).</label>
+                <label class="option-item"><input type="radio" name="p1_q8" data-answer="true"> <span class="label-badge"></span> &nbsp; \(15\).</label>
+                <label class="option-item"><input type="radio" name="p1_q8"> <span class="label-badge"></span> &nbsp; \(40\).</label>
+                <label class="option-item"><input type="radio" name="p1_q8"> <span class="label-badge"></span> &nbsp; \(46\).</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Sắp xếp, tìm \(Q_2\), rồi lấy trung vị nửa dưới (không gồm \(Q_2\)).</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Đưa cả trung vị vào nửa dưới.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Sắp xếp: 9; 10; 15; 18; 19; 27; 30; 40; 46; 100; 200. \(Q_2=27\).<br>
+                ✍️ <b>Bước 2:</b> Nửa dưới: 9; 10; 15; 18; 19 nên \(Q_1=15\).<br>
+                🎯 <b>Kết luận:</b> Chọn B.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Cỡ mẫu lẻ: loại trung vị khỏi hai nửa.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Tứ phân vị thứ ba của mẫu số liệu: 27; 15; 18; 30; 19; 40; 100; 9; 46; 10; 200.</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q9"> <span class="label-badge"></span> &nbsp; \(18\).</label>
+                <label class="option-item"><input type="radio" name="p1_q9"> <span class="label-badge"></span> &nbsp; \(15\).</label>
+                <label class="option-item"><input type="radio" name="p1_q9"> <span class="label-badge"></span> &nbsp; \(40\).</label>
+                <label class="option-item"><input type="radio" name="p1_q9" data-answer="true"> <span class="label-badge"></span> &nbsp; \(46\).</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Lấy trung vị của nửa trên.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Nhầm với \(Q_1\).</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Nửa trên: 30; 40; 46; 100; 200 nên \(Q_3=46\).<br>
+                🎯 <b>Kết luận:</b> Chọn D.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Nửa trên không gồm trung vị 27.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Số học sinh các lớp khối 10: 35; 40; 37; 46; 38; 42; 43; 36. Tứ phân vị thứ hai của mẫu số liệu là:</div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q10"> <span class="label-badge"></span> &nbsp; \(40\).</label>
+                <label class="option-item"><input type="radio" name="p1_q10" data-answer="true"> <span class="label-badge"></span> &nbsp; \(39\).</label>
+                <label class="option-item"><input type="radio" name="p1_q10"> <span class="label-badge"></span> &nbsp; \(36\).</label>
+                <label class="option-item"><input type="radio" name="p1_q10"> <span class="label-badge"></span> &nbsp; \(42\).</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Tứ phân vị thứ hai chính là trung vị.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Quên sắp xếp.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Sắp xếp: 35; 36; 37; 38; 40; 42; 43; 46.<br>
+                ✍️ <b>Bước 2:</b> \(Q_2=\frac{38+40}{2}=39\).<br>
+                🎯 <b>Kết luận:</b> Chọn B.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Q₂ = trung vị.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Số áo sơ mi nữ bán được trong một quý (xem bảng). Giá trị mốt của bảng phân bố tần số là</div>
+<div class="data-table-wrapper"><table class="data-table"><tr><th>Cỡ áo</th><td>36</td><td>37</td><td>38</td><td>39</td><td>40</td><td>41</td><td>42</td></tr><tr><th>Tần số</th><td>13</td><td>45</td><td>126</td><td>125</td><td>110</td><td>40</td><td>12</td></tr></table></div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q11" data-answer="true"> <span class="label-badge"></span> &nbsp; \(38\).</label>
+                <label class="option-item"><input type="radio" name="p1_q11"> <span class="label-badge"></span> &nbsp; \(126\).</label>
+                <label class="option-item"><input type="radio" name="p1_q11"> <span class="label-badge"></span> &nbsp; \(42\).</label>
+                <label class="option-item"><input type="radio" name="p1_q11"> <span class="label-badge"></span> &nbsp; \(12\).</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Mốt là cỡ áo (giá trị) có tần số lớn nhất.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Chọn tần số 126 thay vì cỡ áo 38.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Cỡ 38 có tần số 126 lớn nhất nên mốt là 38.<br>
+                🎯 <b>Kết luận:</b> Chọn A.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Mốt là giá trị, không phải tần số.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Điều tra tiền lương một tháng của 100 người lao động ở một xã (xem bảng). Tìm mốt.</div>
+<div class="data-table-wrapper"><table class="data-table"><tr><th>Tiền lương (VND)</th><td>6.000.000</td><td>7.000.000</td><td>8.500.000</td><td>9.500.000</td><td>10.000.000</td><td>10.500.000</td></tr><tr><th>Tần số</th><td>13</td><td>37</td><td>25</td><td>11</td><td>6</td><td>8</td></tr></table></div>
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="p1_q12"> <span class="label-badge"></span> &nbsp; \(6.000.000\).</label>
+                <label class="option-item"><input type="radio" name="p1_q12" data-answer="true"> <span class="label-badge"></span> &nbsp; \(7.000.000\).</label>
+                <label class="option-item"><input type="radio" name="p1_q12"> <span class="label-badge"></span> &nbsp; \(8.500.000\).</label>
+                <label class="option-item"><input type="radio" name="p1_q12"> <span class="label-badge"></span> &nbsp; \(9.500.000\).</label>
+            </div>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Tìm tần số lớn nhất.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Chọn giá trị đầu bảng.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Tần số lớn nhất là 37 ứng với 7.000.000.<br>
+                🎯 <b>Kết luận:</b> Chọn B.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Mốt = giá trị có tần số lớn nhất.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PHẦN 2 -->
+    <div class="part-title">PHẦN II. Câu trắc nghiệm Đúng - Sai (4 câu)</div>
+    <div id="part2-storage" class="storage">
+        <div class="question-card">
+            <div class="q-text">Số điểm năm vận động viên bóng rổ ghi được trong một trận đấu: 9; 8; 15; 8; 20.</div>
+            <table class="tf-table">
+                <tr><td class="statement">a) Số trung bình cộng của mẫu là 12.</td><td><div class="choice-group"><label><input type="radio" name="p2_q1_a" data-answer="true"> Đ</label> <label><input type="radio" name="p2_q1_a"> S</label></div></td></tr>
+                <tr><td class="statement">b) Mốt của mẫu là 15.</td><td><div class="choice-group"><label><input type="radio" name="p2_q1_b"> Đ</label> <label><input type="radio" name="p2_q1_b" data-answer="true"> S</label></div></td></tr>
+                <tr><td class="statement">c) Trung vị là 9.</td><td><div class="choice-group"><label><input type="radio" name="p2_q1_c" data-answer="true"> Đ</label> <label><input type="radio" name="p2_q1_c"> S</label></div></td></tr>
+                <tr><td class="statement">d) Tứ phân vị \(Q_1=17{,}5\).</td><td><div class="choice-group"><label><input type="radio" name="p2_q1_d"> Đ</label> <label><input type="radio" name="p2_q1_d" data-answer="true"> S</label></div></td></tr>
+            </table>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Sắp xếp: 8; 8; 9; 15; 20.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Nhầm mốt với giá trị lớn; lấy nhầm nửa trên cho \(Q_1\).</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                <b>a)</b> \(\frac{9+8+15+8+20}{5}=12\). <b>(ĐÚNG)</b><br>
+                <b>b)</b> Mốt là 8 (xuất hiện 2 lần). <b>(SAI)</b><br>
+                <b>c)</b> Sắp xếp 8; 8; 9; 15; 20, trung vị 9. <b>(ĐÚNG)</b><br>
+                <b>d)</b> Nửa dưới 8; 8 nên \(Q_1=8\). <b>(SAI)</b><br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Cỡ mẫu lẻ: loại trung vị khi tìm Q₁, Q₃.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Bảng điểm kiểm tra môn Toán của 20 học sinh.</div>
+<div class="data-table-wrapper"><table class="data-table"><tr><th>Điểm</th><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>Cộng</td></tr><tr><th>Số học sinh</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>4</td><td>1</td><td>20</td></tr></table></div>
+            <table class="tf-table">
+                <tr><td class="statement">a) Số trung bình \(\overline{x}=7{,}5\).</td><td><div class="choice-group"><label><input type="radio" name="p2_q2_a"> Đ</label> <label><input type="radio" name="p2_q2_a" data-answer="true"> S</label></div></td></tr>
+                <tr><td class="statement">b) Tứ phân vị thứ hai \(Q_2=7{,}5\).</td><td><div class="choice-group"><label><input type="radio" name="p2_q2_b" data-answer="true"> Đ</label> <label><input type="radio" name="p2_q2_b"> S</label></div></td></tr>
+                <tr><td class="statement">c) Tứ phân vị thứ nhất \(Q_1=6\).</td><td><div class="choice-group"><label><input type="radio" name="p2_q2_c" data-answer="true"> Đ</label> <label><input type="radio" name="p2_q2_c"> S</label></div></td></tr>
+                <tr><td class="statement">d) Mốt \(M_O=10\).</td><td><div class="choice-group"><label><input type="radio" name="p2_q2_d"> Đ</label> <label><input type="radio" name="p2_q2_d" data-answer="true"> S</label></div></td></tr>
+            </table>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Tổng điểm 146; 20 giá trị nên trung vị là trung bình giá trị thứ 10 và 11.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Nhầm mốt với giá trị lớn nhất; tính tổng sai.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                <b>a)</b> \(\overline{x}=\frac{146}{20}=7{,}3\). <b>(SAI)</b><br>
+                <b>b)</b> Giá trị thứ 10 là 7, thứ 11 là 8 nên \(Q_2=7{,}5\). <b>(ĐÚNG)</b><br>
+                <b>c)</b> Nửa dưới gồm 10 giá trị, thứ 5 và 6 đều là 6 nên \(Q_1=6\). <b>(ĐÚNG)</b><br>
+                <b>d)</b> Mốt là 8 (tần số 5). <b>(SAI)</b><br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Dựng dãy số liệu từ bảng tần số.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Số bao xi măng bán ra tại một cửa hàng trong 6 tháng: 60; 61; 65; 63; 61; 71.</div>
+            <table class="tf-table">
+                <tr><td class="statement">a) Mẫu số liệu có \(n=12\).</td><td><div class="choice-group"><label><input type="radio" name="p2_q3_a"> Đ</label> <label><input type="radio" name="p2_q3_a" data-answer="true"> S</label></div></td></tr>
+                <tr><td class="statement">b) Mốt của mẫu số liệu là 61.</td><td><div class="choice-group"><label><input type="radio" name="p2_q3_b" data-answer="true"> Đ</label> <label><input type="radio" name="p2_q3_b"> S</label></div></td></tr>
+                <tr><td class="statement">c) Sai khác giữa số trung bình và số trung vị là 1,5.</td><td><div class="choice-group"><label><input type="radio" name="p2_q3_c" data-answer="true"> Đ</label> <label><input type="radio" name="p2_q3_c"> S</label></div></td></tr>
+                <tr><td class="statement">d) Khoảng cách từ \(Q_1\) đến \(Q_2\) là 3.</td><td><div class="choice-group"><label><input type="radio" name="p2_q3_d"> Đ</label> <label><input type="radio" name="p2_q3_d" data-answer="true"> S</label></div></td></tr>
+            </table>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Sắp xếp: 60; 61; 61; 63; 65; 71.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Nhầm cỡ mẫu; quên chia nửa khi tìm Q₁.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                <b>a)</b> \(n=6\). <b>(SAI)</b><br>
+                <b>b)</b> 61 xuất hiện 2 lần. <b>(ĐÚNG)</b><br>
+                <b>c)</b> \(\overline{x}=63{,}5\), \(Q_2=\frac{61+63}{2}=62\), sai khác 1,5. <b>(ĐÚNG)</b><br>
+                <b>d)</b> \(Q_1=61\) nên \(Q_2-Q_1=1\). <b>(SAI)</b><br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Cỡ mẫu chẵn: chia đôi mẫu.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Điểm điều tra chất lượng sản phẩm mới (thang 100): 72; 68; 39; 41; 54; 61; 72; 75; 80; 61; 50; 65; 78.</div>
+            <table class="tf-table">
+                <tr><td class="statement">a) \(n=12\).</td><td><div class="choice-group"><label><input type="radio" name="p2_q4_a"> Đ</label> <label><input type="radio" name="p2_q4_a" data-answer="true"> S</label></div></td></tr>
+                <tr><td class="statement">b) Mốt của mẫu số liệu là 61.</td><td><div class="choice-group"><label><input type="radio" name="p2_q4_b" data-answer="true"> Đ</label> <label><input type="radio" name="p2_q4_b"> S</label></div></td></tr>
+                <tr><td class="statement">c) Tứ phân vị thứ hai là số thứ 6.</td><td><div class="choice-group"><label><input type="radio" name="p2_q4_c"> Đ</label> <label><input type="radio" name="p2_q4_c" data-answer="true"> S</label></div></td></tr>
+                <tr><td class="statement">d) Tổng số trung vị, tứ phân vị thứ nhất và tứ phân vị thứ ba là 190.</td><td><div class="choice-group"><label><input type="radio" name="p2_q4_d"> Đ</label> <label><input type="radio" name="p2_q4_d" data-answer="true"> S</label></div></td></tr>
+            </table>
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Sắp xếp: 39; 41; 50; 54; 61; 61; 65; 68; 72; 72; 75; 78; 80.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Đếm sai cỡ mẫu; làm tròn tổng.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                <b>a)</b> \(n=13\). <b>(SAI)</b><br>
+                <b>b)</b> 61 xuất hiện 2 lần (72 cũng 2 lần nên mẫu có hai mốt: 61 và 72); 61 là một mốt. <b>(ĐÚNG)</b><br>
+                <b>c)</b> \(n=13\) lẻ nên \(Q_2\) là số thứ \(\frac{13+1}{2}=7\). <b>(SAI)</b><br>
+                <b>d)</b> \(Q_2=65,\ Q_1=52,\ Q_3=73{,}5\), tổng = 190,5. <b>(SAI)</b><br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Cỡ mẫu lẻ: trung vị là số thứ \(\frac{n+1}{2}\).</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PHẦN 3 -->
+    <div class="part-title">PHẦN III. Câu trắc nghiệm trả lời ngắn (6 câu)</div>
+    <div id="part3-storage" class="storage">
+        <div class="question-card">
+            <div class="q-text">Thời gian (giờ) dành cho thể thao trong tuần của một số học sinh: 1; 0; 3; 2; 1; 1; 4; 1,5; 2; 4. Mốt của mẫu số liệu bằng bao nhiêu?</div>
+            <input type="text" class="short-answer-input" placeholder="Nhập đáp án..." data-answer="1">
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Đếm số lần xuất hiện của từng giá trị.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Chọn 4 hoặc 2 vì đều xuất hiện 2 lần.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Giá trị 1 xuất hiện 3 lần, nhiều nhất.<br>
+                🎯 <b>Kết luận:</b> Đáp số: 1.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Mốt là giá trị xuất hiện nhiều nhất.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">400 học sinh tham gia khảo sát Toán (thang điểm 10), thống kê như bảng. Mốt của mẫu số liệu bằng bao nhiêu?</div>
+<div class="data-table-wrapper"><table class="data-table"><tr><th>Điểm</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>Số học sinh</th><td>11</td><td>8</td><td>41</td><td>56</td><td>29</td><td>34</td><td>61</td><td>50</td><td>91</td><td>19</td></tr></table></div>
+            <input type="text" class="short-answer-input" placeholder="Nhập đáp án..." data-answer="9">
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Tìm tần số lớn nhất.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Trả lời 91 (tần số) thay vì 9.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Tần số lớn nhất là 91, ứng với điểm 9.<br>
+                🎯 <b>Kết luận:</b> Đáp số: 9.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Mốt là giá trị, không phải tần số.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Cho mẫu số liệu: 2; 3; 7; 4; 5; 3; 4; 4. Số trung vị của mẫu số bằng bao nhiêu?</div>
+            <input type="text" class="short-answer-input" placeholder="Nhập đáp án..." data-answer="4">
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Sắp xếp rồi lấy trung bình hai số giữa.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Không sắp xếp.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Sắp xếp: 2; 3; 3; 4; 4; 4; 5; 7 (8 số).<br>
+                ✍️ <b>Bước 2:</b> \(M_e=\frac{4+4}{2}=4\).<br>
+                🎯 <b>Kết luận:</b> Đáp số: 4.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Cỡ mẫu chẵn: trung bình hai số giữa.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Cỡ giày của 20 khách hàng nữ: 35, 37, 39, 41, 38, 40, 40, 37, 39, 38, 38, 36, 37, 42, 38, 35, 38, 36, 38, 35. Số trung vị bằng bao nhiêu?</div>
+            <input type="text" class="short-answer-input" placeholder="Nhập đáp án..." data-answer="38">
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Sắp xếp rồi tìm số thứ 10 và thứ 11.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Lấy mốt hoặc trung bình các cỡ.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Sắp xếp: 35,35,35,36,36,37,37,37,38,38,38,38,38,38,39,39,40,40,41,42.<br>
+                ✍️ <b>Bước 2:</b> Số thứ 10 và 11 đều là 38: \(M_e=\frac{38+38}{2}=38\).<br>
+                🎯 <b>Kết luận:</b> Đáp số: 38.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Dựng bảng tần số để xác định vị trí.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Thời gian chạy 100 m của các bạn trong lớp (giây). Số tứ phân vị \(Q_3\) của mẫu số liệu bằng bao nhiêu?</div>
+<div class="data-table-wrapper"><table class="data-table"><tr><th>Thời gian</th><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr><tr><th>Số bạn</th><td>4</td><td>7</td><td>3</td><td>18</td><td>8</td></tr></table></div>
+            <input type="text" class="short-answer-input" placeholder="Nhập đáp án..." data-answer="15">
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Cỡ mẫu 40. Nửa trên gồm 20 số cuối; lấy trung bình số thứ 30 và 31.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Chọn 16 (giá trị lớn nhất).</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> \(n=40\).<br>
+                ✍️ <b>Bước 2:</b> Vị trí tích lũy: 12 (1–4), 13 (5–11), 14 (12–14), 15 (15–32), 16 (33–40).<br>
+                ✍️ <b>Bước 3:</b> Số thứ 30 và 31 đều là 15: \(Q_3=15\).<br>
+                🎯 <b>Kết luận:</b> Đáp số: 15.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Đọc vị trí qua tần số tích lũy.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="q-text">Lớp 40 học sinh chia đều thành 4 tổ, mỗi em đóng góp từ 10 đến 15 nghìn đồng. Lớp trưởng thống kê như bảng. Hỏi lớp trưởng thống kê sai mấy tổ?</div>
+<div class="data-table-wrapper"><table class="data-table"><tr><th>Tổ</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Số tiền (đồng)</th><td>90000</td><td>102000</td><td>200000</td><td>140000</td></tr></table></div>
+            <input type="text" class="short-answer-input" placeholder="Nhập đáp án..." data-answer="2">
+            <div class="explanation staged">
+                <div class="exp-hint"><span class="exp-label">💡 Gợi ý</span>Mỗi tổ 10 học sinh. Tính số tiền tối thiểu và tối đa mỗi tổ.</div>
+                <div class="exp-mistake"><span class="exp-label">⚠️ Lỗi sai thường gặp</span>Quên chia đều thành 4 tổ.</div>
+                <div class="exp-full">
+                <span class="step-title">Hướng dẫn giải chi tiết:</span><br>
+                ✍️ <b>Bước 1:</b> Mỗi tổ 10 em nên số tiền từ \(10\cdot10000=100000\) đến \(10\cdot15000=150000\).<br>
+                ✍️ <b>Bước 2:</b> Tổ 1 (90000) và tổ 3 (200000) nằm ngoài khoảng đó.<br>
+                🎯 <b>Kết luận:</b> Đáp số: 2 tổ.<br>
+                <div class="exp-note"><span class="exp-label">🔑 Ghi chú điểm mấu chốt</span>Dùng khoảng giá trị hợp lệ để kiểm tra.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="submit-btn" id="submit-btn" onclick="tinhDiem()">NỘP BÀI XEM ĐIỂM VÀ LỜI GIẢI</button>
+    <div class="result-panel" id="result"></div>
+</div>
+
+<script>
+/* ===== KIỂM TRA ĐÁP ÁN TỪNG CÂU =====
+   Mỗi câu có nút "Kiểm tra đáp án". Bấm xong:
+   - Câu bị khoá (không đổi đáp án được nữa), điểm câu đó được tính luôn.
+   - Đúng: báo "Chính xác", có nút xem lời giải nếu muốn.
+   - Sai lần 1: chỉ hiện GỢI Ý, chưa khoá, cho làm lại 1 lần.
+   - Sai lần 2: khoá, tô đáp án đúng và TỰ MỞ lời giải chi tiết. */
+const TF_LADDER = [0, 0.1, 0.25, 0.5, 1];
+const cards = [];
+
+function partOf(card) {
+    const id = card.closest('.storage') ? card.closest('.storage').id : '';
+    return id === 'part1-storage' ? 1 : id === 'part2-storage' ? 2 : 3;
+}
+function normNum(s) { return String(s || '').trim().replace(/\s+/g, '').replace(/,/g, '.').toLowerCase(); }
+function sameAnswer(user, key) {
+    const u = normNum(user); if (!u) return false;
+    return String(key).split('|').some(k => {
+        const kk = normNum(k);
+        if (u === kk) return true;
+        const a = Number(u), b = Number(kk);
+        return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) < 1e-9;
+    });
+}
+function isAnswered(card) {
+    const p = partOf(card);
+    if (p === 1) return !!card.querySelector('input[type="radio"]:checked');
+    if (p === 2) { const rows = card.querySelectorAll('.tf-table tr'); return rows.length > 0 && Array.from(rows).every(r => r.querySelector('input[type="radio"]:checked')); }
+    const inp = card.querySelector('.short-answer-input'); return !!(inp && inp.value.trim());
+}
+// chấm một câu: { score, max, ok, right (số ý đúng ở phần II) }
+function gradeCard(card) {
+    const p = partOf(card);
+    if (p === 1) {
+        const c = card.querySelector('input[type="radio"]:checked');
+        const ok = !!c && c.getAttribute('data-answer') === 'true';
+        return { score: ok ? 0.25 : 0, max: 0.25, ok };
+    }
+    if (p === 2) {
+        const rows = Array.from(card.querySelectorAll('.tf-table tr'));
+        let right = 0;
+        rows.forEach(r => { const c = r.querySelector('input[type="radio"]:checked'); if (c && c.getAttribute('data-answer') === 'true') right++; });
+        const score = rows.length === 4 ? TF_LADDER[right] : right / rows.length;
+        return { score, max: 1, ok: right === rows.length, right, total: rows.length };
+    }
+    const inp = card.querySelector('.short-answer-input');
+    const ok = !!inp && sameAnswer(inp.value, inp.getAttribute('data-answer'));
+    return { score: ok ? 0.5 : 0, max: 0.5, ok };
+}
+
+function showCardResult(card, fromSubmit) {
+    const p = partOf(card);
+    const g = gradeCard(card);
+    // Lần 1 sai: chỉ hiện GỢI Ý, chưa khoá, cho làm lại
+    if (!fromSubmit && !g.ok && card.dataset.attempts !== '1') {
+        card.dataset.attempts = '1';
+        card.classList.add('is-retry');
+        const row1 = card.querySelector('.check-row');
+        const exp1 = card.querySelector('.explanation');
+        row1.innerHTML = '<span class="verdict bad">✘ Chưa đúng — hãy đọc gợi ý bên dưới rồi làm lại</span><button type="button" class="check-btn" disabled>Kiểm tra lại</button><span class="try-note">Còn 1 lần thử</span>';
+        const b1 = row1.querySelector('.check-btn');
+        const refresh1 = () => { if (card.dataset.checked !== '1') b1.disabled = !isAnswered(card); };
+        card.addEventListener('change', refresh1);
+        card.addEventListener('input', refresh1);
+        b1.addEventListener('click', () => { showCardResult(card, false); });
+        const inp1 = card.querySelector('.short-answer-input');
+        if (inp1) inp1.addEventListener('keydown', e => { if (e.key === 'Enter' && !b1.disabled) b1.click(); });
+        if (exp1) {
+            exp1.style.display = 'block';
+            exp1.classList.add('hint-only');
+            exp1.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        updateProgress();
+        return;
+    }
+    const retried = card.dataset.attempts === '1';
+    card.classList.remove('is-retry');
+    card.dataset.checked = '1';
+    card.dataset.score = g.score;
+    card.dataset.ok = g.ok ? '1' : '0';
+    // khoá câu
+    card.querySelectorAll('input').forEach(i => { i.disabled = true; });
+    card.querySelectorAll('.option-item').forEach(l => l.classList.add('locked'));
+    // tô màu
+    if (p === 1) {
+        card.querySelectorAll('.option-item').forEach(l => {
+            const inp = l.querySelector('input');
+            if (inp.getAttribute('data-answer') === 'true') l.classList.add('opt-right');
+            else if (inp.checked) l.classList.add('opt-wrong');
+        });
+    } else if (p === 2) {
+        card.querySelectorAll('.tf-table tr').forEach(r => {
+            const key = r.querySelector('input[data-answer="true"]');
+            const chosen = r.querySelector('input[type="radio"]:checked');
+            const ok = chosen && chosen === key;
+            r.classList.add(ok ? 'row-right' : 'row-wrong');
+            const keyText = key ? key.parentElement.textContent.trim() : '';
+            const st = r.querySelector('.statement');
+            if (st && !st.querySelector('.tf-key')) {
+                const tag = document.createElement('span');
+                tag.className = 'tf-key ' + (ok ? 'ok' : 'bad');
+                tag.textContent = (keyText === 'Đ' ? 'Đúng' : 'Sai') + (ok ? ' ✓' : '');
+                st.appendChild(tag);
+            }
+        });
+    } else {
+        const inp = card.querySelector('.short-answer-input');
+        inp.classList.add(g.ok ? 'right' : 'wrong');
+        if (!g.ok && !card.querySelector('.short-key')) {
+            const k = document.createElement('span');
+            k.className = 'short-key';
+            k.textContent = 'Đáp án: ' + String(inp.getAttribute('data-answer')).split('|')[0];
+            inp.insertAdjacentElement('afterend', k);
+        }
+    }
+    card.classList.add(g.ok ? 'is-ok' : (p === 2 && g.right > 0 ? 'is-part' : 'is-bad'));
+    // nhận xét + lời giải
+    const row = card.querySelector('.check-row');
+    const exp = card.querySelector('.explanation');
+    let text, cls;
+    if (!isAnsweredFlag(card)) { text = '✘ Bỏ trống — xem gợi ý bên dưới'; cls = 'bad'; }
+    else if (g.ok) { text = retried ? '✔ Chính xác! (đúng ở lần làm lại)' : '✔ Chính xác!'; cls = 'ok'; }
+    else if (p === 2) { text = `Đúng ${g.right}/${g.total} ý (+${String(g.score).replace('.', ',')} điểm) — ${retried ? 'xem lời giải chi tiết bên dưới' : 'xem gợi ý bên dưới'}`; cls = g.right ? 'part' : 'bad'; }
+    else if (retried) { text = '✘ Vẫn chưa đúng — xem lời giải chi tiết bên dưới'; cls = 'bad'; }
+    else { text = '✘ Chưa đúng — xem gợi ý bên dưới'; cls = 'bad'; }
+    row.innerHTML = `<span class="verdict ${cls}">${text}</span>`;
+    if (exp) {
+        const staged = exp.classList.contains('staged');
+        if (g.ok) {
+            // làm đúng: lời giải ẩn, bấm nút mới xem
+            exp.style.display = 'none';
+            exp.classList.remove('hint-only');
+            exp.classList.add('solved');
+            const t = document.createElement('button');
+            t.type = 'button'; t.className = 'toggle-exp'; t.textContent = 'Xem lời giải';
+            t.onclick = () => { const open = exp.style.display === 'block'; exp.style.display = open ? 'none' : 'block'; if (!open) exp.classList.add('open'); t.textContent = open ? 'Xem lời giải' : 'Ẩn lời giải'; };
+            row.appendChild(t);
+        } else {
+            exp.style.display = 'block';
+            exp.classList.remove('hint-only');
+            const full = exp.querySelector('.exp-full');
+            if (retried) {
+                exp.classList.add('open');   // đã thử 2 lần: mở luôn lời giải chi tiết
+            } else if (staged && full) {
+                // làm sai: hiện Gợi ý + Lỗi sai thường gặp trước, bấm nút mới thấy lời giải chi tiết
+                const more = document.createElement('button');
+                more.type = 'button'; more.className = 'more-exp'; more.textContent = '📖 Xem lời giải chi tiết';
+                more.onclick = () => { exp.classList.add('open'); more.remove(); };
+                exp.insertBefore(more, full);
+            }
+            if (!fromSubmit) exp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+    updateProgress();
+}
+function isAnsweredFlag(card) { return card.dataset.answered === '1'; }
+
+function updateProgress() {
+    const done = cards.filter(c => c.dataset.checked === '1');
+    const right = done.filter(c => c.dataset.ok === '1').length;
+    document.getElementById('pg-done').textContent = done.length;
+    document.getElementById('pg-total').textContent = cards.length;
+    document.getElementById('pg-right').textContent = right;
+    document.getElementById('pg-wrong').textContent = done.length - right;
+    document.getElementById('pg-fill').style.width = (cards.length ? done.length / cards.length * 100 : 0) + '%';
+}
+
+function setupCards() {
+    document.querySelectorAll('.storage .question-card').forEach(card => {
+        cards.push(card);
+        const row = document.createElement('div');
+        row.className = 'check-row';
+        row.innerHTML = '<button type="button" class="check-btn" disabled>Kiểm tra đáp án</button><span class="check-hint">Chọn đáp án để kiểm tra</span>';
+        const exp = card.querySelector('.explanation');
+        if (exp) card.insertBefore(row, exp); else card.appendChild(row);
+        const btn = row.querySelector('.check-btn');
+        const hint = row.querySelector('.check-hint');
+        const refresh = () => {
+            if (card.dataset.checked === '1') return;
+            const a = isAnswered(card);
+            btn.disabled = !a;
+            hint.textContent = a ? '' : (partOf(card) === 2 ? 'Chọn Đ hoặc S cho cả 4 ý để kiểm tra' : partOf(card) === 3 ? 'Nhập đáp số để kiểm tra' : 'Chọn đáp án để kiểm tra');
+        };
+        card.addEventListener('change', refresh);
+        card.addEventListener('input', refresh);
+        btn.addEventListener('click', () => { card.dataset.answered = '1'; showCardResult(card, false); });
+        const inp = card.querySelector('.short-answer-input');
+        if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !btn.disabled) btn.click(); });
+    });
+    updateProgress();
+}
+
+window.onload = function() {
+    setTimeout(() => {
+        setupCards();
+        if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise(); }
+    }, 150);
+};
+
+/* ===== NỘP CẢ BÀI ===== chấm những câu chưa kiểm tra, hiện bảng kết quả */
+function tinhDiem() {
+    cards.forEach(card => {
+        if (card.dataset.checked !== '1') { card.dataset.answered = isAnswered(card) || partialTF(card) ? '1' : '0'; showCardResult(card, true); }
+    });
+    const total = cards.length;
+    const right = cards.filter(c => gradeCard(c).ok).length;
+    const wrong = total - right;
+    const byPart = [1, 2, 3].map(p => { const cs = cards.filter(c => partOf(c) === p); return { n: cs.length, r: cs.filter(c => gradeCard(c).ok).length }; });
+    const names = ['Phần I (trắc nghiệm)', 'Phần II (đúng/sai)', 'Phần III (trả lời ngắn)'];
+    const lines = byPart.map((x, i) => x.n ? `<li>${names[i]}: đúng ${x.r}/${x.n} câu</li>` : '').join('');
+    const box = document.getElementById('result');
+    box.innerHTML = `<h2>Kết quả bài làm</h2>
+        <div class="big">${right} / ${total} câu đúng</div>
+        <p style="margin:6px 0 0;font-size:1.15rem"><b style="color:#1e7e34">Đúng: ${right} câu</b> &nbsp;·&nbsp; <b style="color:#c62828">Sai: ${wrong} câu</b></p>
+        ${byPart.filter(x => x.n).length > 1 ? `<ul>${lines}</ul>` : ''}
+        <p style="margin:12px 0 0">${wrong ? `Có <b>${wrong}</b> câu chưa đúng — hướng dẫn giải chi tiết đã mở ngay dưới từng câu đó (viền đỏ/cam).` : 'Xuất sắc! Bạn làm đúng tất cả các câu.'}</p>`;
+    box.style.display = 'block';
+    const btn = document.getElementById('submit-btn'); btn.disabled = true; btn.textContent = 'ĐÃ NỘP BÀI'; btn.style.background = '#8bc49a';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function partialTF(card) { return partOf(card) === 2 && !!card.querySelector('input[type="radio"]:checked'); }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+</script>
+</body>
+</html>
