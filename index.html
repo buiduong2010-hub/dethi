@@ -504,6 +504,14 @@
             if (path) {
                 const e1 = document.createElement('button'); e1.className = 'adm_i'; e1.textContent = '✏️'; e1.title = 'Đổi tên';
                 e1.onclick = () => admRename(sec, path, name); row.appendChild(e1);
+                const ec = document.createElement('button'); ec.className = 'adm_i'; ec.textContent = '🔗'; ec.title = 'Copy link đề này';
+                ec.onclick = () => {
+                    const url = new URL(path, location.href).href;
+                    const ok = () => { ec.textContent = '✓'; setTimeout(() => { ec.textContent = '🔗'; }, 1500); msg('📋 Đã copy: ' + url, true); };
+                    const fallback = () => { const t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (x) { window.prompt('Copy link:', url); } t.remove(); };
+                    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(ok, fallback); else fallback();
+                };
+                row.appendChild(ec);
                 const e2 = document.createElement('button'); e2.className = 'adm_i'; e2.textContent = '↗'; e2.title = 'Chuyển sang mục/chương khác';
                 e2.onclick = () => admStartMove(sec, path, name); row.appendChild(e2);
                 const x = document.createElement('button'); x.className = 'adm_x'; x.textContent = '✕'; x.title = 'Gỡ khỏi menu';
