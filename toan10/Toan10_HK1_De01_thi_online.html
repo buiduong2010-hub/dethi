@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toán 10 – Ôn tập cuối HK1 – Đề số 01 (thi online)</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{--bg:#fff;--fg:#1c2330;--mut:#5b6575;--card:#f4f6fb;--bd:#d5dbe7;--pri:#1f5fbf;--ok:#16794a;--okbg:#e3f5ec;--no:#b3261e;--nobg:#fdeceb;--warn:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e8ecf3;--mut:#9aa4b5;--card:#1d222b;--bd:#323a48;--pri:#6ea2f5;--ok:#5fd09a;--okbg:#12301f;--no:#ff8f87;--nobg:#3a1a18;--warn:#3a3112}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 90px}
+h1{font-size:1.25rem;margin:.2rem 0}.sub{color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0}
+input[type=text]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font-size:1rem}
+label{display:block;margin:8px 0 4px;font-weight:600}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600}
+.btn.sec{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#timer{font-weight:700;font-variant-numeric:tabular-nums;font-size:1.15rem}#timer.low{color:var(--no)}
+.sec-t{background:var(--pri);color:#fff;border-radius:8px;padding:8px 12px;font-weight:600;margin:18px 0 8px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
+.qn{font-weight:700;color:var(--pri)}
+.opt{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin:6px 0}
+.opt.sel{border-color:var(--pri);background:rgba(31,95,191,.12);outline:2px solid var(--pri)}
+.opt b{min-width:1.4em}
+.tf{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;border-top:1px dashed var(--bd);padding:8px 0}
+.tf .tg{display:flex;gap:6px;flex-shrink:0}
+.tg button{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:8px;padding:6px 12px}
+.tg button.sel{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sa{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.sa input{max-width:180px}
+.res{border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.95rem}
+.res.ok{background:var(--okbg);color:var(--ok)}.res.no{background:var(--nobg);color:var(--no)}
+.sol{margin-top:8px;border-left:4px solid var(--pri);padding:6px 10px;background:var(--bg);border-radius:6px;font-size:.95rem}
+.score{font-size:1.6rem;font-weight:800}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#modal .box{background:var(--bg);border-radius:12px;padding:18px;max-width:420px;width:100%}
+#dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}#dots a{font-size:.72rem;border:1px solid var(--bd);border-radius:5px;padding:1px 6px;color:var(--fg);text-decoration:none}#dots a.done{background:var(--pri);color:#fff;border-color:var(--pri)}
+svg{max-width:100%}
+</style></head><body>
+<div class="wrap">
+<div id="login">
+ <h1 id="t1"></h1><div class="sub" id="t2"></div>
+ <div class="card">
+  <div class="sub" style="color:var(--fg)">Thời gian làm bài <b>90 phút</b>. Đồng hồ chạy ngay khi bấm "Bắt đầu" và tự nộp bài khi hết giờ. Bài làm được lưu trên máy, tải lại trang không mất. Đáp án và lời giải chỉ hiện <b>sau khi nộp bài</b>.</div>
+  <label for="fName">Họ và tên</label><input type="text" id="fName" autocomplete="name">
+  <label for="fCls">Lớp</label><input type="text" id="fCls">
+  <p id="err" style="color:var(--no);min-height:1.4em;margin:8px 0 0"></p>
+  <button class="btn" id="goBtn">Bắt đầu làm bài</button>
+ </div>
+</div>
+<div id="exam" style="display:none">
+ <div id="bar"><div><div id="who" class="sub"></div><div id="prog" class="sub"></div></div><div id="timer">90:00</div><button class="btn" id="submitBtn">Nộp bài</button></div>
+ <div id="quiz"></div>
+ <div class="card"><div class="sub">Câu đã làm:</div><div id="dots"></div></div>
+</div>
+<div id="result" style="display:none"></div>
+</div>
+<div id="modal"><div class="box"><div id="mTxt"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn sec" id="mNo">Làm tiếp</button><button class="btn" id="mYes">Nộp bài</button></div></div></div>
+<script>
+const CFG={EXAM_ID:'toan10-hk1-de01',DURATION:90,SHEET_URL:''};
+const D={"title": "ĐỀ ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I – TOÁN 10 – ĐỀ SỐ 01", "subtitle": "Năm học 2026 – 2027 · Phần trắc nghiệm (7,0 điểm) · Thời gian 90 phút", "sections": [{"key": "I", "type": "mc", "title": "PHẦN I (3,0 điểm). Câu trắc nghiệm nhiều phương án lựa chọn", "qs": [{"q": "\\(A=\\{x\\in\\mathbb{N}\\mid (x^2-9)(2x^2-3x-2)=0\\}\\). Liệt kê các phần tử của tập hợp \\(A\\).", "opts": ["\\(A=\\{-3;-\\frac12;2;3\\}\\)", "\\(A=\\{2;3\\}\\)", "\\(A=\\{-3;2;3\\}\\)", "\\(A=\\{-\\frac12;2;3\\}\\)"], "ans": 1, "steps": ["Tập \\(A\\) gồm các số tự nhiên \\(x\\) thỏa \\((x^2-9)(2x^2-3x-2)=0\\). Một tích bằng 0 khi có ít nhất một thừa số bằng 0, nên ta giải từng thừa số.", "Giải \\(x^2-9=0\\): \\(x^2=9\\) nên \\(x=3\\) hoặc \\(x=-3\\).", "Giải \\(2x^2-3x-2=0\\): \\(\\Delta=9+16=25\\), \\(x=\\frac{3\\pm5}{4}\\) nên \\(x=2\\) hoặc \\(x=-\\frac12\\).", "Đề yêu cầu \\(x\\in\\mathbb{N}\\) (số tự nhiên: 0, 1, 2, 3, …). Loại \\(-3\\) và \\(-\\frac12\\) vì không phải số tự nhiên. Còn lại 2 và 3.", "Vậy \\(A=\\{2;3\\}\\)."], "conclusion": "Chọn B."}, {"q": "Cho hai tập hợp \\(A=(-3;4]\\) và \\(B=[1;7)\\). Tập hợp \\(A\\cap B\\) được biểu diễn bởi phần không bị gạch trên trục số như hình nào dưới đây?", "opts": ["<svg viewBox=\"0 0 170 38\" width=\"170\" height=\"38\" style=\"vertical-align:middle\"><line x1=\"4\" y1=\"16\" x2=\"166\" y2=\"16\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"72.5\" y1=\"16\" x2=\"110.0\" y2=\"16\" stroke=\"currentColor\" stroke-width=\"3.5\"/><text x=\"69.5\" y=\"21\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\">[<\/text><text x=\"113.0\" y=\"21\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\">]<\/text><text x=\"72.5\" y=\"34\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">1<\/text><text x=\"110.0\" y=\"34\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">4<\/text><\/svg>", "<svg viewBox=\"0 0 170 38\" width=\"170\" height=\"38\" style=\"vertical-align:middle\"><line x1=\"4\" y1=\"16\" x2=\"166\" y2=\"16\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"72.5\" y1=\"16\" x2=\"110.0\" y2=\"16\" stroke=\"currentColor\" stroke-width=\"3.5\"/><text x=\"69.5\" y=\"21\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\">(<\/text><text x=\"113.0\" y=\"21\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\">]<\/text><text x=\"72.5\" y=\"34\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">1<\/text><text x=\"110.0\" y=\"34\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">4<\/text><\/svg>", "<svg viewBox=\"0 0 170 38\" width=\"170\" height=\"38\" style=\"vertical-align:middle\"><line x1=\"4\" y1=\"16\" x2=\"166\" y2=\"16\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"22.5\" y1=\"16\" x2=\"147.5\" y2=\"16\" stroke=\"currentColor\" stroke-width=\"3.5\"/><text x=\"19.5\" y=\"21\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\">(<\/text><text x=\"150.5\" y=\"21\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\">)<\/text><text x=\"22.5\" y=\"34\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">−3<\/text><text x=\"147.5\" y=\"34\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">7<\/text><\/svg>", "<svg viewBox=\"0 0 170 38\" width=\"170\" height=\"38\" style=\"vertical-align:middle\"><line x1=\"4\" y1=\"16\" x2=\"166\" y2=\"16\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"22.5\" y1=\"16\" x2=\"72.5\" y2=\"16\" stroke=\"currentColor\" stroke-width=\"3.5\"/><text x=\"19.5\" y=\"21\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\">(<\/text><text x=\"75.5\" y=\"21\" font-size=\"16\" text-anchor=\"middle\" fill=\"currentColor\">)<\/text><text x=\"22.5\" y=\"34\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">−3<\/text><text x=\"72.5\" y=\"34\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\">1<\/text><\/svg>"], "ans": 0, "steps": ["Đọc hai tập: \\(A=(-3;4]\\) nghĩa là \\(-3\\lt x\\le4\\); \\(B=[1;7)\\) nghĩa là \\(1\\le x\\lt7\\).", "\\(A\\cap B\\) gồm các số thuộc cả hai tập, nên phải có \\(x\\ge1\\) (từ \\(B\\)) và \\(x\\le4\\) (từ \\(A\\)).", "Xét hai đầu mút: 1 thuộc \\(B\\) (ngoặc vuông) nên lấy; 4 thuộc \\(A\\) (ngoặc vuông) nên lấy. Vậy \\(A\\cap B=[1;4]\\).", "Trên trục số, phần không bị gạch là đoạn từ 1 đến 4, hai đầu đều là ngoặc vuông: đó là hình A."], "conclusion": "Chọn A."}, {"q": "Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn \\(x,y\\)?", "opts": ["\\(x^2+2y\\le5\\)", "\\(3x-y+2z\\gt 0\\)", "\\(2x-5y\\ge7\\)", "\\(xy+x-3y\\lt1\\)"], "ans": 2, "steps": ["Nhớ dạng: bất phương trình bậc nhất hai ẩn \\(x,y\\) có dạng \\(ax+by\\ge c\\) (hoặc dấu \\(\\lt,\\gt,\\le\\)), trong đó \\(a,b\\) không đồng thời bằng 0. Chỉ có hai ẩn \\(x,y\\) và mỗi ẩn có bậc 1.", "Loại A vì có \\(x^2\\) (bậc 2). Loại B vì có ba ẩn \\(x,y,z\\). Loại D vì có \\(xy\\) (bậc 2).", "C: \\(2x-5y\\ge7\\) đúng dạng. Chọn C."], "conclusion": "Chọn C."}, {"q": "Miền nghiệm của hệ bất phương trình \\(\\begin{cases}x\\ge0\\\\y\\ge0\\\\x+y\\le3\\end{cases}\\) là miền nào sau đây?", "opts": ["Miền tam giác \\(OAB\\) không kể các cạnh, với \\(O(0;0),A(3;0),B(0;3)\\).", "Miền tứ giác lồi kể cả các cạnh.", "Nửa mặt phẳng bờ là đường thẳng \\(x+y=3\\) chứa gốc tọa độ \\(O\\).", "Miền tam giác \\(OAB\\) kể cả các cạnh, với \\(O(0;0),A(3;0),B(0;3)\\)."], "ans": 3, "steps": ["Vẽ ba đường biên: \\(x=0\\) (trục \\(Oy\\)), \\(y=0\\) (trục \\(Ox\\)) và \\(x+y=3\\) (đi qua \\(A(3;0)\\), \\(B(0;3)\\)).", "\\(x\\ge0\\): lấy nửa mặt phẳng bên phải trục \\(Oy\\). \\(y\\ge0\\): lấy nửa mặt phẳng phía trên trục \\(Ox\\).", "\\(x+y\\le3\\): thử gốc \\(O(0;0)\\): \\(0\\le3\\) đúng, nên lấy phía chứa \\(O\\).", "Phần chung của ba nửa mặt phẳng là tam giác \\(OAB\\).", "Các dấu \\(\\ge,\\le\\) có dấu \"=\" nên các cạnh cũng thuộc miền nghiệm. Vậy miền nghiệm là tam giác \\(OAB\\) kể cả các cạnh: chọn D."], "conclusion": "Chọn D."}, {"q": "Trong tam giác \\(ABC\\) có \\(BC=a,CA=b,AB=c\\). Hệ thức nào sau đây là đúng?", "opts": ["\\(a^2=b^2+c^2+2bc\\cos A\\)", "\\(\\cos A=\\frac{b^2+c^2-a^2}{2bc}\\)", "\\(\\cos A=\\frac{a^2+b^2-c^2}{2ab}\\)", "\\(a^2=b^2+c^2-bc\\cos A\\)"], "ans": 1, "steps": ["Định lí côsin: bình phương một cạnh bằng tổng bình phương hai cạnh kia trừ \\(2\\) lần tích hai cạnh đó nhân côsin góc xen giữa. Với cạnh \\(a\\) đối diện góc \\(A\\): \\(a^2=b^2+c^2-2bc\\cos A\\).", "Loại A (dấu cộng) và D (thiếu hệ số 2).", "Chuyển vế: \\(2bc\\cos A=b^2+c^2-a^2\\), chia hai vế cho \\(2bc\\): \\(\\cos A=\\frac{b^2+c^2-a^2}{2bc}\\). Chọn B.", "C sai vì góc \\(A\\) phải đi với \\(b,c\\) (hai cạnh kề góc \\(A\\)) ở mẫu số."], "conclusion": "Chọn B."}, {"q": "Phát biểu nào sau đây là đúng về hai vectơ cùng phương?", "opts": ["Hai vectơ cùng phương thì luôn cùng hướng.", "Hai vectơ cùng phương thì luôn có độ dài bằng nhau.", "Hai vectơ cùng phương nếu giá của chúng song song hoặc trùng nhau.", "Vectơ - không không cùng phương với bất kì vectơ nào khác."], "ans": 2, "steps": ["Nhớ định nghĩa: hai vectơ cùng phương khi giá của chúng song song hoặc trùng nhau.", "A sai: hai vectơ cùng phương có thể ngược hướng. B sai: cùng phương không cần độ dài bằng nhau.", "D sai: vectơ-không cùng phương với mọi vectơ.", "C đúng theo định nghĩa. Chọn C."], "conclusion": "Chọn C."}, {"q": "Với ba điểm phân biệt \\(A,B,C\\) bất kì, khẳng định nào sau đây là đúng?", "opts": ["\\(\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}\\) và \\(\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}\\)", "\\(\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{CA}\\) và \\(\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{BC}\\)", "\\(\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}\\) và \\(\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{BC}\\)", "\\(\\overrightarrow{AB}+\\overrightarrow{AC}=\\overrightarrow{BC}\\) và \\(\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}\\)"], "ans": 0, "steps": ["Quy tắc ba điểm (cộng): \\(\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}\\) (điểm cuối của vectơ trước là điểm đầu của vectơ sau).", "Quy tắc hiệu (hai vectơ chung gốc \\(A\\)): \\(\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}\\) (đi từ ngọn \\(C\\) của vectơ trừ đến ngọn \\(B\\)).", "Đối chiếu: A đúng cả hai. B sai vì \\(\\overrightarrow{AB}+\\overrightarrow{BC}\\) bằng \\(\\overrightarrow{AC}\\), không phải \\(\\overrightarrow{CA}\\). C sai vế hiệu. D sai vì \\(\\overrightarrow{AB}+\\overrightarrow{AC}\\) không bằng \\(\\overrightarrow{BC}\\). Chọn A."], "conclusion": "Chọn A."}, {"q": "Cho ba điểm \\(A,B,C\\) thẳng hàng được biểu diễn như hình vẽ dưới đây (các đoạn chia có độ dài bằng nhau). Đẳng thức vectơ nào sau đây là đúng?<div style=\"text-align:center\"><svg viewBox=\"0 0 220 50\" width=\"220\" height=\"50\"><line x1=\"20\" y1=\"25\" x2=\"200\" y2=\"25\" stroke=\"currentColor\"/><line x1=\"80\" y1=\"21\" x2=\"80\" y2=\"29\" stroke=\"currentColor\"/><circle cx=\"20\" cy=\"25\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"140\" cy=\"25\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"200\" cy=\"25\" r=\"2.5\" fill=\"currentColor\"/><text x=\"20\" y=\"14\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\"><tspan font-style=\"italic\">A<\/tspan><\/text><text x=\"140\" y=\"14\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\"><tspan font-style=\"italic\">B<\/tspan><\/text><text x=\"200\" y=\"14\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\"><tspan font-style=\"italic\">C<\/tspan><\/text><\/svg><\/div>", "opts": ["\\(\\overrightarrow{AB}=-2\\overrightarrow{BC}\\)", "\\(\\overrightarrow{AC}=\\frac23\\overrightarrow{AB}\\)", "\\(\\overrightarrow{BA}=-2\\overrightarrow{BC}\\)", "\\(\\overrightarrow{BC}=-\\frac13\\overrightarrow{AC}\\)"], "ans": 2, "steps": ["Đặt mỗi đoạn chia dài 1 đơn vị. Từ hình: \\(A\\) đến \\(B\\) có 2 đoạn nên \\(AB=2\\); \\(B\\) đến \\(C\\) có 1 đoạn nên \\(BC=1\\); \\(AC=3\\).", "Xét hướng: \\(A,B,C\\) xếp theo thứ tự từ trái sang phải nên \\(\\overrightarrow{AB}\\) và \\(\\overrightarrow{BC}\\) cùng hướng. Do đó \\(\\overrightarrow{BA}\\) ngược hướng với \\(\\overrightarrow{BC}\\).", "\\(\\overrightarrow{BA}\\) dài 2, \\(\\overrightarrow{BC}\\) dài 1, ngược hướng nên \\(\\overrightarrow{BA}=-2\\overrightarrow{BC}\\). Chọn C.", "Kiểm tra các đáp án khác: A sai vì \\(\\overrightarrow{AB}\\) cùng hướng \\(\\overrightarrow{BC}\\) (phải là \\(+2\\)). B sai vì \\(AC=\\frac32AB\\). D sai vì \\(\\overrightarrow{BC}\\) cùng hướng \\(\\overrightarrow{AC}\\) (phải là \\(+\\frac13\\))."], "conclusion": "Chọn C."}, {"q": "Trong mặt phẳng tọa độ \\(Oxy\\), cho hai điểm \\(A(2;-3)\\) và \\(B(-1;4)\\). Tọa độ của vectơ \\(\\overrightarrow{AB}\\) là", "opts": ["\\((3;-7)\\)", "\\((1;1)\\)", "\\((-3;1)\\)", "\\((-3;7)\\)"], "ans": 3, "steps": ["Công thức: \\(\\overrightarrow{AB}=(x_B-x_A;\\ y_B-y_A)\\) (toạ độ ngọn trừ toạ độ gốc).", "Tính \\(x_B-x_A=-1-2=-3\\).", "Tính \\(y_B-y_A=4-(-3)=4+3=7\\).", "Vậy \\(\\overrightarrow{AB}=(-3;7)\\). Chọn D."], "conclusion": "Chọn D."}, {"q": "Cho \\(a\\) là số gần đúng của số đúng \\(\\overline{a}\\) \\((a\\ne0)\\) và \\(\\Delta_a=|\\overline{a}-a|\\) là sai số tuyệt đối của \\(a\\). Sai số tương đối \\(\\delta_a\\) của số gần đúng \\(a\\) được tính theo công thức nào sau đây?", "opts": ["\\(\\delta_a=\\frac{\\Delta_a}{|a|}\\)", "\\(\\delta_a=\\frac{|a|}{\\Delta_a}\\)", "\\(\\delta_a=\\Delta_a\\cdot|a|\\)", "\\(\\delta_a=\\frac{\\Delta_a}{|\\overline{a}|}\\)"], "ans": 0, "steps": ["Nhớ: \\(\\Delta_a\\) là sai số tuyệt đối của số gần đúng \\(a\\).", "Sai số tương đối là tỉ số giữa sai số tuyệt đối và giá trị của số gần đúng: \\(\\delta_a=\\frac{\\Delta_a}{|a|}\\).", "Loại B (viết ngược tử và mẫu) và C (phép nhân). D chia cho \\(|\\overline{a}|\\) là số đúng, thường không biết nên không dùng. Chọn A."], "conclusion": "Chọn A."}, {"q": "Cho số gần đúng \\(a=20\\,400\\) với độ chính xác \\(d=510\\). Số quy tròn của \\(a\\) và ước lượng sai số tương đối của số gần đúng \\(a\\) lần lượt là", "opts": ["20 400 và không vượt quá 2,5%.", "20 000 và không vượt quá 2,5%.", "20 000 và không vượt quá 0,25%.", "21 000 và không vượt quá 2,5%."], "ans": 1, "steps": ["Độ chính xác \\(d=510\\). Ta quy tròn đến hàng mà đơn vị hàng đó lớn hơn \\(d\\) một bậc: \\(100\\lt510\\lt1000\\) nên quy tròn đến hàng nghìn.", "Quy tròn \\(20\\,400\\) đến hàng nghìn: chữ số hàng trăm là 4 (nhỏ hơn 5) nên giữ nguyên, được \\(20\\,000\\).", "Sai số tương đối: \\(\\delta_a\\le\\frac{d}{|a|}=\\frac{510}{20\\,400}=0{,}025=2{,}5\\%\\).", "Vậy là 20 000 và không vượt quá 2,5%. Chọn B."], "conclusion": "Chọn B."}, {"q": "Cho mẫu số liệu: 3; 5; 7; 8; 10; 12; 15; 18. Tứ phân vị thứ nhất \\(Q_1\\) của mẫu số liệu trên là", "opts": ["5", "7", "6", "9"], "ans": 2, "steps": ["Mẫu đã xếp tăng dần: 3; 5; 7; 8; 10; 12; 15; 18 và \\(n=8\\).", "Chia đôi mẫu: nửa dưới là 3; 5; 7; 8, nửa trên là 10; 12; 15; 18.", "\\(Q_1\\) là trung vị của nửa dưới. Nửa dưới có 4 số nên trung vị là trung bình cộng hai số ở giữa (5 và 7): \\(Q_1=\\frac{5+7}{2}=6\\).", "Chọn C."], "conclusion": "Chọn C."}]}, {"key": "II", "type": "tf", "title": "PHẦN II (2,0 điểm). Câu trắc nghiệm đúng sai", "qs": [{"q": "Điểm kiểm tra thường xuyên môn Toán (thang điểm 10) của một nhóm học sinh lớp 10A (mẫu số liệu \\(A\\)) được cho bởi bảng tần số sau:<table style=\"border-collapse:collapse;margin:6px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:3px 10px\">Điểm<\/th><td style=\"border:1px solid currentColor;padding:3px 10px\">6<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">7<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">8<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">9<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">10<\/td><\/tr><tr><th style=\"border:1px solid currentColor;padding:3px 10px\">Số học sinh<\/th><td style=\"border:1px solid currentColor;padding:3px 10px\">2<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">4<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">8<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">4<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">2<\/td><\/tr><\/table>", "items": ["Cỡ mẫu của mẫu số liệu \\(A\\) là \\(n=20\\).", "Mức điểm phổ biến nhất của học sinh lớp 10A là 10 điểm.", "Số trung bình của mẫu số liệu \\(A\\) là \\(\\overline{x}_A=8\\).", "Biết điểm kiểm tra của một nhóm học sinh lớp 10B (mẫu số liệu \\(B\\)) có độ lệch chuẩn là \\(s_B=1{,}35\\). So sánh theo độ lệch chuẩn, mẫu số liệu \\(A\\) có độ phân tán cao hơn mẫu số liệu \\(B\\)."], "ans": [true, false, true, false], "steps": ["Đọc bảng: điểm 6, 7, 8, 9, 10 có số học sinh lần lượt 2, 4, 8, 4, 2.", "a) Cỡ mẫu là tổng tần số: \\(n=2+4+8+4+2=20\\). Đúng.", "b) Mốt là giá trị có tần số lớn nhất. Điểm 8 có 8 học sinh (nhiều nhất), điểm 10 chỉ có 2 học sinh. Vậy mốt là 8, không phải 10. Sai.", "c) Tổng điểm: \\(6\\cdot2+7\\cdot4+8\\cdot8+9\\cdot4+10\\cdot2=12+28+64+36+20=160\\). Trung bình \\(\\overline{x}_A=\\frac{160}{20}=8\\). Đúng.", "d) Tính phương sai: độ lệch so với trung bình 8 là \\(-2,-1,0,1,2\\), bình phương \\(4,1,0,1,4\\), nhân tần số \\(8,4,0,4,8\\), tổng \\(24\\). \\(s_A^2=\\frac{24}{20}=1{,}2\\), \\(s_A=\\sqrt{1{,}2}\\approx1{,}10\\).", "So sánh: độ lệch chuẩn càng lớn thì càng phân tán. \\(1{,}10\\lt1{,}35=s_B\\) nên mẫu \\(A\\) ít phân tán hơn mẫu \\(B\\). Mệnh đề nói \"cao hơn\" là Sai."], "conclusion": "Đáp án: Đ – S – Đ – S."}, {"q": "Cho hình thoi \\(ABCD\\) tâm \\(O\\) có cạnh bằng 2 và \\(\\widehat{BAD}=60^\\circ\\).", "items": ["\\(\\overrightarrow{AB}=\\overrightarrow{DC}\\) và \\(\\overrightarrow{AC}=2\\overrightarrow{OA}\\).", "Góc giữa hai vectơ \\(\\overrightarrow{BA}\\) và \\(\\overrightarrow{BC}\\) bằng \\(120^\\circ\\).", "\\(\\overrightarrow{AB}+\\overrightarrow{AD}=2\\overrightarrow{OC}\\).", "Độ dài của vectơ \\(\\vec u=\\overrightarrow{AB}+\\overrightarrow{DC}+\\overrightarrow{AD}\\) bằng \\(2\\sqrt7\\)."], "ans": [false, true, true, true], "steps": ["Vẽ hình thoi \\(ABCD\\): bốn cạnh bằng 2, \\(\\widehat{BAD}=60^\\circ\\) nên \\(\\widehat{ABC}=180^\\circ-60^\\circ=120^\\circ\\) (hai góc kề nhau của hình thoi bù nhau). \\(O\\) là trung điểm của \\(AC\\).", "a) \\(\\overrightarrow{AB}=\\overrightarrow{DC}\\) đúng (hình thoi là hình bình hành). Nhưng \\(\\overrightarrow{AC}\\) hướng từ \\(A\\) đến \\(C\\), còn \\(\\overrightarrow{OA}\\) hướng từ \\(O\\) đến \\(A\\), ngược hướng nhau, nên \\(\\overrightarrow{AC}=-2\\overrightarrow{OA}\\). Mệnh đề Sai.", "b) Góc giữa \\(\\overrightarrow{BA}\\) và \\(\\overrightarrow{BC}\\) là góc \\(\\widehat{ABC}=120^\\circ\\). Đúng.", "c) Quy tắc hình bình hành: \\(\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}\\). Vì \\(O\\) là trung điểm \\(AC\\) nên \\(\\overrightarrow{AC}=2\\overrightarrow{OC}\\) (cùng hướng, dài gấp đôi). Đúng.", "d) Vì \\(\\overrightarrow{DC}=\\overrightarrow{AB}\\) nên \\(\\vec u=2\\overrightarrow{AB}+\\overrightarrow{AD}\\).", "Tích vô hướng: \\(\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=2\\cdot2\\cdot\\cos60^\\circ=2\\).", "Bình phương độ dài: \\(|\\vec u|^2=4\\cdot AB^2+AD^2+4\\,\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=16+4+8=28\\), nên \\(|\\vec u|=\\sqrt{28}=2\\sqrt7\\). Đúng."], "conclusion": "Đáp án: S – Đ – Đ – Đ."}]}, {"key": "III", "type": "sa", "title": "PHẦN III (2,0 điểm). Câu trắc nghiệm trả lời ngắn", "qs": [{"q": "Thời gian tự học Toán mỗi ngày (đơn vị: giờ) của 10 học sinh được thống kê trong bảng tần số sau:<table style=\"border-collapse:collapse;margin:6px auto;text-align:center\"><tr><th style=\"border:1px solid currentColor;padding:3px 10px\">Thời gian (giờ)<\/th><td style=\"border:1px solid currentColor;padding:3px 10px\">1<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">2<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">3<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">4<\/td><\/tr><tr><th style=\"border:1px solid currentColor;padding:3px 10px\">Số học sinh<\/th><td style=\"border:1px solid currentColor;padding:3px 10px\">2<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">3<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">4<\/td><td style=\"border:1px solid currentColor;padding:3px 10px\">1<\/td><\/tr><\/table>Tính phương sai của mẫu số liệu trên.", "fields": [{"label": "Phương sai", "val": 0.84, "tol": 0.005, "ans": "0,84"}], "steps": ["Có \\(n=2+3+4+1=10\\) học sinh.", "Tính số trung bình: \\(\\overline{x}=\\frac{1\\cdot2+2\\cdot3+3\\cdot4+4\\cdot1}{10}=\\frac{24}{10}=2{,}4\\).", "Tính trung bình của bình phương: \\(\\overline{x^2}=\\frac{1^2\\cdot2+2^2\\cdot3+3^2\\cdot4+4^2\\cdot1}{10}=\\frac{66}{10}=6{,}6\\).", "Phương sai = trung bình bình phương trừ bình phương trung bình: \\(s^2=6{,}6-2{,}4^2=6{,}6-5{,}76=0{,}84\\)."], "conclusion": "Đáp số: 0,84."}, {"q": "Trong mặt phẳng \\(Oxy\\), cho hai vectơ \\(\\vec a=(3;-2)\\) và \\(\\vec b=(-1;4)\\). Biết vectơ \\(\\vec u=2\\vec a-3\\vec b\\) có tọa độ là \\((x;y)\\). Tính giá trị biểu thức \\(T=x+y\\).", "fields": [{"label": "T", "val": -7, "tol": 0.0001, "ans": "-7"}], "steps": ["Nhân vectơ với một số: nhân số đó với từng toạ độ. \\(2\\vec a=(2\\cdot3;\\ 2\\cdot(-2))=(6;-4)\\).", "\\(3\\vec b=(3\\cdot(-1);\\ 3\\cdot4)=(-3;12)\\).", "Trừ hai vectơ: \\(\\vec u=(6-(-3);\\ -4-12)=(9;-16)\\). Vậy \\(x=9,\\ y=-16\\).", "\\(T=x+y=9+(-16)=-7\\)."], "conclusion": "Đáp số: −7."}, {"q": "Trên bản đồ quy hoạch một khu đô thị gắn hệ trục tọa độ \\(Oxy\\) (đơn vị trên mỗi trục là kilômét), một máy bay không người lái xuất phát từ trạm \\(A(1;2)\\) bay thẳng đến trạm \\(B(4;6)\\), sau đó bay thẳng đến trạm \\(C(10;14)\\). Tính tổng quãng đường (đơn vị: km) mà máy bay đã di chuyển.", "fields": [{"label": "Quãng đường (km)", "val": 15, "tol": 0.0001, "ans": "15"}], "steps": ["Độ dài đoạn thẳng: \\(AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\\).", "\\(AB\\): \\((4-1;\\ 6-2)=(3;4)\\), \\(AB=\\sqrt{9+16}=5\\) km.", "\\(BC\\): \\((10-4;\\ 14-6)=(6;8)\\), \\(BC=\\sqrt{36+64}=10\\) km.", "Quãng đường máy bay đi là \\(AB+BC\\): \\(5+10=15\\) km."], "conclusion": "Đáp số: 15."}, {"q": "Cho tam giác \\(ABC\\). Gọi \\(M\\) là điểm thuộc cạnh \\(BC\\) sao cho \\(BM=2MC\\), \\(N\\) là trung điểm của cạnh \\(AC\\) và \\(K\\) là điểm thuộc đoạn thẳng \\(MN\\) sao cho \\(MK=2KN\\). Gọi \\(P\\) là điểm thuộc cạnh \\(AB\\) thỏa mãn \\(\\overrightarrow{AP}=x\\overrightarrow{AB}\\ (x\\in\\mathbb{R})\\). Tìm giá trị của \\(x\\) để ba điểm \\(C,K,P\\) thẳng hàng.", "fields": [{"label": "x", "val": 0.25, "tol": 0.0001, "ans": "0,25"}], "steps": ["Chọn hai vectơ làm \"cơ sở\": \\(\\vec b=\\overrightarrow{AB}\\) và \\(\\vec c=\\overrightarrow{AC}\\). Ta biểu diễn mọi vectơ qua \\(\\vec b,\\vec c\\).", "Vì \\(BM=2MC\\) nên \\(\\overrightarrow{BM}=\\frac23\\overrightarrow{BC}=\\frac23(\\vec c-\\vec b)\\). Do đó \\(\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BM}=\\vec b+\\frac23(\\vec c-\\vec b)=\\frac13\\vec b+\\frac23\\vec c\\).", "\\(N\\) là trung điểm \\(AC\\) nên \\(\\overrightarrow{AN}=\\frac12\\vec c\\).", "Vì \\(MK=2KN\\) nên \\(K\\) chia \\(MN\\) theo tỉ lệ \\(2:1\\), tức \\(\\overrightarrow{AK}=\\frac13\\overrightarrow{AM}+\\frac23\\overrightarrow{AN}\\). Thay vào: \\(\\overrightarrow{AK}=\\frac13\\left(\\frac13\\vec b+\\frac23\\vec c\\right)+\\frac23\\cdot\\frac12\\vec c=\\frac19\\vec b+\\frac59\\vec c\\).", "\\(\\overrightarrow{AP}=x\\vec b\\). Ba điểm \\(C,K,P\\) thẳng hàng nghĩa là \\(K\\) nằm trên đường thẳng \\(PC\\), tức \\(\\overrightarrow{AK}=t\\overrightarrow{AP}+(1-t)\\overrightarrow{AC}=tx\\,\\vec b+(1-t)\\vec c\\) với một số \\(t\\) nào đó.", "So sánh hệ số (vì \\(\\vec b,\\vec c\\) không cùng phương): hệ số của \\(\\vec c\\): \\(1-t=\\frac59\\Rightarrow t=\\frac49\\); hệ số của \\(\\vec b\\): \\(tx=\\frac19\\).", "Thay \\(t=\\frac49\\): \\(\\frac49x=\\frac19\\Rightarrow x=\\frac14=0{,}25\\)."], "conclusion": "Đáp số: 0,25 (tức 1/4)."}]}]};
+const $=s=>document.querySelector(s);
+const KEY='exam_'+CFG.EXAM_ID;
+let S=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise(el?[el]:undefined).catch(()=>{});}
+window.addEventListener('load',()=>setTimeout(()=>typeset(),800));
+$('#t1').innerHTML=D.title;$('#t2').textContent=D.subtitle;
+const L='ABCD';
+// flat list
+const QS=[];D.sections.forEach((sec,si)=>sec.qs.forEach((q,qi)=>QS.push({sec,si,q,qi,id:sec.key+'-'+(qi+1)})));
+function render(){
+ let h='';
+ D.sections.forEach((sec,si)=>{
+  h+=`<div class="sec-t">${sec.title}</div>`;
+  sec.qs.forEach((q,qi)=>{
+   const id=sec.key+'-'+(qi+1);
+   h+=`<div class="q" id="q_${id}"><div><span class="qn">Câu ${qi+1}.</span> ${q.q}</div>`;
+   if(sec.type==='mc')h+=q.opts.map((o,i)=>`<button class="opt" data-id="${id}" data-i="${i}"><b>${L[i]}.</b><span>${o}</span></button>`).join('');
+   if(sec.type==='tf')h+=q.items.map((o,i)=>`<div class="tf"><div><b>${'abcd'[i]})</b> ${o}</div><div class="tg"><button data-id="${id}" data-i="${i}" data-v="1">Đúng</button><button data-id="${id}" data-i="${i}" data-v="0">Sai</button></div></div>`).join('');
+   if(sec.type==='sa')h+=q.fields.map((f,i)=>`<div class="sa"><span>${f.label}:</span><input type="text" inputmode="decimal" data-id="${id}" data-i="${i}" placeholder="Nhập đáp số"></div>`).join('');
+   h+=`<div class="fb"></div></div>`;
+  });
+ });
+ $('#quiz').innerHTML=h;
+ $('#dots').innerHTML=QS.map(o=>`<a href="#q_${o.id}" data-d="${o.id}">${o.sec.key}.${o.qi+1}</a>`).join('');
+ applySel();typeset($('#quiz'));
+}
+function ansOf(id){return S.a[id]}
+function applySel(){
+ document.querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',S.a[b.dataset.id]===+b.dataset.i));
+ document.querySelectorAll('.tg button').forEach(b=>{const a=S.a[b.dataset.id];b.classList.toggle('sel',!!a&&a[b.dataset.i]===+b.dataset.v)});
+ document.querySelectorAll('.sa input').forEach(inp=>{const a=S.a[inp.dataset.id];if(a&&a[inp.dataset.i]!=null&&document.activeElement!==inp)inp.value=a[inp.dataset.i]});
+ let n=0;QS.forEach(o=>{const a=S.a[o.id];let d=false;
+  if(o.sec.type==='mc')d=a!=null;
+  else if(o.sec.type==='tf')d=a&&a.filter(x=>x!=null).length>0;
+  else d=a&&a.some(x=>x!=null&&String(x).trim()!=='');
+  if(d)n++;const el=document.querySelector(`[data-d="${o.id}"]`);if(el)el.classList.toggle('done',!!d)});
+ $('#prog').textContent=`Đã làm ${n}/${QS.length} câu`;
+}
+document.addEventListener('click',e=>{
+ if(!S||S.done)return;
+ const o=e.target.closest('.opt');if(o){S.a[o.dataset.id]=+o.dataset.i;save();applySel();return}
+ const t=e.target.closest('.tg button');if(t){const a=S.a[t.dataset.id]||[null,null,null,null];a[t.dataset.i]=+t.dataset.v;S.a[t.dataset.id]=a;save();applySel()}
+});
+document.addEventListener('input',e=>{
+ if(!S||S.done)return;const i=e.target.closest('.sa input');if(!i)return;
+ const a=S.a[i.dataset.id]||[];a[i.dataset.i]=i.value;S.a[i.dataset.id]=a;save();applySel();
+});
+function fmt(s){const m=Math.floor(s/60),r=s%60;return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')}
+let tick=null;
+function startTimer(){
+ const upd=()=>{const left=Math.max(0,Math.round((S.start+CFG.DURATION*60000-Date.now())/1000));
+  $('#timer').textContent=fmt(left);$('#timer').classList.toggle('low',left<=300);
+  if(left<=0){clearInterval(tick);finish(true)}};
+ upd();tick=setInterval(upd,1000);
+}
+$('#goBtn').onclick=()=>{
+ const name=$('#fName').value.trim().replace(/\s+/g,' '),cls=$('#fCls').value.trim();
+ if(name.split(' ').length<2){$('#err').textContent='Vui lòng nhập đầy đủ họ và tên (ít nhất 2 từ).';return}
+ if(!cls){$('#err').textContent='Vui lòng nhập lớp.';return}
+ S={name,cls,start:Date.now(),a:{},done:false,viol:0};save();enter();
+};
+function enter(){
+ $('#login').style.display='none';
+ if(S.done){showResult();return}
+ $('#exam').style.display='block';$('#who').textContent=S.name+' – '+S.cls;
+ render();startTimer();
+}
+function ask(txt,yes){$('#mTxt').innerHTML=txt;$('#modal').style.display='flex';$('#mYes').onclick=()=>{$('#modal').style.display='none';yes()};$('#mNo').onclick=()=>{$('#modal').style.display='none'}}
+$('#submitBtn').onclick=()=>{
+ const un=QS.filter(o=>{const a=S.a[o.id];if(o.sec.type==='mc')return a==null;if(o.sec.type==='tf')return !a||a.some(x=>x==null);return !a||a.every(x=>x==null||String(x).trim()==='')}).length;
+ ask(un?`Còn <b>${un}</b> câu chưa làm xong. Bạn chắc chắn muốn nộp bài?`:'Bạn chắc chắn muốn nộp bài? Sau khi nộp không thể sửa.',()=>finish(false));
+};
+document.addEventListener('visibilitychange',()=>{if(S&&!S.done&&document.hidden){S.viol=(S.viol||0)+1;save()}});
+// grading
+function num(s){if(s==null)return NaN;s=String(s).trim().replace(',','.');if(/^-?\d+\/\d+$/.test(s)){const [p,q]=s.split('/');return p/q}return parseFloat(s)}
+function grade(){
+ let total=0;const det={};
+ QS.forEach(o=>{const a=S.a[o.id],q=o.q;let p=0,info={};
+  if(o.sec.type==='mc'){p=(a===q.ans)?0.25:0;info.ok=p>0}
+  else if(o.sec.type==='tf'){const n=a?q.ans.filter((v,i)=>a[i]===(v?1:0)).length:0;p=[0,0.1,0.25,0.5,1][n];info.n=n}
+  else{const f=q.fields[0];const v=a?num(a[0]):NaN;info.ok=!isNaN(v)&&Math.abs(v-f.val)<=f.tol;p=info.ok?0.5:0}
+  info.p=p;total+=p;det[o.id]=info});
+ return {total:Math.round(total*100)/100,det};
+}
+function finish(auto){
+ clearInterval(tick);S.done=true;S.end=Date.now();const g=grade();S.score=g.total;save();
+ send(g,auto);$('#exam').style.display='none';showResult(auto);
+}
+function send(g,auto){
+ if(!CFG.SHEET_URL)return;
+ try{fetch(CFG.SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({type:'submit',exam:CFG.EXAM_ID,sid:S.name.toLowerCase().replace(/\s+/g,'-'),name:S.name,cls:S.cls,st:S.start,score:g.total,viol:S.viol||0,auto:!!auto,answers:S.a})})}catch(e){}
+}
+function showResult(auto){
+ const g=grade();$('#result').style.display='block';
+ let h=`<div class="card"><h1>Kết quả: ${S.name} – ${S.cls}</h1><div class="score">${g.total.toFixed(2).replace('.',',')} / 7,00 điểm</div><div class="sub">${auto?'Hết giờ, bài đã được nộp tự động. ':''}Phần tự luận (3,0 điểm) giáo viên chấm riêng. Lời giải chi tiết ở dưới.</div></div>`;
+ D.sections.forEach(sec=>{
+  h+=`<div class="sec-t">${sec.title}</div>`;
+  sec.qs.forEach((q,qi)=>{
+   const id=sec.key+'-'+(qi+1),a=S.a[id],info=g.det[id];let body='';
+   if(sec.type==='mc'){
+    body=q.opts.map((o,i)=>{const right=i===q.ans,mine=a===i;const st=right?'background:var(--okbg);border-color:var(--ok)':(mine?'background:var(--nobg);border-color:var(--no)':'');
+     return `<div class="opt" style="${st}"><b>${L[i]}.</b><span>${o}</span>${mine?'<em style="margin-left:auto">(bạn chọn)</em>':''}</div>`}).join('');
+   }else if(sec.type==='tf'){
+    body=q.items.map((o,i)=>{const mine=a?a[i]:null,right=q.ans[i]?1:0,ok=mine===right;
+     return `<div class="tf" style="color:inherit"><div><b>${'abcd'[i]})</b> ${o}</div><div style="white-space:nowrap;font-weight:600;color:var(${ok?'--ok':'--no'})">Đáp án: ${right?'Đúng':'Sai'} · Bạn: ${mine==null?'—':(mine?'Đúng':'Sai')}</div></div>`}).join('');
+   }else{
+    const f=q.fields[0];body=`<div class="res ${info.ok?'ok':'no'}">Bạn nhập: <b>${a&&a[0]?String(a[0]).replace(/</g,'&lt;'):'—'}</b> · Đáp án: <b>${f.ans}</b></div>`;
+   }
+   const pts=sec.type==='tf'?`${info.n}/4 ý → ${info.p} điểm`:`${info.p} điểm`;
+   h+=`<div class="q"><div><span class="qn">Câu ${qi+1}.</span> ${q.q}</div>${body}<div class="res ${info.p>0?'ok':'no'}" style="margin-top:6px">${pts}</div><div class="sol"><b>Lời giải chi tiết:</b>${q.steps.map((s,i)=>`<div style="margin:5px 0"><b>Bước ${i+1}.</b> ${s}</div>`).join('')}<div style="margin-top:6px"><b>Kết luận: ${q.conclusion}</b></div></div></div>`;
+  });
+ });
+ $('#result').innerHTML=h;typeset($('#result'));window.scrollTo(0,0);
+}
+S=load();
+if(S)enter();
+</script></body></html>
