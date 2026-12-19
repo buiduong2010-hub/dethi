@@ -66,6 +66,14 @@
         #adm_msg { margin-top:14px; padding:10px; border-radius:8px; background:#f4f7f6; font-size:14px; white-space:pre-wrap; display:none; }
         #adm_list .adm_row { display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid #eee; font-size:14px; }
         #adm_list .adm_row span { flex:1; }
+        #adm_list details.adm_fold { border:1px solid #e3e8ec; border-radius:8px; margin:6px 0; background:#fafcfd; }
+        #adm_list details.adm_fold > summary { cursor:pointer; padding:9px 12px; font-weight:700; font-size:14px; list-style:none; display:flex; align-items:center; gap:8px; user-select:none; }
+        #adm_list details.adm_fold > summary::-webkit-details-marker { display:none; }
+        #adm_list details.adm_fold > summary::before { content:'📁'; }
+        #adm_list details.adm_fold[open] > summary::before { content:'📂'; }
+        #adm_list details.adm_fold > summary:hover { background:#eef4f8; border-radius:8px; }
+        #adm_list details.adm_fold .adm_cnt { margin-left:auto; font-weight:normal; color:#888; font-size:13px; }
+        #adm_list details.adm_fold .adm_body { padding:0 12px 6px 22px; background:#fff; border-top:1px solid #eee; border-radius:0 0 8px 8px; }
         #adm_list .adm_x { white-space:nowrap; background:#e74c3c; color:white; border:none; border-radius:6px; cursor:pointer; padding:4px 10px; }
         .menu-link.sub { padding-left:38px; font-size:13px; background:#fafcff; }
         .file-row { display:flex; align-items:stretch; background:#fafcff; border-bottom:1px solid #f0f3f7; }
@@ -490,7 +498,7 @@
         if (isCh) items.forEach((it, i) => { const o = document.createElement('option'); o.value = i; o.textContent = it[1] + (chapFiles(it).length ? '  ✔ (' + chapFiles(it).length + ' file)' : ''); ch.appendChild(o); });
         if (old) ch.value = old;
         const box = $('adm_list'); box.innerHTML = '';
-        const addRow = (text, bold, path, name) => {
+        const addRow = (text, bold, path, name, parent) => {
             const row = document.createElement('div'); row.className = 'adm_row';
             const sp = document.createElement('span'); sp.textContent = text; if (bold) sp.style.fontWeight = '700'; row.appendChild(sp);
             if (path) {
@@ -510,13 +518,24 @@
                 const x = document.createElement('button'); x.className = 'adm_x'; x.textContent = '✕ Gỡ'; x.title = 'Gỡ khỏi menu';
                 x.onclick = () => admRemove(sec, path, name); row.appendChild(x);
             }
-            box.appendChild(row);
+            (parent || box).appendChild(row);
         };
-        items.forEach(it => {
+        /* Mỗi chương là một thư mục thu gọn: bấm vào mới mở danh sách đề */
+        window.admOpenChap = window.admOpenChap || {};
+        const openSet = (window.admOpenChap[sec] = window.admOpenChap[sec] || {});
+        items.forEach((it, ci) => {
             if (isCh) {
                 const files = chapFiles(it);
-                addRow(it[1] + (files.length ? '' : '  (chưa có file)'), true);
-                files.forEach(f => { addRow('     ↳ ' + f[1], false, f[0], f[1]); });
+                const d = document.createElement('details'); d.className = 'adm_fold';
+                if (openSet[ci]) d.open = true;
+                d.ontoggle = () => { openSet[ci] = d.open; };
+                const sm = document.createElement('summary');
+                const t = document.createElement('span'); t.textContent = it[1]; sm.appendChild(t);
+                const c = document.createElement('span'); c.className = 'adm_cnt'; c.textContent = files.length ? files.length + ' file' : 'chưa có file'; sm.appendChild(c);
+                d.appendChild(sm);
+                const body = document.createElement('div'); body.className = 'adm_body'; d.appendChild(body);
+                files.forEach(f => { addRow('↳ ' + f[1], false, f[0], f[1], body); });
+                box.appendChild(d);
             } else addRow(it[1], false, it[0], it[1]);
         });
     }
